@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 324 130" width="324" height="130" fill="none" stroke="#1b2238" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Do lápis que escreve ao livro aberto: a folha com as linhas, a seta e o livro com a fita. -->
+  <!-- A folha tem o contorno cortado onde o lápis passa por cima dela (sem preenchimento, o lápis não esconde nada). -->
+  <path d="M96 69 V24 H30 V104 H74.5 M84 104 H96 V87" stroke-width="1.2"/>
+  <path d="M42 42 H84 M42 56 H84 M42 70 H66" stroke-width="0.8"/>
+  <path d="M76 98 L108 52 L116 58 L84 104 L74 106 Z" stroke-width="1.2"/>
+  <path d="M146 64 H204 M196 57 L204 64 L196 71" stroke-width="1.2"/>
+  <path d="M226 38 C246 30 262 30 270 38 C278 30 294 30 314 38 V98 C294 90 278 90 270 98 C262 90 246 90 226 98 Z" stroke-width="1.2"/>
+  <path d="M270 38 V98" stroke-width="1.2"/>
+  <path d="M236 52 H260 M236 64 H260 M280 52 H304 M280 64 H304" stroke-width="0.8"/>
+</svg>

@@ -283,13 +283,13 @@ class PorSecao(ManualTemporario):
 class PorTeto(ManualTemporario):
 
     def test_parte_acima_do_teto_em_palavras_reprova(self):
-        with mock.patch.dict(verificador.TETOS_POR_PARTE, {"manual/00-antes-de-comecar.md": 3}):
-            erros = self.erros("manual/00-antes-de-comecar.md", "um dois três quatro [a](https://example.com)\n")
+        with mock.patch.dict(verificador.TETOS_POR_PARTE, {"manual/03-instalar.md": 3}):
+            erros = self.erros("manual/03-instalar.md", "um dois três quatro [a](https://example.com)\n")
         self.assertEqual(len(erros), 1)
         self.assertIn("5 palavras (teto 3)", erros[0])
 
     def test_parte_dentro_do_teto_passa(self):
-        self.assertEqual(self.erros("manual/00-antes-de-comecar.md", "um dois três\n"), [])
+        self.assertEqual(self.erros("manual/03-instalar.md", "um dois três\n"), [])
 
     def test_o_molde_tem_teto_em_linhas(self):
         self.escrever("manual/manual.typ", "\n" * verificador.TETO_DO_MOLDE_EM_LINHAS)

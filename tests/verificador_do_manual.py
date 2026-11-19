@@ -37,7 +37,7 @@ PECAS = ("prefacio", "como-ler", "posfacio", "apendice-a", "apendice-b", "refere
 PARTE_DO_CAPITULO = {1: 1, 2: 2, 3: 2, 4: 2, 5: 3, 6: 3, 7: 4, 8: 4, 9: 4, 10: 4, 11: 5, 12: 5, 13: 5, 14: 6, 15: 6}
 SECOES_DO_MAPA = frozenset({f"A.{n}" for n in range(1, 8)} | {f"B.{n}" for n in (2, 3, 4, 7, 9, 12, 15, 16)})
 TETOS_POR_PARTE = {  # palavras da prosa (fora de blocos de código) por parte; com pares: n × (243 + 410) + 200
-    "manual/README.md": 500, "manual/00-antes-de-comecar.md": 1500, "manual/01-o-que-e-o-morg-laws.md": 1000,
+    "manual/README.md": 500, "manual/cap-01-duas-empresas.md": 1400,
     "manual/02-preparar-o-computador.md": 2650, "manual/03-instalar.md": 3465, "manual/04-pedir.md": 2812, "manual/05-sessoes.md": 5424,
     "manual/06-o-ciclo-de-uma-mudanca.md": 3465, "manual/07-as-regras.md": 2000,
     "manual/08-como-se-garante.md": 2700, "manual/09-quando-da-errado.md": 1506, "manual/10-glossario.md": 1800,

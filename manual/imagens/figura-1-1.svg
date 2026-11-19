@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 324 170" width="324" height="170" fill="none" stroke="#1b2238" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Eu, à esquerda: a cabeça e os ombros, e embaixo as três coisas que faço: pedir (balão), aprovar (visto), conferir (lupa). -->
+  <circle cx="54" cy="30" r="14" stroke-width="1.2"/>
+  <path d="M28 70 C28 44 80 44 80 70" stroke-width="1.2"/>
+  <rect x="14" y="100" width="28" height="20" rx="8" stroke-width="0.8"/>
+  <path d="M22 120 L20 128 L28 120" stroke-width="0.8"/>
+  <path d="M52 114 L58 122 L72 102" stroke-width="1.2"/>
+  <circle cx="40" cy="146" r="9" stroke-width="0.8"/>
+  <path d="M47 153 L56 162" stroke-width="0.8"/>
+  <!-- O que passa entre nós: texto, nos dois sentidos. -->
+  <path d="M96 62 H228 M104 55 L96 62 L104 69 M220 55 L228 62 L220 69" stroke-width="1.2"/>
+  <path d="M130 84 H194 M130 96 H194 M130 108 H170" stroke-width="0.8"/>
+  <!-- O agente, à direita: a cabeça com a antena, e embaixo as duas coisas que faz: propor (folha) e escrever (lápis). -->
+  <path d="M270 6 V16 M264 6 H276" stroke-width="1.2"/>
+  <rect x="244" y="16" width="52" height="40" rx="10" stroke-width="1.2"/>
+  <circle cx="260" cy="32" r="5" stroke-width="0.8"/>
+  <circle cx="280" cy="32" r="5" stroke-width="0.8"/>
+  <path d="M258 46 H282" stroke-width="0.8"/>
+  <path d="M244 100 H274 V132 H244 Z" stroke-width="0.8"/>
+  <path d="M250 110 H268 M250 118 H268" stroke-width="0.8"/>
+  <path d="M284 138 L300 108 L306 112 L290 142 L283 144 Z" stroke-width="1.2"/>
+</svg>

@@ -65,7 +65,9 @@
   let fins = query(marca-do-fim).map(m => m.location().page())
   let artes = query(<arte-da-parte>).map(m => m.location().page())
   for (fim, arte) in fins.zip(artes) {
-    if arte != fim + 1 { panic("a arte da parte está na página " + str(arte) + " e o capítulo anterior acaba na " + str(fim) + ": ajuste o capítulo para acabar numa página ímpar") }
+    // A arte cai sempre numa página par (o título da parte, na ímpar seguinte). Se o capítulo anterior acaba numa página par,
+    // `vai-para("even")` deixa uma página em branco (sem cabeçalho nem número), como num livro: a arte vem 2 páginas depois.
+    if calc.even(arte) == false or arte < fim + 1 or arte > fim + 2 { panic("a arte da parte está na página " + str(arte) + " e o capítulo anterior acaba na " + str(fim) + ": a arte tem de abrir numa página par, no máximo uma página em branco depois do fim") }
   }
 }
 

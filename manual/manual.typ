@@ -8,15 +8,15 @@
 #import "molde/titulos.typ": *
 #import "molde/notas.typ": *
 
-#let partes = ("00-antes-de-comecar", "01-o-que-e-o-morg-laws", "02-preparar-o-computador", "03-instalar", "04-pedir", "05-sessoes",
+#let partes = ("02-preparar-o-computador", "03-instalar", "04-pedir", "05-sessoes",
   "06-o-ciclo-de-uma-mudanca", "07-as-regras", "08-como-se-garante", "09-quando-da-errado", "10-glossario",
   "11-pedidos-prontos", "12-como-este-manual-foi-feito")
 // O Typst não sabe se um arquivo existe: cada fase acrescenta aqui a parte que escreveu (as outras não partem a compilação).
-#let escritas = ("00-antes-de-comecar", "01-o-que-e-o-morg-laws", "02-preparar-o-computador", "03-instalar", "04-pedir", "05-sessoes",
+#let escritas = ("02-preparar-o-computador", "03-instalar", "04-pedir", "05-sessoes",
   "06-o-ciclo-de-uma-mudanca", "07-as-regras", "08-como-se-garante", "09-quando-da-errado", "10-glossario", "11-pedidos-prontos", "12-como-este-manual-foi-feito")
 
 // O livro novo, na ordem do mapa: os capítulos e as peças já escritos (o verificador confere-os com o git e só neles vale N1 a N7).
-#let capitulos-novos = ()
+#let capitulos-novos = ("cap-01-duas-empresas",)
 #let pecas-novas = ("prefacio", "como-ler", "referencias")
 
 // A parte de cada capítulo (pelo número) e o título-pergunta de cada parte; cada sessão acrescenta a arte das suas partes.
@@ -27,7 +27,14 @@
 } else { (none, none) }
 
 #let commit = sys.inputs.at("commit", default: none)
-#let escopo-do-markdown = (marca-de-par: marca-de-par)
+// A figura de um capítulo: o desenho (o caminho vale a partir deste arquivo) e a legenda, que já traz o «Figura N.M» do alt do Markdown.
+#let figura-do-capitulo(fonte, alt: none) = block(width: 100%, breakable: false, above: 14pt, below: 14pt, {
+  set par(first-line-indent: 0pt, justify: false)
+  align(center, image(fonte, width: 82%))
+  v(6pt)
+  text(font: fonte-titulos, size: 8.5pt, fill: cinza-escuro, alt)
+})
+#let escopo-do-markdown = (marca-de-par: marca-de-par, image: figura-do-capitulo)
 
 #set document(title: nome-da-obra + ": " + lower(subtitulo-da-obra))
 #show: configura
