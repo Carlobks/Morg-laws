@@ -1,0 +1,36 @@
+# As marcas das histórias do livro: uma linha por marca, no formato «<arquivo>: <marca>» (o arquivo sem «manual/» nem «.md»).
+# O teste reprova se uma marca listada não aparecer, à letra, no texto do arquivo, ou se o arquivo não for um dos novos do livro.
+# A marca é o detalhe que o autor deu e que não pode ser resumido: a comparação, o objeto, o lugar, o tempo, a ponta para o presente.
+# Cada marca foi conferida no texto antes de entrar. Este arquivo é público.
+prefacio: desempregado
+prefacio: videoaulas
+prefacio: relógio animado
+prefacio: dois meses
+prefacio: Clóvis de Barros
+prefacio: Cenora
+prefacio: The Legend of Zelda
+prefacio: tediosas
+prefacio: ganharam vida
+prefacio: projeto no drive
+prefacio: só batendo papo
+prefacio: Competente o Suficiente
+cap-01-duas-empresas: só batendo papo
+cap-01-duas-empresas: E eu, de início, estava.
+cap-01-duas-empresas: Me sinto um mentalista
+cap-01-duas-empresas: descrever em palavras
+cap-01-duas-empresas: Megazord
+cap-01-duas-empresas: Power Rangers
+cap-01-duas-empresas: eu ficava louco
+cap-01-duas-empresas: escrevi regras e skills
+cap-01-duas-empresas: falar menos
+cap-01-duas-empresas: bem rígido
+cap-01-duas-empresas: extremamente flexível
+cap-01-duas-empresas: skill de design
+cap-01-duas-empresas: Morg-laws
+cap-01-duas-empresas: AGENTS.md
+cap-01-duas-empresas: o uso real
+cap-01-duas-empresas: Sessão
+cap-01-duas-empresas: Repositório
+cap-01-duas-empresas: Git
+cap-01-duas-empresas: Commit
+cap-01-duas-empresas: Push

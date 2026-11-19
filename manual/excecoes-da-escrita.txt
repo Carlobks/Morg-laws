@@ -1,0 +1,7 @@
+# O que o livro de hoje ainda não cumpre nos testes da escrita, à vista. Uma linha por caso:
+#   arquivo | teste | trecho | ronda
+# arquivo: o nome sem «manual/» nem «.md»; teste: dois-pontos, marcas, termos-primeira-mencao, termos-glossario, e-por-paragrafo;
+# trecho: o que o teste mostra (os 40 primeiros caracteres do parágrafo, a marca ou o termo); ronda: a ronda da leitura do autor
+# que já o aponta (ex.: «ronda 3») ou «novo».
+# O teste aceita só o que está aqui, e uma exceção que já não acontece também reprova: a lista só encolhe, até ficar vazia.
+# Este arquivo é público.

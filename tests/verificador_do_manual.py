@@ -8,6 +8,7 @@ regras foram medidas. As funções recebem a raiz e a lista de arquivos (ou o no
 serem provados numa pasta temporária."""
 
 import re
+from collections import namedtuple
 
 import dados_do_catalogo as catalogo
 import lingua_do_brasil
@@ -25,8 +26,10 @@ TETO_DA_TEORIA = 410
 MOLDE = "manual/manual.typ"
 PASTA_DO_MOLDE = "manual/molde/"
 TETO_DO_MOLDE_EM_LINHAS = 150
+ARQUIVO_DE_MARCAS = "manual/marcas-das-historias.txt"
+ARQUIVO_DE_EXCECOES = "manual/excecoes-da-escrita.txt"
 FORA_DO_TETO = ("manual/fontes/", "manual/imagens/", "manual/pessoas-citaveis.txt", "manual/nomes-citaveis.txt",
-                "manual/palavras-que-abrem-frase.txt")
+                "manual/palavras-que-abrem-frase.txt", ARQUIVO_DE_MARCAS, ARQUIVO_DE_EXCECOES)
 # O livro novo (o mapa do §1 do plano): os nomes dos arquivos, sem `manual/` e sem `.md`. Um arquivo novo só vale depois de listado
 # no molde (`capitulos-novos`, `pecas-novas` em manual.typ): o alcance dos testes novos é essa lista, e as partes de hoje ficam de fora.
 CAPITULOS = ("cap-01-duas-empresas", "cap-02-uma-pasta-que-lembra", "cap-03-instalar-skills-e-regras", "cap-04-as-barreiras",
@@ -471,6 +474,105 @@ def notas_e_referencias(raiz, arquivos, novos):
                     if s.lower() not in fontes_md]
 
 
+TETO_DE_DOIS_PONTOS = 1  # por parágrafo de prosa; medido nos três arquivos novos (no máximo 1) antes de se fixar
+Achado = namedtuple("Achado", "arquivo teste trecho mensagem")
+LINK_COM_TEXTO = re.compile(r"\[([^\]]*)\]\([^)\s]*\)")
+HORA = re.compile(r"\d:\d\d")
+
+
+def chave_do_arquivo(nome):
+    """`manual/prefacio.md` → `prefacio`: o nome com que os arquivos de dados da escrita chamam o arquivo."""
+    return nome.removeprefix(PASTA_DO_MANUAL).removesuffix(".md")
+
+
+def linhas_de_dados(texto):
+    """As linhas de um arquivo de dados (`.txt`): sem as em branco e sem as de comentário (`#`)."""
+    return [linha.strip() for linha in texto.splitlines() if linha.strip() and not linha.lstrip().startswith("#")]
+
+
+def ler_se_existe(raiz, nome):
+    return ler(raiz / nome) if (raiz / nome).exists() else ""
+
+
+def blocos_de_prosa(texto):
+    """Os parágrafos de prosa, um por bloco: sem códigos, listas, tabelas, títulos, citações, notas nem imagens."""
+    return [bloco for paragrafo in paragrafos(texto_de_prosa(texto)) if not paragrafo.lstrip().startswith(">")
+            for bloco in blocos_do_paragrafo(paragrafo)
+            if bloco and not ABRE_BLOCO.match(bloco) and not bloco.startswith(("[^", "!["))]
+
+
+def dois_pontos_na_prosa(nome, texto):
+    """Poucos dois-pontos: no máximo TETO_DE_DOIS_PONTOS por parágrafo de prosa. Ficam de fora as listas, os blocos, as
+    notas, as citações, os links (o endereço) e as horas (`14:30`)."""
+    achados = []
+    for bloco in blocos_de_prosa(texto):
+        limpo = HORA.sub(" ", fontes.URL.sub(" ", LINK_COM_TEXTO.sub(r"\1", bloco)))
+        if (n := limpo.count(":")) > TETO_DE_DOIS_PONTOS:
+            achados.append(Achado(chave_do_arquivo(nome), "dois-pontos", bloco[:40],
+                                  f"{nome}: {n} dois-pontos num parágrafo (teto {TETO_DE_DOIS_PONTOS}) — escreva a frase "
+                                  f"inteira, com o verbo — «{bloco[:40]}…»"))
+    return achados
+
+
+def marcas_do_arquivo(texto):
+    """({arquivo: [marca]}, erros) do `marcas-das-historias.txt`: uma linha por marca, `<arquivo>: <marca>`."""
+    marcas, erros = {}, []
+    for linha in linhas_de_dados(texto):
+        arquivo, separador, marca = linha.partition(": ")
+        if separador and arquivo and marca.strip():
+            marcas.setdefault(arquivo, []).append(marca.strip())
+        else:
+            erros.append(f"{ARQUIVO_DE_MARCAS}: linha fora do formato «<arquivo>: <marca>» — «{linha}»")
+    return marcas, erros
+
+
+def marcas_que_faltam(nome, texto, marcas):
+    """Cada marca listada para o arquivo aparece, à letra, no texto dele (fora dos blocos de código; o código inline conta).
+    Prova que o detalhe de uma história não foi cortado; não prova que ela está bem contada."""
+    chave, corpo = chave_do_arquivo(nome), "\n".join(prosa(texto.splitlines()))
+    return [Achado(chave, "marcas", marca, f"{nome}: falta a marca «{marca}» da história (ver {ARQUIVO_DE_MARCAS})")
+            for marca in marcas.get(chave, []) if marca not in corpo]
+
+
+def marcas_de_arquivo_inexistente(marcas, novos):
+    """Uma marca listada para um arquivo que não é um dos novos também reprova."""
+    existentes = {chave_do_arquivo(n) for n in novos}
+    return [Achado(chave, "marcas", chave, f"{ARQUIVO_DE_MARCAS}: marca para «{chave}», que não é um arquivo novo do livro")
+            for chave in marcas if chave not in existentes]
+
+
+def excecoes_da_escrita(texto):
+    """({(arquivo, teste, trecho)}, erros) do `excecoes-da-escrita.txt`: `arquivo | teste | trecho | ronda`."""
+    excecoes, erros = set(), []
+    for linha in linhas_de_dados(texto):
+        campos = [campo.strip() for campo in linha.split(" | ", 3)]
+        if len(campos) == 4 and all(campos):
+            excecoes.add(tuple(campos[:3]))
+        else:
+            erros.append(f"{ARQUIVO_DE_EXCECOES}: linha fora do formato «arquivo | teste | trecho | ronda» — «{linha}»")
+    return excecoes, erros
+
+
+VERIFICACOES_DA_ESCRITA = (dois_pontos_na_prosa,)
+
+
+def erros_da_escrita(raiz, arquivos, novos):
+    """Os testes da escrita nos arquivos novos. O livro de hoje só pode falhar o que `excecoes-da-escrita.txt` lista (com
+    a ronda da leitura do autor que já o aponta, ou «novo»); uma exceção que já não acontece reprova, para a lista só
+    encolher."""
+    marcas, erros = marcas_do_arquivo(ler_se_existe(raiz, ARQUIVO_DE_MARCAS))
+    excecoes, erros_da_lista = excecoes_da_escrita(ler_se_existe(raiz, ARQUIVO_DE_EXCECOES))
+    existentes = [n for n in novos if n in arquivos]
+    achados = marcas_de_arquivo_inexistente(marcas, existentes)
+    for nome in existentes:
+        texto = ler(raiz / nome)
+        achados += marcas_que_faltam(nome, texto, marcas)
+        achados += [a for verificacao in VERIFICACOES_DA_ESCRITA for a in verificacao(nome, texto)]
+    chaves = {(a.arquivo, a.teste, a.trecho) for a in achados}
+    return (erros + erros_da_lista + [a.mensagem for a in achados if a[:3] not in excecoes]
+            + [f"{ARQUIVO_DE_EXCECOES}: «{' | '.join(e)}» já não acontece — apague a linha" for e in sorted(excecoes - chaves)])
+
+
 VERIFICACOES_DOS_NOVOS = (codigos_internos, notas_fecham, remissoes_existem, comandos_so_no_apendice_b, nao_testado_a_vista,
                           figuras_dos_capitulos, vozes_sem_decisao_na_nota)
 
@@ -502,4 +604,5 @@ def erros_do_manual(raiz, arquivos, novos=None):
         erros += paginas_sem_entrada(nome, texto, conhecidas)
         erros += [erro for verificacao in VERIFICACOES_DOS_NOVOS * (nome in novos) for erro in verificacao(nome, texto)]
     erros += notas_e_referencias(raiz, arquivos, novos) + artes_das_partes(raiz, arquivos, novos)
+    erros += erros_da_escrita(raiz, arquivos, novos)
     return erros + erros_do_alcance_total(raiz, arquivos, novos) * ALCANCE_TOTAL

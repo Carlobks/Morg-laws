@@ -350,6 +350,121 @@ class ListaDasPartesDoMolde(ManualTemporario):
                 self.assertIn("partes", erros[0])
 
 
+class DoisPontosNaProsa(unittest.TestCase):
+
+    def test_dois_dois_pontos_no_mesmo_paragrafo_reprovam(self):
+        achados = verificador.dois_pontos_na_prosa("manual/prefacio.md", "Ele disse: sim. Depois contou: tudo.\n")
+        self.assertEqual([(a.arquivo, a.teste) for a in achados], [("prefacio", "dois-pontos")])
+        self.assertEqual(achados[0].trecho, "Ele disse: sim. Depois contou: tudo.")
+        self.assertIn("2 dois-pontos", achados[0].mensagem)
+
+    def test_um_por_paragrafo_passa_mesmo_em_varios_paragrafos(self):
+        self.assertEqual(verificador.dois_pontos_na_prosa("manual/prefacio.md", "Ele disse: sim.\n\nEla disse: não.\n"), [])
+
+    def test_lista_tabela_citacao_nota_codigo_link_e_hora_ficam_de_fora(self):
+        texto = ("- um: dois: três\n\n| a: b: c |\n\n> citação: com: muitos\n\n[^n]: nota: com: muitos\n\n"
+                 "```pedido\nfaça: isto: já\n```\n\nVeja [a: b](https://example.com/x) e https://example.org/y: depois.\n\n"
+                 "Às 14:30 e às 15:45 há reunião.\n\nUse `a: b: c` aqui.\n")
+        self.assertEqual(verificador.dois_pontos_na_prosa("manual/prefacio.md", texto), [])
+
+    def test_o_teto_e_um(self):
+        self.assertEqual(verificador.TETO_DE_DOIS_PONTOS, 1)
+
+
+class MarcasDasHistorias(unittest.TestCase):
+
+    def test_marca_que_falta_reprova_e_a_que_esta_passa(self):
+        marcas = {"prefacio": ["Cenora", "dois meses"]}
+        achados = verificador.marcas_que_faltam("manual/prefacio.md", "Tinha o apelido de Cenora.\n", marcas)
+        self.assertEqual([(a.arquivo, a.teste, a.trecho) for a in achados], [("prefacio", "marcas", "dois meses")])
+        self.assertEqual(verificador.marcas_que_faltam("manual/prefacio.md", "Cenora durou dois meses.\n", marcas), [])
+
+    def test_a_marca_vale_a_letra_e_o_codigo_inline_conta_mas_o_bloco_nao(self):
+        marcas = {"cap-01": ["AGENTS.md", "pedido"]}
+        texto = "O `AGENTS.md` fica.\n\n```pedido\npedido\n```\n"
+        achados = verificador.marcas_que_faltam("manual/cap-01.md", texto, marcas)
+        self.assertEqual([a.trecho for a in achados], ["pedido"])
+        self.assertEqual(verificador.marcas_que_faltam("manual/cap-01.md", "Agents.md\n", marcas)[0].trecho, "AGENTS.md")
+
+    def test_arquivo_sem_marcas_passa(self):
+        self.assertEqual(verificador.marcas_que_faltam("manual/prefacio.md", "x\n", {"outro": ["y"]}), [])
+
+    def test_marca_de_arquivo_que_nao_existe_reprova(self):
+        marcas = {"prefacio": ["a"], "cap-99": ["b"]}
+        achados = verificador.marcas_de_arquivo_inexistente(marcas, ["manual/prefacio.md"])
+        self.assertEqual([(a.arquivo, a.teste) for a in achados], [("cap-99", "marcas")])
+
+    def test_o_arquivo_de_marcas_le_arquivo_dois_pontos_marca(self):
+        marcas, erros = verificador.marcas_do_arquivo("# nota\n\nprefacio: Cenora\nprefacio: Clóvis: de Barros\ncap-01: x\n")
+        self.assertEqual(marcas, {"prefacio": ["Cenora", "Clóvis: de Barros"], "cap-01": ["x"]})
+        self.assertEqual(erros, [])
+
+    def test_linha_sem_o_formato_reprova(self):
+        for linha in ("sem separador", "prefacio: ", "prefacio:Cenora"):
+            with self.subTest(linha=linha):
+                marcas, erros = verificador.marcas_do_arquivo(linha + "\n")
+                self.assertEqual((marcas, len(erros)), ({}, 1))
+
+
+class ExcecoesDaEscrita(ManualTemporario):
+    """A lista de exceções à vista: o livro de hoje só falha o que ela diz, e ela só encolhe."""
+
+    DOIS = "Ele disse: sim. Depois contou: tudo, sem parar.\n"
+    LINHA = "prefacio | dois-pontos | Ele disse: sim. Depois contou: tudo, sem | novo\n"
+
+    def erros_da_escrita(self, prefacio, marcas="", excecoes=""):
+        self.escrever("manual/prefacio.md", prefacio)
+        self.escrever(verificador.ARQUIVO_DE_MARCAS, marcas)
+        self.escrever(verificador.ARQUIVO_DE_EXCECOES, excecoes)
+        return verificador.erros_da_escrita(self.raiz, ["manual/prefacio.md"], ["manual/prefacio.md"])
+
+    def test_sem_arquivos_de_dados_nao_ha_erro(self):
+        self.escrever("manual/prefacio.md", "Ele disse: sim.\n")
+        self.assertEqual(verificador.erros_da_escrita(self.raiz, ["manual/prefacio.md"], ["manual/prefacio.md"]), [])
+
+    def test_falha_fora_da_lista_reprova_e_dentro_da_lista_passa(self):
+        erros = self.erros_da_escrita(self.DOIS)
+        self.assertEqual(len(erros), 1)
+        self.assertIn("2 dois-pontos", erros[0])
+        self.assertEqual(self.erros_da_escrita(self.DOIS, excecoes=self.LINHA), [])
+
+    def test_excecao_que_ja_nao_acontece_reprova(self):
+        erros = self.erros_da_escrita("Ele disse: sim.\n", excecoes=self.LINHA)
+        self.assertEqual(len(erros), 1)
+        self.assertIn("já não acontece", erros[0])
+
+    def test_linha_da_lista_sem_os_quatro_campos_reprova(self):
+        for linha in ("prefacio | dois-pontos | x", "prefacio | dois-pontos | x | ", " | dois-pontos | x | novo"):
+            with self.subTest(linha=linha):
+                erros = self.erros_da_escrita("Ele disse: sim.\n", excecoes=linha + "\n")
+                self.assertEqual(len(erros), 1)
+                self.assertIn("arquivo | teste | trecho | ronda", erros[0])
+
+    def test_as_marcas_entram_na_conta_e_a_linha_mal_feita_reprova(self):
+        erros = self.erros_da_escrita("Texto.\n", marcas="prefacio: Cenora\ncap-99: x\nlinha mal feita\n")
+        self.assertEqual(len(erros), 3)
+        self.assertTrue(any("falta a marca" in e for e in erros))
+        self.assertTrue(any("cap-99" in e for e in erros))
+        self.assertTrue(any("linha mal feita" in e for e in erros))
+
+    def test_o_alcance_e_so_o_dos_arquivos_novos(self):
+        self.escrever("manual/prefacio.md", "Texto.\n")
+        self.escrever("manual/04-pedir.md", self.DOIS)
+        self.assertEqual(verificador.erros_da_escrita(self.raiz, ["manual/04-pedir.md", "manual/prefacio.md"],
+                                                      ["manual/prefacio.md"]), [])
+
+    def test_o_manual_passa_pelo_erros_do_manual(self):
+        self.escrever("manual/prefacio.md", self.DOIS)
+        erros = verificador.erros_do_manual(self.raiz, ["manual/prefacio.md"], ["manual/prefacio.md"])
+        self.assertEqual(len([e for e in erros if "dois-pontos" in e]), 1)
+
+    def test_os_arquivos_de_dados_ficam_fora_do_teto(self):
+        for nome in (verificador.ARQUIVO_DE_MARCAS, verificador.ARQUIVO_DE_EXCECOES):
+            with self.subTest(nome=nome):
+                self.escrever(nome, "x\n" * 5000)
+                self.assertEqual(verificador.erros_de_teto_por_parte(self.raiz, [nome]), [])
+
+
 class ManualDoRepositorio(unittest.TestCase):
     maxDiff = None
 
