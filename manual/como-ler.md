@@ -10,14 +10,14 @@ Os comandos não estão nos capítulos. Estão todos no Apêndice B, capítulo a
 
 ## O que este livro não explica
 
-Tudo o que escrevo foi feito no app de desktop do Claude, com o Claude Code, e é só disso que posso falar com a minha experiência. O resto eu não testei, e digo isso no lugar onde ele aparece:
+Tudo o que escrevo foi feito no app de desktop do Claude, com o Claude Code, e é só disso que posso falar com a minha experiência. O ERP e os meus projetos foram feitos no Windows, onde testei os comandos, e há um mês uso o Linux (Omarchy). O resto eu não testei, e digo isso no lugar onde ele aparece:
 
 - o terminal: os comandos estão no Apêndice B, e cada seção que depende dele leva a marca “não testado pelo autor”;
-- o Windows e o macOS: usei só o Linux, e o que escrevo sobre os outros vem da documentação oficial de cada programa;
+- o macOS: nunca o usei, e o que escrevo sobre ele vem da documentação oficial de cada programa;
 - o Codex: segue o mesmo padrão de skills, segundo a documentação dele,[^codex] mas eu nunca o usei; onde o livro diz como algo funciona nele, vem da documentação e não da prática;
-- as regras do Morg-laws: elas saíram de um projeto real, em uso, e a prova delas é o uso real. As regras não foram medidas, e nenhum texto aqui diz o contrário.
+- as regras do Morg-laws: elas saíram do ERP, que está ativo hoje, e dos projetos pessoais que fui fazendo, e a prova delas é o uso real. O que foi medido está escrito, e o que não foi medido vem indicado.
 
-Também não ensino a programar. Eu mesmo não escrevo código: o que este livro mostra é o que sobra para quem pede, aprova e confere.
+Também não ensino a programar. Eu mesmo não escrevo código, e o que este livro mostra é o que sobra para quem pede, aprova e confere.
 
 ## Como o livro cita
 
@@ -27,7 +27,7 @@ As fontes vão em notas numeradas, que recomeçam em cada capítulo e estão jun
 
 ## Antes de começar
 
-Este livro é o achado próprio de um não profissional, não uma crítica a ninguém. Eu estou aprendendo, e o que está aqui é o que uso em projetos reais, não um padrão da área. Para acompanhar, você precisa de um computador, de uma conta paga no Claude (o Capítulo 2 explica) e da disposição de errar e consertar, como eu fiz. Como o repositório do Morg-laws é público, não há aqui o nome civil de ninguém nem dado pessoal: só o nome com que assino, Carlobks.
+Este livro é o achado próprio de um não profissional, não uma crítica a ninguém. Eu estou aprendendo, e o que está aqui é o que uso em projetos reais, não um padrão da área. Para acompanhar, você precisa de um computador, de uma conta paga no Claude (o Capítulo 2 explica) e da disposição de errar e consertar, como eu fiz. Como o repositório do Morg-laws é público, não há aqui o nome civil de ninguém nem dado pessoal: só o nome com que assino, Carlobks, e fique tranquilo, o resto do meu nome está guardado num cofre onde nem eu lembro a combinação.
 
 [^codex]: Documentação de skills do Codex: [developers.openai.com/codex/skills](https://developers.openai.com/codex/skills).
 [^vozes]: Decisão do autor (2026-11-19). Porquê: o leitor separa assim o que vem de uma fonte do que é uma escolha de uma pessoa.
