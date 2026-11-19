@@ -477,6 +477,11 @@ def notas_e_referencias(raiz, arquivos, novos):
 
 
 TETO_DE_DOIS_PONTOS = 1  # por parágrafo de prosa; medido nos três arquivos novos (no máximo 1) antes de se fixar
+# O «e» por 100 palavras, medido nos parágrafos de prosa de 40 palavras ou mais dos três arquivos novos: o §1 do Prefácio, que o
+# autor achou mau, tem 14 «e» em 170 palavras (8,2); os que ele não apontou vão de 0 a 6,5 (o maior: 4 «e» em 62 palavras no
+# «Como ler»). O teto 7,0 fica entre os dois. Abaixo de 40 palavras um «e» pesa demais (1 em 26 já dá 3,8).
+TETO_DE_E_POR_CEM_PALAVRAS = 7.0
+MINIMO_DE_PALAVRAS_PARA_O_E = 40
 Achado = namedtuple("Achado", "arquivo teste trecho mensagem")
 LINK_COM_TEXTO = re.compile(r"\[([^\]]*)\]\([^)\s]*\)")
 HORA = re.compile(r"\d:\d\d")
@@ -519,6 +524,26 @@ def dois_pontos_na_prosa(nome, texto):
             achados.append(Achado(chave_do_arquivo(nome), "dois-pontos", bloco[:40],
                                   f"{nome}: {n} dois-pontos num parágrafo (teto {TETO_DE_DOIS_PONTOS}) — escreva a frase "
                                   f"inteira, com o verbo — «{bloco[:40]}…»"))
+    return achados
+
+
+E_QUE_LIGA = re.compile(r"(?<![\w.])e(?!\w|\.\w)", re.IGNORECASE)
+VIRGULA_E = re.compile(r",\s+e(?!\w|\.\w)", re.IGNORECASE)
+
+
+def e_por_paragrafo(nome, texto):
+    """Não repita o «e»: num parágrafo de prosa de MINIMO_DE_PALAVRAS_PARA_O_E palavras ou mais, no máximo
+    TETO_DE_E_POR_CEM_PALAVRAS «e» por 100 palavras. Conta os «e» inteiros (também o que abre a frase e o «, e»); a
+    mensagem diz à parte os que vêm depois de vírgula."""
+    achados = []
+    for bloco in blocos_de_prosa(texto):
+        palavras, n = len(bloco.split()), len(E_QUE_LIGA.findall(bloco))
+        if palavras >= MINIMO_DE_PALAVRAS_PARA_O_E and n * 100 / palavras > TETO_DE_E_POR_CEM_PALAVRAS:
+            medida, teto = (f"{x:.1f}".replace(".", ",") for x in (n * 100 / palavras, TETO_DE_E_POR_CEM_PALAVRAS))
+            achados.append(Achado(chave_do_arquivo(nome), "e-por-paragrafo", bloco[:40],
+                                  f"{nome}: {n} «e» em {palavras} palavras ({medida} por 100; "
+                                  f"{len(VIRGULA_E.findall(bloco))} depois de vírgula; teto {teto}) — "
+                                  f"ligue menos orações com «e» — «{bloco[:40]}…»"))
     return achados
 
 
@@ -613,7 +638,7 @@ def erros_dos_termos(raiz, ordem, textos):
     return erros, termos_por_explicar(termos, ordem, textos) + termos_fora_do_glossario(termos, glossario)
 
 
-VERIFICACOES_DA_ESCRITA = (dois_pontos_na_prosa,)
+VERIFICACOES_DA_ESCRITA = (dois_pontos_na_prosa, e_por_paragrafo)
 
 
 def erros_da_escrita(raiz, arquivos, novos):

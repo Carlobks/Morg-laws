@@ -5,6 +5,7 @@
 # que já o aponta (ex.: «ronda 3») ou «novo».
 # O teste aceita só o que está aqui, e uma exceção que já não acontece também reprova: a lista só encolhe, até ficar vazia.
 # Este arquivo é público.
+prefacio | e-por-paragrafo | Em outubro de 2025, comecei com o meu ir | ronda 3
 prefacio | termos-primeira-mencao | Godot | ronda 3
 prefacio | termos-primeira-mencao | JavaScript | ronda 3
 prefacio | termos-primeira-mencao | Python | ronda 3

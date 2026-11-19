@@ -371,6 +371,45 @@ class DoisPontosNaProsa(unittest.TestCase):
         self.assertEqual(verificador.TETO_DE_DOIS_PONTOS, 1)
 
 
+def paragrafo_com_e(n_de_e, palavras=50):
+    """Um parágrafo de `palavras` palavras com `n_de_e` «e» a ligar (o resto são «x»), o primeiro depois de vírgula."""
+    corpo = ["x"] * (palavras - n_de_e - 1) + ["e"] * (n_de_e - 1)
+    return "Começo, e " + " ".join(corpo) + "."
+
+
+class ENoParagrafo(unittest.TestCase):
+
+    def achados(self, texto):
+        return verificador.e_por_paragrafo("manual/prefacio.md", texto + "\n")
+
+    def test_paragrafo_com_e_demais_reprova_e_a_mensagem_diz_as_medidas(self):
+        achados = self.achados(paragrafo_com_e(5, palavras=50))
+        self.assertEqual([(a.arquivo, a.teste) for a in achados], [("prefacio", "e-por-paragrafo")])
+        self.assertIn("5 «e» em 50 palavras (10,0 por 100; 1 depois de vírgula; teto 7,0)", achados[0].mensagem)
+
+    def test_o_teto_e_por_cem_palavras_e_o_limite_passa(self):
+        self.assertEqual(self.achados(paragrafo_com_e(3, palavras=50)), [])   # 6,0 por 100
+        self.assertEqual(self.achados(paragrafo_com_e(7, palavras=100)), [])  # 7,0: o teto passa
+        self.assertEqual(len(self.achados(paragrafo_com_e(8, palavras=100))), 1)
+
+    def test_paragrafo_curto_nao_conta(self):
+        curto = paragrafo_com_e(5, palavras=verificador.MINIMO_DE_PALAVRAS_PARA_O_E - 1)
+        self.assertEqual(self.achados(curto), [])
+        self.assertEqual(len(self.achados(paragrafo_com_e(5, palavras=verificador.MINIMO_DE_PALAVRAS_PARA_O_E))), 1)
+
+    def test_conta_o_e_inteiro_com_maiuscula_e_nao_o_que_esta_dentro_de_outra_palavra(self):
+        texto = "E " + "x " * 20 + "e " * 6 + "é ele, em eu e.g. código e" + " y" * 30
+        achados = self.achados(texto)
+        self.assertEqual(len(achados), 1)
+        self.assertIn("8 «e»", achados[0].mensagem)
+
+    def test_lista_tabela_citacao_nota_e_bloco_ficam_de_fora(self):
+        muitos = " e ".join(["x"] * 30)
+        texto = (f"- {muitos}\n\n| {muitos} |\n\n> {muitos}\n\n[^n]: {muitos}\n\n```\n{muitos}\n```\n\nUse `{muitos}` aqui "
+                 + "palavra " * 40)
+        self.assertEqual(self.achados(texto), [])
+
+
 class MarcasDasHistorias(unittest.TestCase):
 
     def test_marca_que_falta_reprova_e_a_que_esta_passa(self):
