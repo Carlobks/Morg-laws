@@ -5,3 +5,31 @@
 # que já o aponta (ex.: «ronda 3») ou «novo».
 # O teste aceita só o que está aqui, e uma exceção que já não acontece também reprova: a lista só encolhe, até ficar vazia.
 # Este arquivo é público.
+prefacio | termos-primeira-mencao | Godot | ronda 3
+prefacio | termos-primeira-mencao | JavaScript | ronda 3
+prefacio | termos-primeira-mencao | Python | ronda 3
+prefacio | termos-primeira-mencao | HTML | novo
+prefacio | termos-primeira-mencao | GitHub | novo
+prefacio | termos-primeira-mencao | YouTube | novo
+prefacio | termos-primeira-mencao | Antigravity | novo
+prefacio | termos-primeira-mencao | vibe coding | novo
+prefacio | termos-primeira-mencao | script | novo
+prefacio | termos-primeira-mencao | Claude | novo
+prefacio | termos-primeira-mencao | git | novo
+como-ler | termos-primeira-mencao | skill | novo
+como-ler | termos-primeira-mencao | Omarchy | novo
+como-ler | termos-primeira-mencao | Codex | novo
+glossario | termos-glossario | Godot | ronda 3
+glossario | termos-glossario | GDScript | ronda 3
+glossario | termos-glossario | JavaScript | ronda 3
+glossario | termos-glossario | Python | ronda 3
+glossario | termos-glossario | HTML | novo
+glossario | termos-glossario | GitHub | novo
+glossario | termos-glossario | YouTube | novo
+glossario | termos-glossario | Antigravity | novo
+glossario | termos-glossario | vibe coding | novo
+glossario | termos-glossario | ERP | ronda 1
+glossario | termos-glossario | script | novo
+glossario | termos-glossario | Claude | novo
+glossario | termos-glossario | Omarchy | novo
+glossario | termos-glossario | Codex | novo

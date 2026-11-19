@@ -1,0 +1,24 @@
+# Os termos técnicos e os produtos que o livro usa e que o leitor de fora não conhece. Uma linha por termo:
+#   <termo> | <explicação curta>
+# A explicação é o texto que o parágrafo da primeira menção do termo, na ordem de leitura do livro, tem de trazer (sem
+# distinguir maiúsculas). Com mais de uma forma aceita, separe-as por « / » (o plural, por exemplo). Quem escreve pode
+# parafrasear, desde que o parágrafo contenha uma das formas listadas aqui; ou muda-se a linha, à vista.
+# Cada termo precisa também de uma entrada no glossário (`- **termo**`, no início da linha).
+# Este arquivo também alimenta a lista de palavras que a ortografia (scripts/ortografia_do_manual.sh) não estranha.
+# Este arquivo é público.
+Godot | um programa para fazer jogos
+GDScript | linguagem de programação / linguagens de programação
+JavaScript | linguagem de programação / linguagens de programação
+Python | linguagem de programação / linguagens de programação
+HTML | linguagem das páginas da internet
+GitHub | site onde se guarda o código
+YouTube | site de vídeos
+Antigravity | ferramenta do Google para programar com IA
+vibe coding | programar pedindo tudo à IA
+ERP | sistema que cobre todas as partes da empresa
+script | programa pequeno
+Claude | assistente de IA da Anthropic
+git | programa que guarda cada versão do trabalho
+skill | pasta com instruções
+Omarchy | distribuição de Linux
+Codex | agente de programação da OpenAI

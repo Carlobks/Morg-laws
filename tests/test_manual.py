@@ -406,6 +406,116 @@ class MarcasDasHistorias(unittest.TestCase):
                 self.assertEqual((marcas, len(erros)), ({}, 1))
 
 
+TERMOS = ("# comentário\n\nGodot | um programa para fazer jogos\n"
+          "Python | linguagem de programação / linguagens de programação\n")
+
+
+class TermosExplicados(unittest.TestCase):
+
+    def test_o_arquivo_de_termos_le_termo_barra_explicacao_com_formas_separadas_por_barra(self):
+        termos, erros = verificador.termos_do_arquivo(TERMOS)
+        self.assertEqual(termos, [("Godot", ["um programa para fazer jogos"]),
+                                  ("Python", ["linguagem de programação", "linguagens de programação"])])
+        self.assertEqual(erros, [])
+
+    def test_linha_de_termo_sem_explicacao_reprova(self):
+        for linha in ("Godot", "Godot | ", " | um programa", "Godot | / "):
+            with self.subTest(linha=linha):
+                termos, erros = verificador.termos_do_arquivo(linha + "\n")
+                self.assertEqual((termos, len(erros)), ([], 1))
+                self.assertIn("<termo> | <explicação>", erros[0])
+
+    def termos_por_explicar(self, textos, ordem=None):
+        termos, _ = verificador.termos_do_arquivo(TERMOS)
+        return verificador.termos_por_explicar(termos, ordem or list(textos), textos)
+
+    def test_primeira_mencao_sem_a_explicacao_reprova_e_com_ela_passa(self):
+        achados = self.termos_por_explicar({"manual/prefacio.md": "Fiz jogos no Godot, sozinho.\n"})
+        self.assertEqual([(a.arquivo, a.teste, a.trecho) for a in achados], [("prefacio", "termos-primeira-mencao", "Godot")])
+        for texto in ("Fiz jogos no Godot, um programa para fazer jogos.\n", "O Godot (um Programa Para Fazer Jogos) serve.\n"):
+            with self.subTest(texto=texto):
+                self.assertEqual(self.termos_por_explicar({"manual/prefacio.md": texto}), [])
+
+    def test_so_a_primeira_mencao_conta_na_ordem_de_leitura(self):
+        textos = {"manual/cap-01.md": "O Godot, um programa para fazer jogos.\n", "manual/prefacio.md": "Usei o Godot.\n"}
+        achados = self.termos_por_explicar(textos, ["manual/prefacio.md", "manual/cap-01.md"])
+        self.assertEqual([a.arquivo for a in achados], ["prefacio"])
+        self.assertEqual(self.termos_por_explicar(textos, ["manual/cap-01.md", "manual/prefacio.md"]), [])
+
+    def test_a_explicacao_tem_de_estar_no_mesmo_paragrafo(self):
+        texto = "Usei o Godot.\n\nÉ um programa para fazer jogos.\n"
+        self.assertEqual(len(self.termos_por_explicar({"manual/prefacio.md": texto})), 1)
+
+    def test_item_de_lista_conta_e_titulo_nota_e_codigo_nao(self):
+        item = "- o Godot: um programa para fazer jogos\n"
+        self.assertEqual(self.termos_por_explicar({"manual/prefacio.md": item}), [])
+        fora = "# Godot\n\n[^n]: o Godot\n\n```\nGodot\n```\n\nUse `Godot` aqui.\n"
+        self.assertEqual(self.termos_por_explicar({"manual/prefacio.md": fora}), [])
+
+    def test_termo_que_o_livro_nao_usa_nao_reprova_a_primeira_mencao(self):
+        self.assertEqual(self.termos_por_explicar({"manual/prefacio.md": "Nada aqui.\n"}), [])
+
+    def test_o_termo_vale_inteiro_e_com_plural_mas_nao_dentro_de_outra_palavra(self):
+        termos = [("script", ["programa pequeno"]), ("git", ["programa"])]
+        for texto, esperado in (("um script", 1), ("dois scripts", 1), ("JavaScript", 0), ("no GitHub", 0), ("o Git", 1)):
+            with self.subTest(texto=texto):
+                achados = verificador.termos_por_explicar(termos, ["manual/prefacio.md"], {"manual/prefacio.md": texto + "\n"})
+                self.assertEqual(len(achados), esperado)
+
+    def test_termo_sem_entrada_no_glossario_reprova_e_com_entrada_passa(self):
+        termos, _ = verificador.termos_do_arquivo(TERMOS)
+        achados = verificador.termos_fora_do_glossario(termos, "- **Godot**: um programa\n")
+        self.assertEqual([(a.arquivo, a.teste, a.trecho) for a in achados], [("glossario", "termos-glossario", "Python")])
+        todos = "- **godot**: x\n- **`Python`** (uma linguagem): y\n"
+        self.assertEqual(verificador.termos_fora_do_glossario(termos, todos), [])
+
+    def test_so_o_inicio_da_linha_conta_no_glossario(self):
+        termos, _ = verificador.termos_do_arquivo("Godot | x\n")
+        for glossario in ("- um **Godot** no meio\n", "Godot sem lista\n", "- **Godots**: x\n"):
+            with self.subTest(glossario=glossario):
+                self.assertEqual(len(verificador.termos_fora_do_glossario(termos, glossario)), 1)
+
+    def test_a_ordem_de_leitura_e_prefacio_como_ler_capitulos_e_o_resto(self):
+        novos = ["manual/cap-02-x.md", "manual/cap-01-x.md", "manual/prefacio.md", "manual/como-ler.md", "manual/referencias.md"]
+        self.assertEqual(verificador.ordem_de_leitura(novos),
+                         ["manual/prefacio.md", "manual/como-ler.md", "manual/cap-02-x.md", "manual/cap-01-x.md",
+                          "manual/referencias.md"])
+
+
+class TermosNoLivro(ManualTemporario):
+
+    def erros_dos_termos(self, texto, glossario="- **Godot**: x\n- **Python**: y\n", excecoes="", termos=TERMOS):
+        self.escrever("manual/prefacio.md", texto)
+        self.escrever("manual/10-glossario.md", glossario)
+        self.escrever(verificador.ARQUIVO_DE_TERMOS, termos)
+        self.escrever(verificador.ARQUIVO_DE_EXCECOES, excecoes)
+        return verificador.erros_da_escrita(self.raiz, ["manual/prefacio.md"], ["manual/prefacio.md"])
+
+    def test_termo_explicado_e_no_glossario_passa(self):
+        self.assertEqual(self.erros_dos_termos("O Godot, um programa para fazer jogos.\n"), [])
+
+    def test_termo_sem_explicacao_reprova_e_a_excecao_a_vista_o_aceita(self):
+        erros = self.erros_dos_termos("Usei o Godot.\n")
+        self.assertEqual(len(erros), 1)
+        self.assertIn("«Godot»", erros[0])
+        self.assertEqual(self.erros_dos_termos("Usei o Godot.\n", excecoes="prefacio | termos-primeira-mencao | Godot | ronda 3\n"), [])
+
+    def test_glossario_novo_manda_sobre_o_de_hoje(self):
+        self.escrever("manual/glossario.md", "- **Python**: y\n")
+        erros = self.erros_dos_termos("O Godot, um programa para fazer jogos.\n")
+        self.assertEqual(len(erros), 1)
+        self.assertIn("«- **Godot**»", erros[0])
+
+    def test_arquivo_de_termos_mal_feito_reprova(self):
+        erros = self.erros_dos_termos("x\n", termos="Godot\n")
+        self.assertEqual(len(erros), 1)
+        self.assertIn("<termo> | <explicação>", erros[0])
+
+    def test_o_arquivo_de_termos_fica_fora_do_teto(self):
+        self.escrever(verificador.ARQUIVO_DE_TERMOS, "x\n" * 5000)
+        self.assertEqual(verificador.erros_de_teto_por_parte(self.raiz, [verificador.ARQUIVO_DE_TERMOS]), [])
+
+
 class ExcecoesDaEscrita(ManualTemporario):
     """A lista de exceções à vista: o livro de hoje só falha o que ela diz, e ela só encolhe."""
 

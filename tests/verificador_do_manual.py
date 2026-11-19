@@ -28,8 +28,10 @@ PASTA_DO_MOLDE = "manual/molde/"
 TETO_DO_MOLDE_EM_LINHAS = 150
 ARQUIVO_DE_MARCAS = "manual/marcas-das-historias.txt"
 ARQUIVO_DE_EXCECOES = "manual/excecoes-da-escrita.txt"
+ARQUIVO_DE_TERMOS = "manual/termos-a-explicar.txt"
+GLOSSARIO_DE_HOJE = "manual/10-glossario.md"
 FORA_DO_TETO = ("manual/fontes/", "manual/imagens/", "manual/pessoas-citaveis.txt", "manual/nomes-citaveis.txt",
-                "manual/palavras-que-abrem-frase.txt", ARQUIVO_DE_MARCAS, ARQUIVO_DE_EXCECOES)
+                "manual/palavras-que-abrem-frase.txt", ARQUIVO_DE_MARCAS, ARQUIVO_DE_EXCECOES, ARQUIVO_DE_TERMOS)
 # O livro novo (o mapa do §1 do plano): os nomes dos arquivos, sem `manual/` e sem `.md`. Um arquivo novo só vale depois de listado
 # no molde (`capitulos-novos`, `pecas-novas` em manual.typ): o alcance dos testes novos é essa lista, e as partes de hoje ficam de fora.
 CAPITULOS = ("cap-01-duas-empresas", "cap-02-uma-pasta-que-lembra", "cap-03-instalar-skills-e-regras", "cap-04-as-barreiras",
@@ -501,6 +503,12 @@ def blocos_de_prosa(texto):
             if bloco and not ABRE_BLOCO.match(bloco) and not bloco.startswith(("[^", "!["))]
 
 
+def blocos_de_leitura(texto):
+    """Todos os blocos de texto, na ordem de leitura, com as listas, as tabelas e as citações; sem títulos, notas nem imagens."""
+    return [bloco for paragrafo in paragrafos(texto_de_prosa(texto)) for bloco in blocos_do_paragrafo(paragrafo)
+            if bloco and not bloco.startswith(("#", "[^", "!["))]
+
+
 def dois_pontos_na_prosa(nome, texto):
     """Poucos dois-pontos: no máximo TETO_DE_DOIS_PONTOS por parágrafo de prosa. Ficam de fora as listas, os blocos, as
     notas, as citações, os links (o endereço) e as horas (`14:30`)."""
@@ -553,6 +561,58 @@ def excecoes_da_escrita(texto):
     return excecoes, erros
 
 
+def termos_do_arquivo(texto):
+    """([(termo, [formas da explicação])], erros) do `termos-a-explicar.txt`: `<termo> | <explicação>`; as formas aceitas
+    da explicação separam-se por « / »."""
+    termos, erros = [], []
+    for linha in linhas_de_dados(texto):
+        termo, _, explicacao = (campo.strip() for campo in linha.partition(" | "))
+        formas = [forma.strip() for forma in explicacao.split(" / ") if forma.strip(" /")]
+        if termo and formas:
+            termos.append((termo, formas))
+        else:
+            erros.append(f"{ARQUIVO_DE_TERMOS}: linha fora do formato «<termo> | <explicação>» — «{linha}»")
+    return termos, erros
+
+
+def ordem_de_leitura(novos):
+    """Os arquivos novos na ordem em que o livro se lê: o Prefácio e o «Como ler», os capítulos, as outras peças."""
+    def lugar(nome):
+        chave = chave_do_arquivo(nome)
+        return 0 if chave in ("prefacio", "como-ler") else 1 if chave.startswith("cap-") else 2
+    return sorted(novos, key=lugar)
+
+
+def termos_por_explicar(termos, ordem, textos):
+    """A primeira menção de cada termo (palavra inteira, com ou sem «s» no fim; sem maiúsculas), na ordem de leitura, tem
+    no mesmo parágrafo uma das formas da explicação. Um termo que o livro ainda não usa não reprova."""
+    achados = []
+    for termo, formas in termos:
+        mencao = re.compile(rf"(?<![\w-]){re.escape(termo)}s?(?![\w-])", re.IGNORECASE)
+        primeira = next(((nome, bloco) for nome in ordem for bloco in blocos_de_leitura(textos[nome])
+                         if mencao.search(bloco)), None)
+        if primeira and not any(forma.lower() in primeira[1].lower() for forma in formas):
+            achados.append(Achado(chave_do_arquivo(primeira[0]), "termos-primeira-mencao", termo,
+                                  f"{primeira[0]}: a primeira menção de «{termo}» não o explica no parágrafo "
+                                  f"(«{formas[0]}») — «{primeira[1][:40]}…»"))
+    return achados
+
+
+def termos_fora_do_glossario(termos, glossario):
+    """Cada termo tem entrada no glossário: `- **termo**` no início da linha."""
+    return [Achado("glossario", "termos-glossario", termo, f"o glossário não tem a entrada «- **{termo}**»")
+            for termo, _ in termos
+            if not re.search(rf"^- \*\*`?{re.escape(termo)}(?![\w])", glossario, re.IGNORECASE | re.MULTILINE)]
+
+
+def erros_dos_termos(raiz, ordem, textos):
+    """Os termos a explicar: o arquivo de termos, a primeira menção de cada um e a entrada no glossário (`glossario.md`
+    quando existir, o `10-glossario.md` até lá)."""
+    termos, erros = termos_do_arquivo(ler_se_existe(raiz, ARQUIVO_DE_TERMOS))
+    glossario = ler_se_existe(raiz, GLOSSARIO if (raiz / GLOSSARIO).exists() else GLOSSARIO_DE_HOJE)
+    return erros, termos_por_explicar(termos, ordem, textos) + termos_fora_do_glossario(termos, glossario)
+
+
 VERIFICACOES_DA_ESCRITA = (dois_pontos_na_prosa,)
 
 
@@ -562,10 +622,12 @@ def erros_da_escrita(raiz, arquivos, novos):
     encolher."""
     marcas, erros = marcas_do_arquivo(ler_se_existe(raiz, ARQUIVO_DE_MARCAS))
     excecoes, erros_da_lista = excecoes_da_escrita(ler_se_existe(raiz, ARQUIVO_DE_EXCECOES))
-    existentes = [n for n in novos if n in arquivos]
-    achados = marcas_de_arquivo_inexistente(marcas, existentes)
-    for nome in existentes:
-        texto = ler(raiz / nome)
+    existentes = ordem_de_leitura([n for n in novos if n in arquivos])
+    textos = {nome: ler(raiz / nome) for nome in existentes}
+    erros_de_termos, achados_de_termos = erros_dos_termos(raiz, existentes, textos)
+    erros += erros_de_termos
+    achados = marcas_de_arquivo_inexistente(marcas, existentes) + achados_de_termos
+    for nome, texto in textos.items():
         achados += marcas_que_faltam(nome, texto, marcas)
         achados += [a for verificacao in VERIFICACOES_DA_ESCRITA for a in verificacao(nome, texto)]
     chaves = {(a.arquivo, a.teste, a.trecho) for a in achados}
