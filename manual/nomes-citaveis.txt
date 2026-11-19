@@ -6,3 +6,6 @@ Claude Code
 Arch Linux
 Source Serif
 Source Sans
+The Legend of Zelda
+Megazord
+Power Rangers
