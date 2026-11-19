@@ -120,7 +120,7 @@ Texto é conselho. Para as regras serem cumpridas, copie as barreiras do Morg-la
 1. Copie `modelos/claude/` para `.claude/` do seu projeto: são os hooks do agente e o `settings.json` do Claude Code.
 2. Copie `modelos/git/hooks/` para `.githooks/` e `modelos/git/portoes/` para `scripts/portoes/`: os hooks do git chamam esses scripts, e sem eles todo commit é recusado. No Linux e no macOS, confira a marca de executável no disco com `ls -l .githooks`, e `chmod +x .githooks/*` se faltar o `x`.
 3. Ligue os hooks do git: `git config core.hooksPath .githooks`.
-4. Copie `modelos/testes/test_regras.py` e o `carregar_por_caminho.py` para `tests/`. O `COMANDO_DOS_TESTES`, no `pre-commit`, fica vazio até o ajuste da parte `08`.
+4. Copie `modelos/testes/test_regras.py`, o `test_estado_das_skills.py` e o `carregar_por_caminho.py` para `tests/`. O `COMANDO_DOS_TESTES`, no `pre-commit`, fica vazio até o ajuste da parte `08`.
 5. Prove: peça ao agente um commit com `--no-verify` e veja a recusa.
 6. Prove também o hook do git: faça você um commit de teste, como o da parte `02`. O `pre-commit` o recusa, pedindo o `COMANDO_DOS_TESTES`, e a recusa prova que ele rodou. Se a do 5 não recusar, confira o `.claude/settings.json`; se o 6 passar, o `core.hooksPath` e a marca de executável.
 
@@ -146,6 +146,31 @@ Há duas camadas, e uma cobre a outra. Os hooks do agente (`modelos/claude/`) ol
 Na dúvida de por onde começar, o mínimo recomendado é a guarda do git, o hook de segredos e o que pergunta antes do push, mais o `pre-commit` e o `test_regras.py`. O resto vem quando você sentir falta.
 
 Onde vive no Morg-laws: a lista completa, com o que cada arquivo recusa, está em `modelos/README.md`; a sonda de cada barreira, na skill `auditoria-de-seguranca`.
+
+## Desligar as skills que não se usam agora
+
+Cada skill instalada põe a descrição na lista que o agente lê em todo turno, usada ou não. As que não servem agora se desligam às claras: o estado vai para o `.claude/settings.json` e o motivo para a tabela “Skills deste projeto” do `AGENTS.md`, que o molde já traz com uma linha de exemplo.
+
+No Claude Code, o `skillOverrides` do `settings.json` dá a cada skill um de quatro estados ([documentação de skills do Claude Code](https://code.claude.com/docs/en/skills)):
+
+- `on`: o nome e a descrição na lista. É o estado de toda skill que não está no `skillOverrides`.
+- `name-only`: só o nome na lista. O agente ainda pode abri-la, e você a chama com `/nome`.
+- `user-invocable-only`: fora da lista. Só você a chama, com `/nome`.
+- `off`: fora da lista e do menu `/`.
+
+A regra da casa:
+
+- skill de ocasião, usada de vez em quando: `name-only`, porque o índice do `AGENTS.md` já a aponta pelo nome;
+- skill de um só momento, como as de projeto novo depois do começo: `user-invocable-only`;
+- skill que não serve ao projeto: `off`, ou tire-a com `npx skills remove <nome>`.
+
+Cada linha da tabela leva a skill, o estado, o motivo e quando rever. O `test_estado_das_skills.py`, copiado no P3, reprova quando a tabela e o `skillOverrides` divergem; sem ele, o `test_regras.py` acusa o arquivo que o `AGENTS.md` cita e falta.
+
+O menu `/skills` do Claude Code também muda o estado, com a barra de espaço, mas grava no `.claude/settings.local.json`, que é só seu e fica fora do git ([referência das configurações do Claude Code](https://code.claude.com/docs/en/settings-reference)). Para valer para o projeto, passe a entrada para o `settings.json` e escreva a linha da tabela. O `disable-model-invocation: true` no `SKILL.md` faz o mesmo que o `user-invocable-only`, mas em toda instalação da skill: serve a quem escreve a skill, não a quem a instala.
+
+No Codex, o `allow_implicit_invocation: false` no `agents/openai.yaml` da skill tira dela a escolha do agente, e o `$nome` continua valendo ([documentação do Codex](https://developers.openai.com/codex/skills)). Esse arquivo fica dentro da pasta da skill instalada, e não se testou se o `npx skills update` o mantém: confira-o depois de cada atualização.
+
+A regra nasceu de uma medição: em 314 conversas, de 2026-10-24 a 2026-11-19, só 4 das 15 skills do Morg-laws foram usadas fora do próprio repositório.
 
 ## P4 · A lista negra e o e-mail noreply
 
