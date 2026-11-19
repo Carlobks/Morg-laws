@@ -93,8 +93,9 @@ def _erro_do_conjunto(rotulo, tamanhos, teto):
     if soma <= teto:
         return []
     maior = max(tamanhos, key=tamanhos.get)
-    return [f"o conjunto {rotulo} ({', '.join(tamanhos)}) soma {soma} caracteres; o teto é {teto} "
-            f"(a maior: {maior}, com {tamanhos[maior]})"]
+    mensagem = (f"o conjunto {rotulo} ({', '.join(tamanhos)}) soma {soma} caracteres; o teto é {teto} "
+                f"(a maior: {maior}, com {tamanhos[maior]})")
+    return [mensagem]
 
 
 def erros_da_soma(raiz, teto_das_gerais=TETO_DAS_GERAIS, teto_de_cada_opcional=TETO_DE_CADA_OPCIONAL):
