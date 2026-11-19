@@ -55,7 +55,8 @@ Instalar ou atualizar: o [P1 do manual](https://github.com/Carlobks/Morg-laws/bl
 
 ## Skills deste projeto
 
-As que não estão ligadas por inteiro. O `skillOverrides` do `.claude/settings.json` diz o mesmo, e o `test_estado_das_skills.py` confere.
+As que não estão ligadas por inteiro. O `skillOverrides` do `.claude/settings.json` diz o mesmo, e um teste confere:
+[`test_estado_das_skills.py`](https://github.com/Carlobks/Morg-laws/blob/main/modelos/testes/test_estado_das_skills.py).
 De ocasião: `name-only`; de um só momento: `user-invocable-only`; não serve ao projeto: `off`. Sem linha, a skill está `on`.
 
 | Skill | Estado | Motivo | Quando rever |
