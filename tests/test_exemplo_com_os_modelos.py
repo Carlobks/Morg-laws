@@ -333,6 +333,20 @@ class ProjetoDeExemplo(unittest.TestCase):
         escrever(settings, texto)
         self.assertFalhaEm("test_allow_so_tem_leituras_e_testes", "test_permissoes.py")
 
+    def test_skill_desligada_no_settings_sem_a_tabela_reprova(self):
+        settings = self.pasta / ".claude" / "settings.json"
+        escrever(settings, ler(settings).replace('"escrevendo-regras-de-agente": "name-only"',
+                                                 '"escrevendo-regras-de-agente": "off"'))
+        self.assertFalhaEm("test_a_tabela_e_o_settings_dizem_o_mesmo", "test_estado_das_skills.py")
+
+    def test_sem_a_tabela_e_sem_skill_overrides_pula_com_o_motivo(self):
+        regras, settings = self.pasta / "AGENTS.md", self.pasta / ".claude" / "settings.json"
+        escrever(regras, ler(regras).split("\n## Skills deste projeto")[0] + "\n")
+        escrever(settings, json.dumps({k: v for k, v in json.loads(ler(settings)).items() if k != "skillOverrides"}))
+        codigo, saida = rodar_testes(self.pasta, "test_estado_das_skills.py", verboso=True)
+        self.assertEqual(codigo, 0, saida[-2000:])
+        self.assertIn("skipped 'sem a seção «Skills deste projeto» e sem skillOverrides", saida)
+
     def escolher_so_sessoes(self, teste="True", deny_agent=False):
         """Põe `SO_SESSOES = <teste>` na cópia do test_permissoes.py e, se pedido, `"Agent"` no deny da cópia do settings."""
         permissoes = self.pasta / "tests" / "test_permissoes.py"

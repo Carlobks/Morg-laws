@@ -52,3 +52,12 @@ Instalar ou atualizar: o [P1 do manual](https://github.com/Carlobks/Morg-laws/bl
 | Vai criar, redesenhar ou rever uma tela ou um site, ou conferir a acessibilidade | `desenhando-telas`, `desenhando-sites`, `cuidando-da-acessibilidade` |
 | Vai fazer push de código | `auditoria-de-seguranca` |
 | O projeto usa Postgres, Supabase, Next.js ou React | `sql-postgres`, `supabase`, `nextjs-react` |
+
+## Skills deste projeto
+
+As que não estão ligadas por inteiro. O `skillOverrides` do `.claude/settings.json` diz o mesmo, e o `test_estado_das_skills.py` confere.
+De ocasião: `name-only`; de um só momento: `user-invocable-only`; não serve ao projeto: `off`. Sem linha, a skill está `on`.
+
+| Skill | Estado | Motivo | Quando rever |
+|---|---|---|---|
+| `escrevendo-regras-de-agente` | `name-only` | De ocasião; o índice acima já a aponta pelo nome | Ao mudar as regras ou ao acabar o trimestre |

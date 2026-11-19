@@ -1,4 +1,7 @@
 {
+  "skillOverrides": {
+    "escrevendo-regras-de-agente": "name-only"
+  },
   "permissions": {
     "disableBypassPermissionsMode": "disable",
     "deny": [

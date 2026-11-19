@@ -9,7 +9,7 @@ Os testes prontos de `testes-ts/` são a exceção: TypeScript, com o `vitest` e
 
 | Arquivo | Vai para | O que faz |
 |---|---|---|
-| `claude/settings.json` | `.claude/settings.json` | Permissões em três colunas (deny, ask, allow), `disableBypassPermissionsMode` e os hooks abaixo ligados: os do `PreToolUse` com `onFailure: block`, os da compactação e o do aviso da pausa com `onFailure: continue`; sem o `deny` da ferramenta `Agent`, que é opção (passo 8) |
+| `claude/settings.json` | `.claude/settings.json` | Permissões em três colunas (deny, ask, allow), `disableBypassPermissionsMode` e os hooks abaixo ligados: os do `PreToolUse` com `onFailure: block`, os da compactação e o do aviso da pausa com `onFailure: continue`; sem o `deny` da ferramenta `Agent`, que é opção (passo 8); e um exemplo de `skillOverrides`, que a tabela «Skills deste projeto» do molde AGENTS.md explica |
 | `claude/hooks/guarda_do_git.py` | `.claude/hooks/` | Recusa `--no-verify`, mudar o `core.hooksPath`, `git add -A`, `commit -a`, commit sem caminhos, `-m` com várias linhas e `git stash` |
 | `claude/hooks/bloquear_segredos.py` | `.claude/hooks/` | Recusa ler segredos pela shell (o `deny` só cobre a ferramenta Read) e `curl … \| sh` |
 | `claude/hooks/perguntar_antes.py` | `.claude/hooks/` | Pergunta antes de push, de tudo o que escreve no GitHub (PR, issue, comentário, versão, `gh api` de escrita), instalações e mudanças às regras do agente, também nas formas que as regras `ask` não casam (como `git -C pasta push`) |
@@ -27,6 +27,7 @@ Os testes prontos de `testes-ts/` são a exceção: TypeScript, com o `vitest` e
 | `github/workflows/ci.yml` | `.github/workflows/` | O comando único de testes numa máquina limpa (com `MORG_BASE_DE_COMPARACAO` e todo o histórico, para o «só encolhe» das linhas de base) e o gitleaks em todo o histórico, com actions por SHA e o binário conferido por sha256 |
 | `github/ISSUE_TEMPLATE/erro.yml` | `.github/ISSUE_TEMPLATE/` | Formulário de erro: resumo, passos, esperado, acontecido, versão e relatório revisto. O validador de esquema dos formulários do Morg-laws (`tests/test_esquema_dos_formularios.py`) também confere a forma dele |
 | `testes/test_regras.py` | `tests/` | O arquivo de regras curto, cada regra com motivo e com linha no mapa das barreiras, caminhos citados que existem, índice das skills igual a cada pasta de skills do projeto (`.claude/skills/`, `.agents/skills/`; sem nenhuma, pula) |
+| `testes/test_estado_das_skills.py` | `tests/` | A tabela «Skills deste projeto» do AGENTS.md e o `skillOverrides` do `.claude/settings.json` dizem o mesmo: estado conhecido (`on`, `name-only`, `user-invocable-only`, `off`), motivo e quando rever em cada linha, nenhuma skill desligada fora da tabela; sem as duas, pula. O `settings.local.json` de cada pessoa não se confere |
 | `testes/test_docs_indices.py` | `tests/` | Índice dos docs, ADRs seguidas, pesquisa com data, armadilhas A1…An, planos com "Fora do escopo" e "Prova", handoffs com hashes que existem |
 | `testes/test_alarmes.py` | `tests/` | Alarme calado só com o motivo na mesma linha (também em `/* */`), contagem por tipo no projeto inteiro que não sobe (salvo com `Alarme-novo:` no commit) e desce com quem tira um, `noqa` só de regras que o ruff tem ligadas, com linha de base |
 | `testes/test_nomes.py` | `tests/` | Nenhum arquivo, pasta ou identificador Python (lido pela árvore) com nome genérico solto, com linha de base; a lista é a do molde TypeScript |
@@ -41,7 +42,7 @@ Os testes prontos de `testes-ts/` são a exceção: TypeScript, com o `vitest` e
 | `testes/test_permissoes.py` | `tests/` | As três colunas, o modo que pula as permissões desligado, os hooks ligados: `onFailure: block` nos do `PreToolUse` e um `onFailure` escrito nos dos outros eventos |
 | `testes/test_ci.py` | `tests/` | Actions fixadas por SHA, token só de leitura, nada baixado direto para uma shell |
 | `testes/carregar_por_caminho.py` | `tests/` | Carrega os scripts pelo caminho e roda-os como `__main__` no processo, para contarem na cobertura |
-| `documentos/AGENTS.md` | `AGENTS.md` | Arquivo de regras no formato que o `test_regras.py` confere (`- **TÍTULO:** regra. · *motivo*`): a Regra n.º 1 por preencher, o núcleo e o "Nunca" (iguais aos do `AGENTS.md` do Morg-laws, um teste confere) e o índice das skills |
+| `documentos/AGENTS.md` | `AGENTS.md` | Arquivo de regras no formato que o `test_regras.py` confere (`- **TÍTULO:** regra. · *motivo*`): a Regra n.º 1 por preencher, o núcleo e o "Nunca" (iguais aos do `AGENTS.md` do Morg-laws, um teste confere), o índice das skills e a tabela das que não estão ligadas por inteiro («Skills deste projeto») |
 | `documentos/CLAUDE.md` | `CLAUDE.md` | A linha `@AGENTS.md` e o que vale só no Claude Code; não repete as regras |
 | `documentos/regras-e-barreiras.md` | `docs/` | O mapa: cada regra e a barreira que a obriga, ou o motivo de ficar em texto |
 | `documentos/projeto.md` | `docs/projeto.md` | O documento do projeto: o que é, para quem, por que começar, o que já existe, o que faz e não faz, restrições, arquitetura com o porquê, as palavras do dono e as perguntas em aberto |
