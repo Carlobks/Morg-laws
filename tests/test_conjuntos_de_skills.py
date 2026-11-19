@@ -37,7 +37,8 @@ class ConjuntosDeSkills(unittest.TestCase):
 
     def test_o_repositorio_passa(self):
         self.assertEqual(erros_dos_conjuntos(RAIZ), [])
-        self.assertEqual(len(gerais(RAIZ)), 9)
+        self.assertEqual(len(gerais(RAIZ)), 7)
+        self.assertNotIn("comecando-um-projeto", gerais(RAIZ))
 
     def test_skill_nova_fora_de_um_conjunto_reprova(self):
         (self.raiz / "skills" / "exemplo-nova").mkdir()

@@ -1,7 +1,8 @@
 """Os conjuntos de skills do P1 do manual: uma só fonte para os testes e para o projeto de exemplo.
 
 Os comandos `npx skills add Carlobks/Morg-laws … --skill …` do P1 (`manual/03-instalar.md`) são a lista: o primeiro
-traz as skills gerais, e cada um dos seguintes soma as de uma tecnologia. O README repete só o das gerais.
+traz as skills gerais, e cada um dos seguintes soma um conjunto opcional (o de projeto novo ou o de uma tecnologia).
+O README repete só o das gerais.
 """
 
 import re

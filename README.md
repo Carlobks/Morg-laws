@@ -25,10 +25,10 @@ O repositório está em construção: as pastas aparecem conforme as fases avan�
 
 ```bash
 npx skills add Carlobks/Morg-laws --list
-npx skills add Carlobks/Morg-laws -a claude-code -y --skill auditoria-de-seguranca --skill codigo-legivel --skill comecando-um-projeto --skill escrevendo-regras-de-agente --skill git-e-commits --skill orquestrando-sessoes --skill passando-o-trabalho --skill pondo-o-plano-a-prova --skill testes-e-provas
+npx skills add Carlobks/Morg-laws -a claude-code -y --skill auditoria-de-seguranca --skill codigo-legivel --skill escrevendo-regras-de-agente --skill git-e-commits --skill orquestrando-sessoes --skill passando-o-trabalho --skill testes-e-provas
 ```
 
-O primeiro mostra as skills; o segundo instala as que servem a qualquer projeto em `.claude/skills/`. As da sua pilha (Postgres, Supabase, Next.js, telas), a de todas e a do Codex estão no [P1 do manual](manual/03-instalar.md#p1--instalar-as-skills). As regras não vêm com elas: copie o molde [modelos/documentos/AGENTS.md](modelos/documentos/AGENTS.md) para a raiz do projeto, como `AGENTS.md`, e preencha o que está entre `<…>`. No Claude Code, junte um `CLAUDE.md` com a linha `@AGENTS.md` (molde em [modelos/documentos/CLAUDE.md](modelos/documentos/CLAUDE.md)). O `AGENTS.md` da raiz deste repositório não se copia: leva também as regras de quem trabalha no próprio Morg-laws. Ou deixe a skill `comecando-um-projeto` escrever os dois (veja a primeira mensagem, abaixo). Detalhes e versões testadas em [aprendizados/2026-10-30-instalacao-das-skills.md](aprendizados/2026-10-30-instalacao-das-skills.md) e [aprendizados/2026-11-14-instalar-so-algumas-skills.md](aprendizados/2026-11-14-instalar-so-algumas-skills.md).
+O primeiro mostra as skills; o segundo instala as que servem a qualquer projeto em `.claude/skills/`. As de projeto novo, as da sua pilha (Postgres, Supabase, Next.js, telas), a de todas e a do Codex estão no [P1 do manual](manual/03-instalar.md#p1--instalar-as-skills). As regras não vêm com elas: copie o molde [modelos/documentos/AGENTS.md](modelos/documentos/AGENTS.md) para a raiz do projeto, como `AGENTS.md`, e preencha o que está entre `<…>`. No Claude Code, junte um `CLAUDE.md` com a linha `@AGENTS.md` (molde em [modelos/documentos/CLAUDE.md](modelos/documentos/CLAUDE.md)). O `AGENTS.md` da raiz deste repositório não se copia: leva também as regras de quem trabalha no próprio Morg-laws. Ou deixe a skill `comecando-um-projeto`, do conjunto de projeto novo, escrever os dois (veja a primeira mensagem, abaixo). Detalhes e versões testadas em [aprendizados/2026-10-30-instalacao-das-skills.md](aprendizados/2026-10-30-instalacao-das-skills.md) e [aprendizados/2026-11-14-instalar-so-algumas-skills.md](aprendizados/2026-11-14-instalar-so-algumas-skills.md).
 
 Para que as regras sejam cumpridas e não só lidas, copie os modelos que servem ao projeto: os passos estão em
 [modelos/README.md](modelos/README.md). O mínimo recomendado é a guarda do git, o hook de segredos e o que pergunta
@@ -39,6 +39,8 @@ linhas, função nova até 20, nomes únicos, alarmes e testes pulados), copie o
 projeto que já viola.
 
 ### Primeira mensagem num projeto
+
+A mensagem chama uma skill do conjunto de projeto novo: instale-o antes, com o comando dele no [P1 do manual](manual/03-instalar.md#os-comandos-da-instalação).
 
 No Claude Code:
 

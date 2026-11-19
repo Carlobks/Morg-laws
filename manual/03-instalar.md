@@ -11,7 +11,7 @@ Cada passo é um par de páginas. Se você só quer fazer, leia a da esquerda de
 Peça ao agente que instale as skills do Morg-laws no seu projeto. Os comandos que ele roda estão na seção “Os comandos da instalação”, logo depois deste par.
 
 ```pedido
-Instale no meu projeto as skills do Morg-laws que servem a qualquer projeto e, depois, as da minha pilha (Postgres, Supabase, Next.js, telas): pergunte quais eu uso.
+Instale no meu projeto as skills do Morg-laws que servem a qualquer projeto e, depois, as de projeto novo e as da minha pilha (Postgres, Supabase, Next.js, telas): pergunte quais eu uso.
 Use os comandos da seção “Os comandos da instalação” do manual, sempre com os nomes das skills.
 No fim, mostre o que foi instalado e diga se a pasta onde rodou é a raiz do projeto.
 ```
@@ -50,7 +50,13 @@ npx skills add Carlobks/Morg-laws --list
 Instale as que servem a qualquer projeto. No PDF os comandos quebram em várias linhas: copie do manual no GitHub.
 
 ```
-npx skills add Carlobks/Morg-laws -a claude-code -y --skill auditoria-de-seguranca --skill codigo-legivel --skill comecando-um-projeto --skill escrevendo-regras-de-agente --skill git-e-commits --skill orquestrando-sessoes --skill passando-o-trabalho --skill pondo-o-plano-a-prova --skill testes-e-provas
+npx skills add Carlobks/Morg-laws -a claude-code -y --skill auditoria-de-seguranca --skill codigo-legivel --skill escrevendo-regras-de-agente --skill git-e-commits --skill orquestrando-sessoes --skill passando-o-trabalho --skill testes-e-provas
+```
+
+Num projeto novo, ou num que ainda não tem o documento do projeto e o `AGENTS.md`, some as duas de começo: a que conduz as perguntas da primeira conversa e a que põe um plano à prova. Depois do começo elas quase não se usam, e por isso ficam fora das gerais.
+
+```
+npx skills add Carlobks/Morg-laws -a claude-code -y --skill comecando-um-projeto --skill pondo-o-plano-a-prova
 ```
 
 Depois, some as das tecnologias que o projeto usa, uma linha por vez:
@@ -65,7 +71,7 @@ npx skills add Carlobks/Morg-laws -a claude-code -y --skill desenhando-telas --s
 
 Se o projeto usa Postgres sem o Supabase, tire o `--skill supabase` do comando do Postgres.
 
-O das gerais e o do Postgres foram testados na versão 1.8.1 do pacote, em 2026-11-14; os outros dois têm a mesma forma. Eles copiam as skills escolhidas para a pasta do agente e criam um arquivo com a origem de cada uma:
+O das gerais e o do Postgres foram testados na versão 1.8.1 do pacote, em 2026-11-14; os outros têm a mesma forma. Eles copiam as skills escolhidas para a pasta do agente e criam um arquivo com a origem de cada uma:
 
 ```
 .claude/skills/<nome-da-skill>/
@@ -182,7 +188,7 @@ Onde vive no Morg-laws: `modelos/git/hooks/pre-commit` e `modelos/git/portoes/li
 
 ### Na prática
 
-Com tudo no lugar, abra o agente na raiz do projeto e mande a mensagem que chama a skill de começo.
+Com tudo no lugar, abra o agente na raiz do projeto e mande a mensagem que chama a skill de começo. Ela vem no conjunto de projeto novo do P1: se não o instalou, rode antes o comando dele.
 
 No Claude Code:
 

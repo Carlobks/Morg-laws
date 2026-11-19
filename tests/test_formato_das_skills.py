@@ -7,7 +7,8 @@
 - a `description` tem de 1 a 1024 caracteres e traz «Usar» e «Não usar»;
 - cada skill citada numa descrição como «é a <nome>», com ou sem crases, existe em `skills/` (só apanha essa forma, com
   hífen no nome);
-- a soma das descrições de todas as skills não passa de 7.600 caracteres;
+- a soma das descrições de cada conjunto de instalação do P1 (`manual/03-instalar.md`) cabe no teto dele: o das gerais
+  e o de cada conjunto opcional (o orçamento é o que o projeto instala, não o catálogo);
 - o arquivo tem menos de 500 linhas;
 - o `evals/trigger-eval.json` tem pelo menos 10 casos, com `should_trigger` verdadeiro e falso.
 As funções recebem a raiz, para os casos de erro serem provados numa pasta temporária.
@@ -25,6 +26,7 @@ except ImportError as erro:
     raise ImportError("Falta o PyYAML: pip install pyyaml (o CI fixa a 6.0.3 no seguranca.yml).") from erro
 
 from carregar_modelos import RAIZ
+from conjuntos_de_skills import CAMINHO_DO_P1, PREFIXO_DO_COMANDO, comandos_do_p1
 from leitura_do_repositorio import ler
 
 NOME_VALIDO = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -33,7 +35,10 @@ REFERENCIA_A_SKILL = re.compile(r"é a `?([a-z0-9]+(?:-[a-z0-9]+)+)`?")
 LIMITE_DA_DESCRICAO = 1024
 LIMITE_DE_LINHAS = 500
 MINIMO_DE_CASOS = 10
-TETO_DA_SOMA = 7600  # o Codex lista as skills em até 8.000 caracteres sem janela conhecida; a folga é para skills novas
+# O orçamento comum da lista é de 8.000 caracteres (o do Codex sem janela conhecida; FONTES.md). As gerais ficam com
+# metade; a outra metade é de um conjunto opcional e das skills do próprio projeto.
+TETO_DAS_GERAIS = 4000
+TETO_DE_CADA_OPCIONAL = 1200
 
 
 def cabecalho(texto):
@@ -82,16 +87,27 @@ def erros_dos_casos(pasta, caminho):
     return erros
 
 
-def erros_da_soma(raiz, teto=TETO_DA_SOMA):
-    """Uma mensagem se a soma das descrições passa do teto (a lista das skills tem orçamento nas duas ferramentas)."""
-    tamanhos = {}
-    for arquivo in sorted((raiz / "skills").glob("*/SKILL.md")):
-        tamanhos[arquivo.parent.name] = len(campo(ler(arquivo), "description"))
+def _erro_do_conjunto(rotulo, tamanhos, teto):
+    """Uma mensagem se as descrições de um conjunto passam do teto dele, com a maior para se saber por onde cortar."""
     soma = sum(tamanhos.values())
     if soma <= teto:
         return []
     maior = max(tamanhos, key=tamanhos.get)
-    return [f"a soma das descrições é {soma} caracteres; o teto é {teto} (a maior: {maior}, com {tamanhos[maior]})"]
+    return [f"o conjunto {rotulo} ({', '.join(tamanhos)}) soma {soma} caracteres; o teto é {teto} "
+            f"(a maior: {maior}, com {tamanhos[maior]})"]
+
+
+def erros_da_soma(raiz, teto_das_gerais=TETO_DAS_GERAIS, teto_de_cada_opcional=TETO_DE_CADA_OPCIONAL):
+    """Uma mensagem por conjunto do P1 cuja soma das descrições passa do teto: o projeto paga o que instala, não o
+    catálogo. O primeiro comando é o das gerais; cada um dos seguintes, um conjunto opcional."""
+    descricoes = {arquivo.parent.name: len(campo(ler(arquivo), "description"))
+                  for arquivo in (raiz / "skills").glob("*/SKILL.md")}
+    erros = []
+    for ordem, comando in enumerate(comandos_do_p1(ler(raiz / CAMINHO_DO_P1))):
+        tamanhos = {nome: descricoes[nome] for nome in comando if nome in descricoes}
+        rotulo, teto = ("das gerais", teto_das_gerais) if ordem == 0 else ("opcional", teto_de_cada_opcional)
+        erros += _erro_do_conjunto(rotulo, tamanhos, teto)
+    return erros
 
 
 def erros_do_formato(raiz):
@@ -114,6 +130,15 @@ def erros_do_formato(raiz):
     return erros
 
 
+def escrever_p1(raiz, *comandos):
+    """Um `manual/03-instalar.md` mínimo, com um comando de skills por tupla de nomes (o primeiro é o das gerais)."""
+    linhas = [f"{PREFIXO_DO_COMANDO} -a claude-code -y " + " ".join(f"--skill {nome}" for nome in comando)
+              for comando in comandos]
+    (raiz / "manual").mkdir(exist_ok=True)
+    (raiz / CAMINHO_DO_P1).write_text("## P1 · Instalar\n\n" + "\n\n".join(linhas) + "\n\n## P2 · Regras\n",
+                                      encoding="utf-8")
+
+
 DESCRICAO_BOA = "Faz uma coisa. Usar quando precisar dela. Não usar para outra coisa."
 CASOS_BONS = [{"query": f"q{i}", "should_trigger": i % 2 == 0} for i in range(MINIMO_DE_CASOS)]
 
@@ -122,18 +147,39 @@ class FormatoDasSkills(unittest.TestCase):
     def test_todas_as_skills_do_repositorio_passam(self):
         self.assertEqual([], erros_do_formato(RAIZ))
 
-    def test_a_soma_das_descricoes_cabe_no_teto(self):
+    def test_cada_conjunto_cabe_no_seu_teto(self):
         self.assertEqual([], erros_da_soma(RAIZ))
 
-    def test_soma_acima_do_teto_reprova_e_diz_a_maior(self):
+    def test_gerais_acima_do_teto_reprovam_e_dizem_a_maior(self):
         raiz = self.montar(descricao=DESCRICAO_BOA + "x" * 100)
-        erros = erros_da_soma(raiz, teto=100)
+        erros = erros_da_soma(raiz, teto_das_gerais=100)
         self.assertEqual(1, len(erros))
-        self.assertIn("o teto é 100", erros[0])
+        self.assertIn("o conjunto das gerais (exemplo) soma 168 caracteres; o teto é 100", erros[0])
         self.assertIn("a maior: exemplo", erros[0])
 
-    def test_soma_no_teto_passa(self):
-        self.assertEqual([], erros_da_soma(self.montar(), teto=len(DESCRICAO_BOA)))
+    def test_gerais_no_teto_passam(self):
+        self.assertEqual([], erros_da_soma(self.montar(), teto_das_gerais=len(DESCRICAO_BOA)))
+
+    def test_opcional_acima_do_seu_teto_reprova(self):
+        raiz = self.com_um_opcional(self.montar())
+        erros = erros_da_soma(raiz, teto_de_cada_opcional=len(DESCRICAO_BOA) - 1)
+        self.assertEqual(1, len(erros))
+        self.assertIn("o conjunto opcional (exemplo-opcional) soma", erros[0])
+
+    def test_as_opcionais_nao_contam_no_teto_das_gerais(self):
+        # Pela soma do catálogo, gerais e opcional passariam do teto juntos; cada conjunto, sozinho, cabe.
+        raiz = self.com_um_opcional(self.montar())
+        self.assertEqual([], erros_da_soma(raiz, teto_das_gerais=len(DESCRICAO_BOA),
+                                           teto_de_cada_opcional=len(DESCRICAO_BOA)))
+
+    def com_um_opcional(self, raiz):
+        """Soma à raiz a skill `exemplo-opcional` e um P1 com dois comandos: o das gerais e o dela."""
+        skill = raiz / "skills" / "exemplo-opcional"
+        skill.mkdir()
+        (skill / "SKILL.md").write_text(f"---\nname: exemplo-opcional\ndescription: {DESCRICAO_BOA}\n---\n",
+                                        encoding="utf-8")
+        escrever_p1(raiz, ("exemplo",), ("exemplo-opcional",))
+        return raiz
 
     def montar(self, nome="exemplo", pasta="exemplo", descricao=DESCRICAO_BOA, casos=None, linhas=10):
         diretorio = tempfile.TemporaryDirectory()
@@ -144,6 +190,7 @@ class FormatoDasSkills(unittest.TestCase):
         (skill / "SKILL.md").write_text(f"---\nname: {nome}\ndescription: {descricao}\n---\n{corpo}\n", encoding="utf-8")
         (skill / "evals" / "trigger-eval.json").write_text(json.dumps(CASOS_BONS if casos is None else casos),
                                                            encoding="utf-8")
+        escrever_p1(Path(diretorio.name), (pasta,))
         return Path(diretorio.name)
 
     def assertErro(self, raiz, trecho):
