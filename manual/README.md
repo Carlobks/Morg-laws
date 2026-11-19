@@ -36,3 +36,9 @@ licença; nada se instala no sistema. O PDF não entra no git. Se um par não co
 qual é.
 
 O molde da página é o `manual.typ`; as partes em Markdown são o conteúdo.
+
+## A ortografia
+
+Corra `sh scripts/ortografia_do_manual.sh` uma vez por capítulo novo, antes de o entregar. Usa o LanguageTool (`languagetool`,
+instalado à parte) sobre a prosa dos arquivos novos e escreve cada alarme com o arquivo e as sugestões. Não entra no
+`scripts/testar.sh` nem nos hooks, porque demora e depende do Java. Os nomes e os termos do livro não contam como erro.
