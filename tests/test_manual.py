@@ -173,7 +173,7 @@ class PorPar(ManualTemporario):
         solto = "## P6 X\n\n" + "palavra " * 50 + "\n\n### Na prática\n\nTexto.\n\n### Por quê e fonte\n\n[a](https://example.com)\n"
         erros = self.erros("manual/04-pedir.md", solto)
         self.assertEqual(len(erros), 1)
-        self.assertIn("texto antes de «### Na prática»", erros[0])
+        self.assertIn("texto antes do primeiro lado do par", erros[0])
         em_codigo = solto.replace("palavra " * 50, "```\nx\n```")
         self.assertEqual(len(self.erros("manual/04-pedir.md", em_codigo)), 0)
         self.assertEqual(verificador.texto_antes_do_primeiro_h3("a.md", "Q", ["", "", "### A"]), [])

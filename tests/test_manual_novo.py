@@ -10,7 +10,7 @@ from leitura_do_repositorio import arquivos_do_git
 from test_manual import VOZES, ManualTemporario
 
 MARCA = "<!--raw-typst #marca-de-par() -->\n"
-PAR_NOVO = MARCA + "## O par novo\n\n### Na prática\n\nEscreva.\n\n### Por quê\n\n{teoria}\n"
+PAR_NOVO = MARCA + "## O par novo\n\n### Por quê\n\n{teoria}\n\n### Na prática\n\nEscreva.\n"
 LINK = "O porquê está [aqui](https://example.com/x)."
 CAP = "manual/cap-07-compactar-parar-e-retomar.md"
 APENDICE_B = "manual/apendice-b.md"
@@ -50,9 +50,31 @@ class DosGatilhosDoPar(DoLivroNovo):
         velho = PAR_NOVO.format(teoria=LINK).replace("### Por quê\n", "### Por quê e fonte\n")
         erros = self.erros_de_hoje("manual/04-pedir.md", velho)
         self.assertEqual(len(erros), 1)
-        self.assertIn("«### Na prática» e depois «### Por quê»", erros[0])
+        self.assertIn("«### Por quê» e depois «### Na prática»", erros[0])
         hoje = "## P6 X\n\n### Na prática\n\nTexto.\n\n### Por quê\n\n[a](https://example.com/x)\n"
         self.assertIn("«### Por quê e fonte»", self.erros_de_hoje("manual/04-pedir.md", hoje)[0])
+
+    def test_o_par_marcado_com_na_pratica_primeiro_reprova_e_o_de_hoje_fica_na_ordem_antiga(self):
+        antigo = MARCA + "## O par novo\n\n### Na prática\n\nEscreva.\n\n### Por quê\n\n" + LINK + "\n"
+        erros = self.erros_de_hoje("manual/04-pedir.md", antigo)
+        self.assertEqual(len(erros), 1)
+        self.assertIn("«### Por quê» e depois «### Na prática»", erros[0])
+        hoje = "## P6 X\n\n### Na prática\n\nTexto.\n\n### Por quê e fonte\n\n" + LINK + "\n"
+        self.assertEqual(self.erros_de_hoje("manual/04-pedir.md", hoje), [])
+
+    def test_no_par_marcado_o_teto_e_a_fonte_vao_pelo_nome_do_lado(self):
+        com_cinco = PAR_NOVO.format(teoria="um dois três quatro [cinco](https://example.com/x)")
+        with mock.patch.object(verificador, "TETO_DA_TEORIA", 4):
+            erros = self.erros_de_hoje("manual/04-pedir.md", com_cinco)
+        self.assertEqual(len(erros), 1)
+        self.assertIn("«Por quê» tem 5 palavras (teto 4)", erros[0])
+        with mock.patch.object(verificador, "TETO_DA_PRATICA", 1):
+            erros = self.erros_de_hoje("manual/04-pedir.md", PAR_NOVO.format(teoria=LINK).replace("Escreva", "Escreva já"))
+        self.assertEqual(len(erros), 1)
+        self.assertIn("«Na prática» tem 2 palavras (teto 1)", erros[0])
+        sem_fonte = self.erros_de_hoje("manual/04-pedir.md", PAR_NOVO.format(teoria="Só uma opinião."))
+        self.assertEqual(len(sem_fonte), 1)
+        self.assertIn("a teoria está sem fonte", sem_fonte[0])
 
     def test_marcador_sem_titulo_a_seguir_reprova(self):
         for texto in (MARCA + "\nTexto solto.\n", "Texto.\n\n" + MARCA):

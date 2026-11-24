@@ -53,7 +53,8 @@ PARTES_EM_TEXTO_SEGUIDO = ("00", "01", "02", "07", "08", "11", "12")  # prefixos
 EXCECOES_DE_SECAO = frozenset({("manual/07-as-regras.md", "O índice das skills")})  # (arquivo, título) sem fonte
 EXCECOES_DO_CODEX = frozenset()  # (arquivo, primeiros 40 caracteres do parágrafo) que cita o Codex sem link
 ORDEM_DO_PAR = ["Na prática", "Por quê e fonte"]  # o par de hoje (`## P<n>`)
-ORDEM_DO_PAR_NOVO = ["Na prática", "Por quê"]  # o par marcado: a fonte é a nota numerada
+ORDEM_DO_PAR_NOVO = ["Por quê", "Na prática"]  # o par marcado: o porquê à esquerda; a fonte é a nota numerada
+TETO_DO_LADO = {"Na prática": "TETO_DA_PRATICA", "Por quê": "TETO_DA_TEORIA", "Por quê e fonte": "TETO_DA_TEORIA"}
 MARCA_DE_PAR = re.compile(r"\s*<!--\s*raw-typst\s+#marca-de-par\(\)\s*-->\s*")
 CHAMADA_DE_NOTA = re.compile(r"\[\^([^\]\s]+)\](?!:)")
 DEFINICAO_DE_NOTA = re.compile(r"\[\^([^\]\s]+)\]:[ \t]*(.*)")
@@ -174,19 +175,20 @@ def texto_antes_do_primeiro_h3(nome, titulo, linhas):
         if linha.startswith("### "):
             break
         antes.append(linha)
-    return [f"{nome}: «{titulo}»: texto antes de «### Na prática» — ponha-o dentro de um dos dois lados"] \
+    return [f"{nome}: «{titulo}»: texto antes do primeiro lado do par — ponha-o dentro de um dos dois lados"] \
         * bool(" ".join(prosa(antes)).strip())
 
 
 def lados_do_par(nome, titulo, linhas, marcado=False):
-    """A ordem «Na prática» → «Por quê» (o par marcado) ou «Por quê e fonte» (o de hoje), o teto de cada lado e a fonte."""
+    """A ordem dos lados (o par marcado: «Por quê» → «Na prática»; o de hoje: «Na prática» → «Por quê e fonte»), o teto de
+    cada lado, pelo nome dele, e a fonte, que vai no lado do porquê."""
     lados, ordem = linhas_por_secao("\n".join(linhas), 3), ORDEM_DO_PAR_NOVO if marcado else ORDEM_DO_PAR
     if [lado for lado, _ in lados] != ordem:
-        return [f"{nome}: «{titulo}»: precisa de «### Na prática» e depois «### {ordem[1]}»"]
-    tetos = (TETO_DA_PRATICA, TETO_DA_TEORIA)
-    erros = [f"{nome}: «{titulo}»: «{lado}» tem {n} palavras (teto {teto})"
-             for (lado, corpo), teto in zip(lados, tetos) if (n := palavras_da_prosa(corpo)) > teto]
-    return erros + [f"{nome}: «{titulo}»: a teoria está sem fonte"] * (not tem_fonte(lados[1][1]))
+        return [f"{nome}: «{titulo}»: precisa de «### {ordem[0]}» e depois «### {ordem[1]}»"]
+    erros = [f"{nome}: «{titulo}»: «{lado}» tem {n} palavras (teto {teto})" for lado, corpo in lados
+             if (n := palavras_da_prosa(corpo)) > (teto := globals()[TETO_DO_LADO[lado]])]
+    teoria = next(corpo for lado, corpo in lados if lado != "Na prática")
+    return erros + [f"{nome}: «{titulo}»: a teoria está sem fonte"] * (not tem_fonte(teoria))
 
 
 def secoes_de_par(texto):
