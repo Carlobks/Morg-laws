@@ -1,0 +1,17 @@
+# Os imperativos que abrem frase, para o aviso A6 de scripts/metas-da-narrativa.py: uma palavra por linha.
+# O aviso conta quantos por mil palavras há na prosa, fora dos pares, dos destaques «Desafio.» e dos blocos `pedido`.
+# A lista cresce quando a leitura achar outro. Este arquivo é público.
+Faça
+Abra
+Clique
+Cole
+Instale
+Escreva
+Digite
+Copie
+Crie
+Rode
+Execute
+Peça
+Pergunte
+Confira

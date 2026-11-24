@@ -15,7 +15,8 @@ LINK = "O porquê está [aqui](https://example.com/x)."
 CAP = "manual/cap-07-compactar-parar-e-retomar.md"
 APENDICE_B = "manual/apendice-b.md"
 COMO_LER = "manual/como-ler.md"
-MOLDE_NOVO = '#let capitulos-novos = ("cap-07-compactar-parar-e-retomar",)\n#let pecas-novas = ("referencias",)\n'
+PADROES = "# os padrões de comando\n^npx\\b\n^git\\s\n^npm\\b\n^sudo\\b\n^/\\w\n(?:^|\\s)--?\\w\n"
+MOLDE_NOVO ='#let capitulos-novos = ("cap-07-compactar-parar-e-retomar",)\n#let pecas-novas = ("referencias",)\n'
 
 
 class DoLivroNovo(ManualTemporario):
@@ -182,6 +183,42 @@ class DosNovos(DoLivroNovo):
         self.assertEqual(len(erros), 1)
         self.assertIn("«terminal»", erros[0])
         self.assertEqual(self.erros_novos(CAP, "O `terminal` entre crases passa.\n"), [])
+
+    def test_regra_9_nenhum_comando_em_linha_nem_nos_blocos_pedido(self):
+        self.escrever(verificador.ARQUIVO_DE_PADROES, PADROES)
+        for texto in ("Rode `npx skills add x` agora.\n", "Rode `git commit` agora.\n", "Rode `npm test` já.\n",
+                      "Rode `sudo ls` já.\n", "Digite `/compact` já.\n", "Rode `ls --all` já.\n", "Rode `ls -a` já.\n",
+                      "```pedido\ngit push\n```\n", "```pedido\nPeça:\nnpx skills add x\n```\n"):
+            with self.subTest(texto=texto):
+                erros = self.erros_novos(CAP, texto)
+                self.assertEqual(len(erros), 1)
+                self.assertIn("parece um comando", erros[0])
+        for texto in ("O `AGENTS.md` e a skill `comecando-um-projeto` e `arte-parte-1-a.svg` ficam.\n",
+                      "O agente corre git push sem crases (escapa ao teste, fica para a leitura).\n",
+                      "```pedido\nExplique o que é o git, sem código.\n```\n"):
+            with self.subTest(texto=texto):
+                self.assertEqual(self.erros_novos(CAP, texto), [])
+        self.assertEqual(self.erros_novos(APENDICE_B, "Rode `git status` e `npx skills add x --yes`.\n"), [])
+        self.assertEqual(self.erros_de_hoje(CAP, "Rode `git commit` agora.\n"), [])
+
+    def test_regra_9_sem_o_arquivo_de_padroes_nao_ha_regra_e_a_linha_mal_feita_reprova(self):
+        self.assertEqual(self.erros_novos(CAP, "Rode `git commit` agora.\n"), [])
+        self.escrever(verificador.ARQUIVO_DE_PADROES, "# só comentário\n\n^git\\s\n(ruim\n")
+        erros = self.erros_novos(CAP, "Rode `git commit` agora.\n")
+        self.assertEqual(len(erros), 2)
+        self.assertTrue(any("(ruim" in e and "expressão regular" in e for e in erros))
+        self.assertTrue(any("parece um comando" in e for e in erros))
+
+    def test_regra_12_no_maximo_3_desafios_por_capitulo(self):
+        desafio = "> **Desafio.** Desenhe o logótipo da Apple de memória.\n\n"
+        self.assertEqual(self.erros_novos(CAP, desafio * 3), [])
+        erros = self.erros_novos(CAP, desafio * 4)
+        self.assertEqual(len(erros), 1)
+        self.assertIn("4 desafios (teto 3)", erros[0])
+        em_codigo = "```pedido\n> **Desafio.** num bloco\n```\n"
+        self.assertEqual(self.erros_novos(CAP, desafio * 3 + em_codigo), [])
+        self.assertEqual(self.erros_novos(CAP, desafio * 3 + "> Uma citação que não é desafio.\n"), [])
+        self.assertEqual(self.erros_de_hoje(CAP, desafio * 4), [])
 
     def test_n6_nao_testado_a_vista(self):
         sem = "## B.2 A pasta\n\nNo Windows faça assim.\n\n## B.3 Outra\n\nTexto sem sistema.\n"

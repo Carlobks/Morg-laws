@@ -1,0 +1,10 @@
+# O que parece comando (regra «nenhum comando nos capítulos»): uma expressão regular por linha, sem o comentário.
+# O teste lê o que está entre crases e as linhas dos blocos `pedido`, fora do Apêndice B, e reprova o que casar com uma delas.
+# Os nomes de arquivo e de skill (`AGENTS.md`, `comecando-um-projeto`) não casam: o hífen sem espaço antes não é opção.
+# Um comando em prosa, sem crases, escapa ao teste e fica para a leitura. Este arquivo é público.
+^npx\b
+^git\s
+^npm\b
+^sudo\b
+^/\w
+(?:^|\s)--?\w

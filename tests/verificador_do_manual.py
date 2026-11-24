@@ -29,9 +29,15 @@ TETO_DO_MOLDE_EM_LINHAS = 150
 ARQUIVO_DE_MARCAS = "manual/marcas-das-historias.txt"
 ARQUIVO_DE_EXCECOES = "manual/excecoes-da-escrita.txt"
 ARQUIVO_DE_TERMOS = "manual/termos-a-explicar.txt"
+ARQUIVO_DE_PADROES = "manual/padroes-de-comando.txt"  # as expressões regulares do que parece comando (regra 9), uma por linha
+ARQUIVO_DE_IMPERATIVOS = "manual/imperativos.txt"  # os imperativos que abrem frase (o aviso A6, em scripts/metas-da-narrativa.py)
 GLOSSARIO_DE_HOJE = "manual/10-glossario.md"
 FORA_DO_TETO = ("manual/fontes/", "manual/imagens/", "manual/pessoas-citaveis.txt", "manual/nomes-citaveis.txt",
-                "manual/palavras-que-abrem-frase.txt", ARQUIVO_DE_MARCAS, ARQUIVO_DE_EXCECOES, ARQUIVO_DE_TERMOS)
+                "manual/palavras-que-abrem-frase.txt", ARQUIVO_DE_MARCAS, ARQUIVO_DE_EXCECOES, ARQUIVO_DE_TERMOS,
+                ARQUIVO_DE_PADROES, ARQUIVO_DE_IMPERATIVOS)
+TETO_DE_DESAFIOS = 3  # por capítulo: cada `> **Desafio.** …` é um (regra 12)
+DESAFIO = re.compile(r"\s*>\s*\*\*Desafio\.\*\*")
+PEDIDO_ABRE = re.compile(r"\s*(?:```|~~~)pedido\b")
 # O livro novo (o mapa do §1 do plano): os nomes dos arquivos, sem `manual/` e sem `.md`. Um arquivo novo só vale depois de listado
 # no molde (`capitulos-novos`, `pecas-novas` em manual.typ): o alcance dos testes novos é essa lista, e as partes de hoje ficam de fora.
 CAPITULOS = ("cap-01-duas-empresas", "cap-02-uma-pasta-que-lembra", "cap-03-instalar-skills-e-regras", "cap-04-as-barreiras",
@@ -423,6 +429,45 @@ def comandos_so_no_apendice_b(nome, texto):
     return erros
 
 
+def padroes_de_comando(texto):
+    """([expressão regular], erros) do `padroes-de-comando.txt`: uma expressão por linha; sem o arquivo, nenhuma regra."""
+    padroes, erros = [], []
+    for linha in linhas_de_dados(texto):
+        try:
+            padroes.append(re.compile(linha))
+        except re.error as erro:
+            erros.append(f"{ARQUIVO_DE_PADROES}: «{linha}» não é uma expressão regular ({erro})")
+    return padroes, erros
+
+
+def linhas_do_pedido(texto):
+    """As linhas, sem os espaços das pontas, dos blocos ```pedido (os outros blocos ficam de fora)."""
+    saida, aberto, pedido = [], False, False
+    for linha in texto.splitlines():
+        if linha.lstrip().startswith(fontes.CERCAS_DE_CODIGO):
+            pedido = not aberto and bool(PEDIDO_ABRE.match(linha))
+            aberto = not aberto
+        elif aberto and pedido:
+            saida.append(linha.strip())
+    return saida
+
+
+def comandos_em_linha(nome, texto, padroes):
+    """Regra 9 · fora do Ap. B, nenhum comando: o que está entre crases e as linhas dos blocos ```pedido não casam com
+    nenhum padrão de `padroes-de-comando.txt`. Um comando em prosa, sem crases, escapa ao teste e fica para a leitura."""
+    if nome == APENDICE_B:
+        return []
+    candidatos = [achado[1:-1] for achado in catalogo.CRASES.findall("\n".join(prosa(texto.splitlines())))]
+    return [f"{nome}: «{c}» parece um comando — os comandos só no Apêndice B" for c in candidatos + linhas_do_pedido(texto)
+            if any(padrao.search(c) for padrao in padroes)]
+
+
+def desafios_demais(nome, texto):
+    """Regra 12 · no máximo TETO_DE_DESAFIOS citações `> **Desafio.** …` por capítulo (as dos blocos de código não contam)."""
+    n = sum(1 for linha in prosa(texto.splitlines()) if DESAFIO.match(linha))
+    return [f"{nome}: {n} desafios (teto {TETO_DE_DESAFIOS}) — escolha até {TETO_DE_DESAFIOS} por capítulo"] * (n > TETO_DE_DESAFIOS)
+
+
 def nao_testado_a_vista(nome, texto):
     """N6 · cada seção do Ap. B que fala de Windows, macOS ou terminal diz «não testado pelo autor», salvo as do app."""
     if nome != APENDICE_B:
@@ -663,7 +708,7 @@ def erros_da_escrita(raiz, arquivos, novos):
 
 
 VERIFICACOES_DOS_NOVOS = (codigos_internos, notas_fecham, remissoes_existem, comandos_so_no_apendice_b, nao_testado_a_vista,
-                          figuras_dos_capitulos, vozes_sem_decisao_na_nota)
+                          figuras_dos_capitulos, vozes_sem_decisao_na_nota, desafios_demais)
 
 
 def erros_do_alcance_total(raiz, arquivos, novos):
@@ -686,12 +731,15 @@ def erros_do_manual(raiz, arquivos, novos=None):
     arquivos do livro novo (por defeito, os que o molde lista): só neles valem os testes novos."""
     novos = novos_do_molde(raiz) if novos is None else novos
     conhecidas, erros, vistos = paginas_conhecidas(raiz), erros_de_teto_por_parte(raiz, arquivos), {}
+    padroes, erros_de_padroes = padroes_de_comando(ler_se_existe(raiz, ARQUIVO_DE_PADROES))
+    erros += erros_de_padroes
     for nome in sorted(a for a in arquivos if a.endswith(".md")):
         texto = ler(raiz / nome)
         erros += pares_repetidos(vistos, nome, texto)
         erros += [erro for verificacao in VERIFICACOES_DO_TEXTO for erro in verificacao(nome, texto)]
         erros += paginas_sem_entrada(nome, texto, conhecidas)
         erros += [erro for verificacao in VERIFICACOES_DOS_NOVOS * (nome in novos) for erro in verificacao(nome, texto)]
+        erros += comandos_em_linha(nome, texto, padroes) * (nome in novos)
     erros += notas_e_referencias(raiz, arquivos, novos) + artes_das_partes(raiz, arquivos, novos)
     erros += erros_da_escrita(raiz, arquivos, novos)
     return erros + erros_do_alcance_total(raiz, arquivos, novos) * ALCANCE_TOTAL

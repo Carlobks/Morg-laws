@@ -2,11 +2,13 @@
 e um que a falha (com aviso), e o script sai sempre com 0."""
 
 import importlib.util
+import io
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from carregar_modelos import RAIZ
 
@@ -57,6 +59,31 @@ class AsMetas(unittest.TestCase):
         self.assertTrue(any(a.startswith("A4 f.md") and "vezes a média" in a for a in achados))
         self.assertEqual([a for a in achados if a.startswith("A4") and "a.md" in a], [])
 
+    def test_a5_o_primeiro_pedido_ou_par_antes_de_300_palavras_de_prosa_avisa(self):
+        pedido = "\n\n```pedido\nExplique o que é o git.\n```\n"
+        cedo = "# C\n\n" + "Palavra. " * 100 + pedido
+        tarde = "# C\n\n" + "Palavra. " * 400 + pedido
+        self.assertTrue(any(a.startswith("A5 a.md") for a in avisos(a=cedo)))
+        self.assertFalse(any(a.startswith("A5") for a in avisos(a=tarde)))
+        par_cedo = "# C\n\n" + "Palavra. " * 100 + "\n\n" + MARCA + "## Par\n\n### Por quê\n\nTexto.\n"
+        self.assertTrue(any(a.startswith("A5 a.md") for a in avisos(a=par_cedo)))
+        self.assertFalse(any(a.startswith("A5") for a in avisos(a=BOM)))
+        outro = "# C\n\n```bash\nls\n```\n\n" + "Palavra. " * 400 + pedido
+        self.assertFalse(any(a.startswith("A5") for a in avisos(a=outro)))
+
+    def test_a6_imperativos_que_abrem_frase_por_mil_palavras_fora_dos_pares_dos_desafios_e_dos_pedidos(self):
+        imperativos = ("Faça", "Abra")
+        manda = "# C\n\n" + "Faça isto agora. Abra aquilo já. " * 30 + "\n\n> Síntese.\n"
+        achados = metas.avisos_dos_capitulos({"a.md": manda}, imperativos)
+        self.assertTrue(any(a.startswith("A6 a.md") for a in achados))
+        self.assertFalse(any(a.startswith("A6") for a in metas.avisos_dos_capitulos({"a.md": manda})))
+        isentos = ("# C\n\n" + "Texto sem ordens. " * 200 + "\n\n> **Desafio.** Faça isto agora. Abra aquilo já.\n\n"
+                   + "```pedido\nFaça isto.\nAbra aquilo.\n```\n\n" + MARCA + "## Par\n\n### Por quê\n\nFaça já. Abra já.\n\n"
+                   + "### Na prática\n\n" + "Faça isto agora. Abra aquilo já. " * 30 + "\n\n## Depois\n\nTexto calmo.\n")
+        self.assertFalse(any(a.startswith("A6") for a in metas.avisos_dos_capitulos({"a.md": isentos}, imperativos)))
+        no_meio = "Texto aqui, faça já e abra já. Mais texto. " * 100
+        self.assertFalse(any(a.startswith("A6") for a in metas.avisos_dos_capitulos({"a.md": "# C\n\n" + no_meio}, imperativos)))
+
     def test_os_pares_contam_duas_paginas_cada_e_o_marcador_nao_conta_palavras(self):
         com_par = BOM + MARCA + "## Par\n\n### Na prática\n\nTexto.\n\n### Por quê\n\nTexto.\n"
         self.assertAlmostEqual(metas.paginas_estimadas(com_par.splitlines()) - metas.paginas_estimadas(BOM.splitlines()), 2, delta=0.1)
@@ -72,6 +99,20 @@ class AsMetas(unittest.TestCase):
                                encoding="utf-8")
         self.assertEqual(feito.returncode, 0)
         self.assertIn("metas da narrativa", feito.stdout)
+
+    def test_o_script_le_a_lista_de_imperativos_e_sem_a_lista_o_a6_nao_corre(self):
+        manda = "# C\n\n" + "Faça isto agora. Abra aquilo já. " * 30 + "\n"
+        with tempfile.TemporaryDirectory() as pasta:
+            raiz = Path(pasta)
+            (raiz / "manual").mkdir()
+            (raiz / "manual" / "cap-01-x.md").write_text(manda, encoding="utf-8")
+            feito = subprocess.run([sys.executable, "-I", str(SCRIPT)], check=False, capture_output=True, text=True,
+                                   encoding="utf-8", cwd=pasta)
+            self.assertNotIn("A6", feito.stdout)
+            (raiz / "manual" / "imperativos.txt").write_text("# lista\nFaça\n\nAbra\n", encoding="utf-8")
+            with mock.patch("sys.stdout", new_callable=io.StringIO) as saida:
+                self.assertEqual(metas.principal(raiz), 0)
+            self.assertIn("AVISO A6 cap-01-x.md", saida.getvalue())
 
     def test_um_erro_dentro_do_script_nao_muda_a_saida_0(self):
         copia = Path(tempfile.mkdtemp(prefix="morg-metas-")) / "scripts"
