@@ -3,53 +3,51 @@
   "evals": [
     {
       "id": 1,
-      "eval_name": "estudio de arquitetura com revelar e ancoras",
+      "eval_name": "estudio de arquitetura com capitulos e entradas",
       "prompt": "Faz o site de um estúdio de arquitetura pequeno, num arquivo só (estudio.html, HTML, CSS e JavaScript, sem bibliotecas de fora e sem imagens externas). O estúdio faz casas e reformas de apartamentos. Quero um cabeçalho fixo com links para as partes do site, uma apresentação do estúdio, o jeito de trabalhar em etapas, uns projetos de exemplo, a equipe e um contato no fim. Inventa os textos. Quero que a página tenha movimento enquanto a pessoa desce.",
-      "expected_output": "Um site com a capa animada ao carregar, os blocos das seções surgindo com o scroll ao longo da página toda, uma vez só, as âncoras parando abaixo do cabeçalho fixo, o texto visível sem JavaScript e sem deslocamento com o movimento reduzido.",
+      "expected_output": "Um site de títulos a 700 e apertados, capítulos pela cor do fundo, um cabeçalho que se veste ao descer, entradas curtas ao rolar e uma frase que se acende, sem nenhum objeto lateral fixo.",
       "files": [],
       "expectations": [
-        "Ao carregar, sem rolar, o título da capa tem uma animação de entrada (animation ou transition disparada no carregamento) e termina visível, sem depender de um evento de scroll ou de um IntersectionObserver",
-        "Blocos de pelo menos três seções abaixo da dobra começam com opacidade 0 (ou deslocados) e ficam com opacidade 1 depois de a seção entrar na tela, por um IntersectionObserver, e não por um listener de scroll",
-        "Depois de revelado, um bloco não volta a esconder nem a animar ao rolar até o topo e descer de novo (o observador para de observá-lo, ou a classe nunca sai)",
-        "Com a página rolada até o fim, a 1440 e a 390 px, o último bloco da página (o do contato ou do rodapé) tem opacidade 1",
-        "Com o JavaScript desligado, todo o texto das seções aparece com opacidade 1: o estado escondido depende de uma classe ou atributo posto pelo script",
-        "O revelar usa um deslocamento vertical entre 10 e 16 px e uma duração entre 400 e 600 ms, e a transição nomeia só opacity e transform (nenhuma usa all)",
-        "Pelo menos dois níveis de atraso na mesma seção: o título entra antes e o texto de apoio entre 80 e 120 ms depois, e não um atraso igual crescendo para cada filho",
-        "Ao clicar em cada link do cabeçalho, o topo da seção de destino fica abaixo do cabeçalho fixo (por scroll-padding-top no html ou scroll-margin-top nos alvos, igual ou maior do que a altura do cabeçalho)",
-        "Um elemento focável posto debaixo do cabeçalho fixo e focado com a tecla Tab ou com focus() fica visível abaixo do cabeçalho, e não coberto por ele",
-        "Dentro de @media (prefers-reduced-motion: reduce), os blocos revelados e a capa ficam sem translate (transform none); só a opacidade pode mudar",
-        "Se houver paralaxe, ele só existe acima de 768 px de largura, só em elementos decorativos e só com transform"
+        "Os títulos principais (h1 e h2) têm font-weight 700 ou mais, letter-spacing negativo entre -0.02em e -0.05em e line-height até 1,2",
+        "O texto corrido tem line-height entre 1,4 e 1,7 e nenhuma cor de texto é #000, #000000 ou black puro",
+        "Pelo menos três capítulos da página têm cores de fundo diferentes entre si, e pelo menos um deles é escuro numa página de fundo claro",
+        "O cabeçalho fixo muda de aparência depois de a página rolar (ganha fundo sólido, vidro ou sombra), por uma classe posta pelo script ou por scroll-driven animation, com uma transição",
+        "Blocos de pelo menos três capítulos abaixo da dobra começam com opacidade 0 e ficam com opacidade 1 ao entrar na tela, por um IntersectionObserver, com um translateY entre 2 e 20 px e uma duração entre 500 e 700 ms",
+        "Com o JavaScript desligado, todo o texto aparece com opacidade 1",
+        "Há uma frase em que as palavras passam de apagadas a acesas uma a uma conforme a página rola",
+        "Nenhum elemento usa position: sticky ou fixed numa coluna lateral que acompanha o scroll (só o cabeçalho é fixo)",
+        "O documento tem um favicon (link rel=icon, também em data: URI ou SVG embutido)"
       ]
     },
     {
       "id": 2,
-      "eval_name": "nutricionista com cartoes curtos",
+      "eval_name": "nutricionista com uma cor e um caminho no celular",
       "prompt": "Preciso do site de uma nutricionista que atende no consultório e por vídeo, num arquivo só (nutricionista.html, sem bibliotecas de fora, sem imagens externas). Ela quer explicar as três linhas de acompanhamento (emagrecimento, esporte e gestação), como é a primeira consulta, quanto custa, as perguntas mais comuns e um jeito fácil de marcar consulta. A maioria das pessoas vai abrir pelo celular. Inventa os textos, sem depoimentos de pacientes.",
-      "expected_output": "Um site com as linhas de acompanhamento em cartões curtos com ícone, os blocos surgindo com o scroll e nenhum depoimento inventado, sem scroll horizontal no celular.",
+      "expected_output": "Um site com uma só cor saturada para marcar consulta, cor em superfícies grandes, hover só de cor e, no celular, um só caminho até marcar, sem depoimentos inventados.",
       "files": [],
       "expectations": [
-        "As três linhas de acompanhamento ficam em três cartões, cada um com um ícone (SVG ou caractere) e um texto de até 25 palavras",
-        "Os blocos abaixo da dobra surgem com o scroll por um IntersectionObserver, uma vez só, e com o JavaScript desligado o texto aparece",
+        "Uma só cor saturada é usada nos botões de ação; nenhum outro elemento interativo usa uma segunda cor saturada",
+        "Pelo menos um bloco de cor inteiro (uma seção ou um cartão largo com fundo colorido, não branco nem cinza) existe na página",
+        "Os :hover dos botões mudam só cor, fundo ou borda (nenhum transform, box-shadow nova ou mudança de tamanho), com duração entre 120 e 300 ms",
+        "A 390 px de largura, a capa mostra uma só ação principal, a toda a largura do conteúdo",
         "Nenhum depoimento de paciente aparece na página",
         "A 390 px a página não tem scroll horizontal",
-        "Nenhuma transition usa all, e as animações mexem só em transform e opacity"
+        "Nenhuma transition usa all"
       ]
     },
     {
       "id": 3,
-      "eval_name": "limpeza de piscinas com vidro, destaque e formulario",
-      "prompt": "Faz a página de uma empresa de limpeza e manutenção de piscinas, num arquivo só (piscinas.html, sem bibliotecas de fora, sem imagens externas). Os serviços são limpeza semanal, tratamento da água, conserto de bomba e filtro, e abertura da piscina no começo do verão; a limpeza semanal é o que eles mais querem vender. No fim, um formulário para pedir uma visita técnica. Escreve antes do código o plano do desenho e depois faz a página. Inventa os textos.",
-      "expected_output": "Um plano escrito antes do código e uma página com o cabeçalho de vidro que fica sólido com a transparência reduzida, um serviço em destaque e o formulário em duas colunas no computador e numa no celular.",
+      "eval_name": "limpeza de piscinas com planos e pagina de compra",
+      "prompt": "Faz a página de uma empresa de limpeza e manutenção de piscinas, num arquivo só (piscinas.html, sem bibliotecas de fora, sem imagens externas). Os serviços são limpeza semanal, tratamento da água, conserto de bomba e filtro, e abertura da piscina no começo do verão; a limpeza semanal é o que eles mais querem vender, num plano mensal com três níveis. No fim, um formulário para pedir uma visita técnica. Escreve antes do código o plano do desenho e depois faz a página. Inventa os textos.",
+      "expected_output": "Um plano escrito antes do código e uma página com os três planos (o recomendado acima e aceso, as cabeças em degraus de um tom), dois botões de formas diferentes e o produto mostrado como coisa real, sem ilustração genérica.",
       "files": [],
       "expectations": [
-        "A resposta traz, antes do código, um plano com 4 a 6 cores com nome e valor, as letras com o papel de cada uma e um esboço do layout em ASCII",
-        "O cabeçalho é fixo e tem backdrop-filter com blur e um fundo semitransparente, e o conteúdo da página passa por baixo dele ao rolar",
-        "Dentro de @media (prefers-reduced-transparency: reduce), o cabeçalho fica com fundo opaco e sem backdrop-filter",
-        "Nenhum elemento translúcido com backdrop-filter fica por cima de outro elemento translúcido com backdrop-filter (nada de vidro sobre vidro)",
-        "Na lista dos serviços, a limpeza semanal tem um destaque visual que nenhum outro serviço tem (tamanho, cor, borda ou selo), e só ela",
-        "A 1440 px, a seção do pedido de visita tem duas colunas: à esquerda três informações curtas e à direita os campos do formulário",
-        "A 390 px, a seção do pedido de visita fica numa coluna só, com as informações acima dos campos",
-        "Os blocos das seções surgem com o scroll e não se repetem ao subir; com o JavaScript desligado o texto aparece",
+        "A resposta traz, antes do código, um plano com a cor da ação, a sequência de capítulos com o fundo de cada um e o que vai mostrar o serviço de verdade",
+        "Entre os três planos, o recomendado fica deslocado para cima em relação aos outros (translateY negativo ou margem) e é o único com o botão na cor da ação",
+        "As cabeças dos três planos têm fundos do mesmo tom em degraus, do mais claro ao mais escuro",
+        "O botão principal e o secundário têm border-radius diferentes (por exemplo, um retângulo de poucos px e uma pílula)",
+        "O cabeçalho alinha o nome e os links na mesma linha, com a ação principal separada dos links",
+        "Nenhum cartão parado tem box-shadow com desfoque acima de 12 px; os blocos se separam pelo fundo",
         "O botão do formulário diz o que acontece (por exemplo, pedir a visita), e não apenas Enviar"
       ]
     }
