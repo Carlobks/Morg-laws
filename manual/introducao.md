@@ -8,7 +8,7 @@ Só que eu não escrevo código, e o que fiz com o agente foi construir um siste
 
 É como se eu estivesse dentro de um Megazord dos Power Rangers e precisasse descrever o que cada movimento dele deve fazer. Se toda hora eu fosse descrever todas as partes de que o Megazord precisa, eu ficava louco. Então fui em cada parte dele, entendi, e escrevi regras e skills. Assim posso falar menos, porque ele já está mais preparado.
 
-![Figura 1.1 · Quem faz o quê. À esquerda, eu: peço, aprovo e confiro. À direita, o agente: propõe e escreve. O que passa entre nós é sempre texto.](imagens/figura-1-1.svg)
+![Figura · Quem faz o quê. À esquerda, eu: peço, aprovo e confiro. À direita, o agente: propõe e escreve. O que passa entre nós é sempre texto.](imagens/figura-da-introducao.svg)
 
 Isso me pede duas coisas ao mesmo tempo. Preciso ser bem rígido, para não aceitar qualquer coisa, e extremamente flexível, para continuar aprendendo. De vez em quando descubro algo novo que melhora o que eu já tinha, ou jogo fora e começo de novo, como fiz com a skill de design.
 

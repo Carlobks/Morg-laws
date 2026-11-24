@@ -40,16 +40,19 @@ DESAFIO = re.compile(r"\s*>\s*\*\*Desafio\.\*\*")
 PEDIDO_ABRE = re.compile(r"\s*(?:```|~~~)pedido\b")
 # O livro novo (o mapa do §1 do plano): os nomes dos arquivos, sem `manual/` e sem `.md`. Um arquivo novo só vale depois de listado
 # no molde (`capitulos-novos`, `pecas-novas` em manual.typ): o alcance dos testes novos é essa lista, e as partes de hoje ficam de fora.
-CAPITULOS = ("cap-01-duas-empresas", "cap-02-uma-pasta-que-lembra", "cap-03-instalar-skills-e-regras", "cap-04-as-barreiras",
-             "cap-05-quatro-partes-e-um-oraculo", "cap-06-pouca-cerimonia", "cap-07-compactar-parar-e-retomar",
-             "cap-08-sessoes-filhas", "cap-09-uma-orquestradora", "cap-10-quem-escreveu-nao-audita", "cap-11-o-plano-e-o-sim",
-             "cap-12-commits-pequenos", "cap-13-bug-traz-teste", "cap-14-as-regras-uma-por-uma", "cap-15-texto-vira-barreira")
+CAPITULOS = ("cap-01-o-morg-laws", "cap-02-as-ferramentas-e-as-palavras", "cap-03-o-que-o-agente-nao-sabe",
+             "cap-04-cada-regra-nasceu-de-um-erro", "cap-05-texto-vira-barreira", "cap-06-os-passos-do-agente",
+             "cap-07-ser-especifico", "cap-08-o-oraculo", "cap-09-o-plano-a-prova", "cap-10-compactar-parar-e-retomar",
+             "cap-11-sessoes-filhas", "cap-12-uma-orquestradora", "cap-13-quem-escreveu-nao-audita", "cap-14-o-plano-e-o-sim",
+             "cap-15-commits-pequenos", "cap-16-bug-traz-teste")
 COMECO = ("prefacio", "como-ler", "introducao")  # o começo do livro, sem número, antes da Parte I
 PECAS = ("prefacio", "como-ler", "introducao", "posfacio", "apendice-a", "apendice-b", "referencias", "de-onde-veio", "glossario")
-PARTE_DO_CAPITULO = {1: 1, 2: 2, 3: 2, 4: 2, 5: 3, 6: 3, 7: 4, 8: 4, 9: 4, 10: 4, 11: 5, 12: 5, 13: 5, 14: 6, 15: 6}
-SECOES_DO_MAPA = frozenset({f"A.{n}" for n in range(1, 8)} | {f"B.{n}" for n in (2, 3, 4, 7, 9, 12, 15, 16)})
+PARTE_DO_CAPITULO = {1: 1, 2: 1, 3: 2, 4: 2, 5: 2, 6: 3, 7: 3, 8: 3, 9: 3, 10: 4, 11: 4, 12: 4, 13: 4, 14: 5, 15: 5, 16: 5}
+# O Apêndice B numera-se pelo capítulo de onde sai (B.6 é o do Cap. 6); o «Gerar o PDF» não sai de nenhum e fica sem número.
+SECOES_DO_MAPA = frozenset({f"A.{n}" for n in range(1, 8)} | {f"B.{n}" for n in (2, 5, 6, 10, 12, 15)})
 TETOS_POR_PARTE = {  # palavras da prosa (fora de blocos de código) por parte; com pares: n × (243 + 410) + 200
-    "manual/README.md": 500, "manual/cap-01-duas-empresas.md": 1400,
+    "manual/README.md": 500, "manual/introducao.md": 1000, "manual/cap-01-o-morg-laws.md": 1300,
+    "manual/cap-06-os-passos-do-agente.md": 1300,  # ≈ 4 pp.; cada outro capítulo novo acrescenta o seu teto quando nasce
     "manual/02-preparar-o-computador.md": 2650, "manual/03-instalar.md": 3465, "manual/04-pedir.md": 2812, "manual/05-sessoes.md": 5424,
     "manual/06-o-ciclo-de-uma-mudanca.md": 3465, "manual/07-as-regras.md": 2000,
     "manual/08-como-se-garante.md": 2700, "manual/09-quando-da-errado.md": 1506, "manual/10-glossario.md": 1800,
@@ -378,7 +381,7 @@ REMISSAO_DE_CAPITULO = re.compile(r"\b[Cc]apítulos? (\d+(?:(?:,\s?| e )\d+)*)")
 REMISSAO_DE_APENDICE = re.compile(r"\b(?:[Aa]pêndice|Ap\.|[Ss]eção) ([A-Z])(?:\.(\d+))?\b")
 IMAGEM = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)\)")
 FIGURA = re.compile(r"(?:.*/)?figura-(\d+)-(\d+)\.svg")
-ARTE_DE_PARTE = re.compile(r"manual/imagens/arte-parte-([1-6])-([ab])\.svg")
+ARTE_DE_PARTE = re.compile(r"manual/imagens/arte-parte-([1-5])-([ab])\.svg")
 FIGURA_DE_PECA = re.compile(r"(?:.*/)?figura-(?!\d)[a-z][a-z0-9-]*\.svg")  # a peça sem número: nome único, sem capítulo
 FALA_DO_SISTEMA = re.compile(r"\bmacOS\b", re.IGNORECASE)  # só o macOS leva a marca: o Windows e o terminal foram testados
 NOTA_DE_AUTOR = re.compile(r"[A-ZÀ-Ý][A-ZÀ-Ý' -]*[A-ZÀ-Ý], \d{4}\b")
@@ -498,11 +501,11 @@ def figuras_dos_capitulos(nome, texto):
 
 
 def artes_das_partes(raiz, arquivos, novos):
-    """N7 · só há as 12 `arte-parte-<n>-{a,b}.svg`; as partes que já têm capítulo novo têm as duas e o molde chama-as."""
+    """N7 · só há as 10 `arte-parte-<n>-{a,b}.svg`; as partes que já têm capítulo novo têm as duas e o molde chama-as."""
     molde = "\n".join(ler(raiz / a) for a in arquivos if a.endswith(".typ"))
     com_capitulo = {PARTE_DO_CAPITULO[int(n[len(PASTA_DO_MANUAL) + 4:][:2])] for n in novos
                     if n.startswith(PASTA_DO_MANUAL + "cap-")}
-    erros = [f"{a}: fora das 12 artes arte-parte-<1 a 6>-<a ou b>.svg" for a in sorted(arquivos)
+    erros = [f"{a}: fora das 10 artes arte-parte-<1 a 5>-<a ou b>.svg" for a in sorted(arquivos)
              if a.startswith(PASTA_DO_MANUAL + "imagens/arte-parte-") and not ARTE_DE_PARTE.fullmatch(a)]
     for parte in sorted(com_capitulo):
         for lado in "ab":

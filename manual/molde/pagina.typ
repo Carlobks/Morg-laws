@@ -28,7 +28,7 @@
 }
 
 // As peças sem número (o Prefácio, os apêndices, as Notas…): abrem como um capítulo, sem o algarismo e sem gastar o contador.
-#let sem-numero(texto) = texto.starts-with("Apêndice") or texto in ("Prefácio", "Como ler este livro", "Posfácio", "Notas", "Referências", "Glossário")
+#let sem-numero(texto) = texto.starts-with("Apêndice") or texto in ("Prefácio", "Como ler este livro", "Qual é o meu trabalho, se a IA é quem faz?", "Posfácio", "Notas", "Referências", "Glossário")
 
 // O número de um capítulo (o `h` achado por `query`): o contador lido no lugar do título ainda não tem o passo da abertura, que vem depois.
 #let numero-do-capitulo(h) = if sem-numero(texto-de(h.body)) { none } else { counter("capitulo").at(h.location()).first() + 1 }

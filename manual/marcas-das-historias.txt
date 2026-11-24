@@ -14,23 +14,25 @@ prefacio: ganharam vida
 prefacio: projeto no drive
 prefacio: só batendo papo
 prefacio: Competente o Suficiente
-cap-01-duas-empresas: só batendo papo
-cap-01-duas-empresas: E eu, de início, estava.
-cap-01-duas-empresas: Me sinto um mentalista
-cap-01-duas-empresas: descrever em palavras
-cap-01-duas-empresas: Megazord
-cap-01-duas-empresas: Power Rangers
-cap-01-duas-empresas: eu ficava louco
-cap-01-duas-empresas: escrevi regras e skills
-cap-01-duas-empresas: falar menos
-cap-01-duas-empresas: bem rígido
-cap-01-duas-empresas: extremamente flexível
-cap-01-duas-empresas: skill de design
-cap-01-duas-empresas: Morg-laws
-cap-01-duas-empresas: AGENTS.md
-cap-01-duas-empresas: o uso real
-cap-01-duas-empresas: Sessão
-cap-01-duas-empresas: Repositório
-cap-01-duas-empresas: Git
-cap-01-duas-empresas: Commit
-cap-01-duas-empresas: Push
+introducao: só batendo papo
+introducao: E eu, de início, estava.
+introducao: Me sinto um mentalista
+introducao: descrever em palavras
+introducao: Megazord
+introducao: Power Rangers
+introducao: eu ficava louco
+introducao: escrevi regras e skills
+introducao: falar menos
+introducao: bem rígido
+introducao: extremamente flexível
+introducao: skill de design
+# As 8 marcas que seguem são do Cap. 1 de hoje e vão para os capítulos novos: ficam em comentário porque o teste reprova a marca de
+# um arquivo que ainda não existe. A sessão que escrever o capítulo tira o «# » das suas linhas, no mesmo commit.
+# cap-01-o-morg-laws: Morg-laws
+# cap-01-o-morg-laws: AGENTS.md
+# cap-01-o-morg-laws: o uso real
+# cap-02-as-ferramentas-e-as-palavras: Sessão
+# cap-02-as-ferramentas-e-as-palavras: Repositório
+# cap-02-as-ferramentas-e-as-palavras: Git
+# cap-02-as-ferramentas-e-as-palavras: Commit
+# cap-02-as-ferramentas-e-as-palavras: Push

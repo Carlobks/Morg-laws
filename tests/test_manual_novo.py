@@ -1,6 +1,7 @@
 """Os testes do livro novo no verificador do manual: os dois gatilhos de par, a nota numerada, as decisões do autor, N1 a N7 e
 o alcance. Cada verificação tem um caso que passa e um que reprova, numa pasta temporária (nunca no próprio repositório)."""
 
+import re
 import unittest
 from unittest import mock
 
@@ -12,11 +13,11 @@ from test_manual import VOZES, ManualTemporario
 MARCA = "<!--raw-typst #marca-de-par() -->\n"
 PAR_NOVO = MARCA + "## O par novo\n\n### Por quê\n\n{teoria}\n\n### Na prática\n\nEscreva.\n"
 LINK = "O porquê está [aqui](https://example.com/x)."
-CAP = "manual/cap-07-compactar-parar-e-retomar.md"
+CAP = "manual/cap-07-ser-especifico.md"
 APENDICE_B = "manual/apendice-b.md"
 COMO_LER = "manual/como-ler.md"
 PADROES = "# os padrões de comando\n^npx\\b\n^git\\s\n^npm\\b\n^sudo\\b\n^/\\w\n(?:^|\\s)--?\\w\n"
-MOLDE_NOVO ='#let capitulos-novos = ("cap-07-compactar-parar-e-retomar",)\n#let pecas-novas = ("referencias",)\n'
+MOLDE_NOVO ='#let capitulos-novos = ("cap-07-ser-especifico",)\n#let pecas-novas = ("referencias",)\n'
 
 
 class DoLivroNovo(ManualTemporario):
@@ -28,8 +29,8 @@ class DoLivroNovo(ManualTemporario):
 
     def erros_de(self, arquivos, novo):
         """Os erros de uns arquivos, sendo `novo` o único do livro novo; o molde e as artes da parte 4 (a do CAP) já estão."""
-        self.escrever(verificador.MOLDE, '#image("imagens/arte-parte-4-a.svg")\n#image("imagens/arte-parte-4-b.svg")\n')
-        artes = ["manual/imagens/arte-parte-4-a.svg", "manual/imagens/arte-parte-4-b.svg"]
+        self.escrever(verificador.MOLDE, '#image("imagens/arte-parte-3-a.svg")\n#image("imagens/arte-parte-3-b.svg")\n')
+        artes = ["manual/imagens/arte-parte-3-a.svg", "manual/imagens/arte-parte-3-b.svg"]
         with mock.patch.dict(verificador.TETOS_POR_PARTE, {novo: 100000}):
             return verificador.erros_do_manual(self.raiz, [*arquivos, verificador.MOLDE, *artes], novos=[novo])
 
@@ -164,10 +165,10 @@ class DosNovos(DoLivroNovo):
     def test_n4_remissoes_existem_contra_o_mapa(self):
         ok = "Veja o Capítulo 12, os Capítulos 3 e 4, o Apêndice B, a Seção B.15, o Ap. A.7 e o capítulo 1.\n"
         self.assertEqual(self.erros_novos(CAP, ok), [])
-        for texto in ("Veja o Capítulo 16.\n", "Veja os Capítulos 3 e 0.\n", "Veja o Apêndice C.\n", "Veja a Seção B.5.\n"):
+        for texto in ("Veja o Capítulo 17.\n", "Veja os Capítulos 3 e 0.\n", "Veja o Apêndice C.\n", "Veja a Seção B.3.\n"):
             with self.subTest(texto=texto):
                 self.assertEqual(len(self.erros_novos(CAP, texto)), 1)
-        self.assertEqual(self.erros_de_hoje(CAP, "Veja o Capítulo 16.\n"), [])
+        self.assertEqual(self.erros_de_hoje(CAP, "Veja o Capítulo 17.\n"), [])
 
     def test_n5_comandos_so_no_apendice_b(self):
         self.assertEqual(self.erros_novos(CAP, "```pedido\nFaça isto.\n```\n"), [])
@@ -256,18 +257,21 @@ class DosNovos(DoLivroNovo):
         self.assertIn("figura-<nome>.svg", erros[0])
         self.assertEqual(len(self.erros_novos(CAP, "![Figura · A janela.](imagens/figura-da-introducao.svg)\n")), 1)
 
-    def test_n7_as_12_artes_e_o_molde_que_as_chama(self):
-        cap, arte = [CAP], "manual/imagens/arte-parte-4-{}.svg"
+    def test_n7_as_10_artes_e_o_molde_que_as_chama(self):
+        cap, arte = [CAP], "manual/imagens/arte-parte-3-{}.svg"
         todos = [CAP, "manual/manual.typ", arte.format("a"), arte.format("b")]
-        self.escrever("manual/manual.typ", '#image("imagens/arte-parte-4-a.svg")\n#image("imagens/arte-parte-4-b.svg")\n')
+        self.escrever("manual/manual.typ", '#image("imagens/arte-parte-3-a.svg")\n#image("imagens/arte-parte-3-b.svg")\n')
         self.assertEqual(verificador.artes_das_partes(self.raiz, todos, cap), [])
         self.assertEqual(verificador.artes_das_partes(self.raiz, todos[:2] + todos[3:], cap),
-                         ["manual/imagens/arte-parte-4-a.svg: falta — a parte 4 já tem capítulo novo"])
-        self.escrever("manual/manual.typ", '#image("imagens/arte-parte-4-a.svg")\n')
+                         ["manual/imagens/arte-parte-3-a.svg: falta — a parte 3 já tem capítulo novo"])
+        self.escrever("manual/manual.typ", '#image("imagens/arte-parte-3-a.svg")\n')
         self.assertEqual(verificador.artes_das_partes(self.raiz, todos, cap),
-                         ["manual/imagens/arte-parte-4-b.svg: o molde não a chama"])
+                         ["manual/imagens/arte-parte-3-b.svg: o molde não a chama"])
         fora = todos + ["manual/imagens/arte-parte-7-a.svg"]
         self.assertEqual(len(verificador.artes_das_partes(self.raiz, fora, cap)), 2)
+        sexta = todos + ["manual/imagens/arte-parte-6-a.svg"]
+        erros = verificador.artes_das_partes(self.raiz, sexta, cap)
+        self.assertEqual(len([e for e in erros if "fora das 10 artes arte-parte-<1 a 5>" in e]), 1)
         self.assertEqual(verificador.artes_das_partes(self.raiz, todos[1:], []), [])
 
 
@@ -291,9 +295,9 @@ class DaListaDoMolde(ManualTemporario):
                     erros = verificador.erros_da_lista_do_molde(self.raiz, arquivos)
                     self.assertEqual(len(erros), 1)
                     self.assertIn("na ordem do mapa", erros[0])
-            outra = '#let capitulos-novos = ("cap-07-compactar-parar-e-retomar", "cap-01-duas-empresas")\n'
+            outra = '#let capitulos-novos = ("cap-07-ser-especifico", "cap-01-o-morg-laws")\n'
             self.escrever(verificador.MOLDE, outra)
-            self.assertEqual(len(verificador.erros_da_lista_do_molde(self.raiz, [CAP, "manual/cap-01-duas-empresas.md"])), 1)
+            self.assertEqual(len(verificador.erros_da_lista_do_molde(self.raiz, [CAP, "manual/cap-01-o-morg-laws.md"])), 1)
 
 
 class DoAlcanceTotal(DoLivroNovo):
@@ -310,6 +314,42 @@ class DoAlcanceTotal(DoLivroNovo):
             with mock.patch.object(verificador, "ALCANCE_TOTAL", True):
                 ligado = verificador.erros_do_manual(self.raiz, ["manual/04-pedir.md"], novos=[])
         self.assertEqual(len(ligado) - len(desligado), 5)
+
+
+class DoMapaNovo(unittest.TestCase):
+    """O mapa do livro novo (a introdução e 16 capítulos em 5 partes) como o verificador e o molde o guardam."""
+
+    def test_o_verificador_tem_a_introducao_e_os_16_capitulos_em_5_partes(self):
+        self.assertEqual(len(verificador.CAPITULOS), 16)
+        self.assertEqual(verificador.CAPITULOS[0], "cap-01-o-morg-laws")
+        self.assertEqual(verificador.CAPITULOS[1], "cap-02-as-ferramentas-e-as-palavras")
+        self.assertEqual(verificador.CAPITULOS[-1], "cap-16-bug-traz-teste")
+        self.assertEqual([int(c[4:6]) for c in verificador.CAPITULOS], list(range(1, 17)))
+        self.assertEqual(verificador.PECAS[:3], ("prefacio", "como-ler", "introducao"))
+        self.assertEqual(list(verificador.PARTE_DO_CAPITULO.values()), [1, 1, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5])
+        self.assertEqual(set(verificador.PARTE_DO_CAPITULO), set(range(1, 17)))
+
+    def test_as_secoes_do_apendice_b_sao_as_dos_capitulos_que_as_usam(self):
+        self.assertEqual(verificador.SECOES_DO_MAPA,
+                         {f"A.{n}" for n in range(1, 8)} | {f"B.{n}" for n in (2, 5, 6, 10, 12, 15)})
+
+    def test_os_tetos_das_pecas_do_mapa_novo(self):
+        tetos = verificador.TETOS_POR_PARTE
+        self.assertEqual((tetos["manual/introducao.md"], tetos["manual/cap-01-o-morg-laws.md"],
+                          tetos["manual/cap-06-os-passos-do-agente.md"]), (1000, 1300, 1300))
+        self.assertNotIn("manual/cap-01-duas-empresas.md", tetos)
+
+    def test_o_molde_e_o_verificador_dizem_o_mesmo_das_partes(self):
+        molde = (RAIZ / verificador.MOLDE).read_text(encoding="utf-8")
+        partes = re.search(r"#let parte-do-capitulo = \(([\d, ]+)\)", molde)[1]
+        self.assertEqual([int(n) for n in partes.split(",")], list(verificador.PARTE_DO_CAPITULO.values()))
+        self.assertIn('"O que é o Morg-laws, e com que ferramentas se usa?"', molde)
+
+    def test_as_marcas_do_cap_1_antigo_estao_na_introducao_e_nenhuma_ficou_para_tras(self):
+        marcas, erros = verificador.marcas_do_arquivo((RAIZ / verificador.ARQUIVO_DE_MARCAS).read_text(encoding="utf-8"))
+        self.assertEqual(erros, [])
+        self.assertEqual(len(marcas["introducao"]), 12)
+        self.assertNotIn("cap-01-duas-empresas", marcas)
 
 
 class DoRepositorio(unittest.TestCase):
