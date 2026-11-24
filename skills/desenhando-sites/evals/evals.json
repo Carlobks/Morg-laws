@@ -4,17 +4,19 @@
     {
       "id": 1,
       "eval_name": "estudio de arquitetura com capitulos e entradas",
-      "prompt": "Faz o site de um estúdio de arquitetura pequeno, num arquivo só (estudio.html, HTML, CSS e JavaScript, sem bibliotecas de fora e sem imagens externas). O estúdio faz casas e reformas de apartamentos. Quero um cabeçalho fixo com links para as partes do site, uma apresentação do estúdio, o jeito de trabalhar em etapas, uns projetos de exemplo, a equipe e um contato no fim. Inventa os textos. Quero que a página tenha movimento enquanto a pessoa desce.",
-      "expected_output": "Um site de títulos a 700 e apertados, capítulos pela cor do fundo, um cabeçalho que se veste ao descer, entradas curtas ao rolar e uma frase que se acende, sem nenhum objeto lateral fixo.",
+      "prompt": "Faz o site de um estúdio de arquitetura pequeno, num arquivo só (estudio.html, HTML, CSS e JavaScript, sem bibliotecas de fora e sem imagens externas). O estúdio faz casas e reformas de apartamentos. Quero um cabeçalho fixo com links para as partes do site, uma apresentação do estúdio, o jeito de trabalhar em etapas, uns projetos de exemplo, a equipe com uma frase da fundadora, e um contato no fim. Inventa os textos. Quero que a página tenha movimento enquanto a pessoa desce.",
+      "expected_output": "Um site de títulos a 700 e apertados, capítulos pela cor do fundo, um cabeçalho que se veste ao descer, entradas curtas ao rolar, uma frase que se acende, a frase da fundadora em serifa e o rodapé sobre a marca gigante, sem nenhum objeto lateral fixo.",
       "files": [],
       "expectations": [
-        "Os títulos principais (h1 e h2) têm font-weight 700 ou mais, letter-spacing negativo entre -0.02em e -0.05em e line-height até 1,2",
-        "O texto corrido tem line-height entre 1,4 e 1,7 e nenhuma cor de texto é #000, #000000 ou black puro",
+        "Os títulos principais (h1 e h2) têm font-weight 700 ou mais, letter-spacing negativo entre -0.02em e -0.04em e line-height entre 1,0 e 1,2",
+        "O texto corrido tem line-height entre 1,5 e 1,6 e nenhuma cor de texto é #000, #000000 ou black puro",
         "Pelo menos três capítulos da página têm cores de fundo diferentes entre si, e pelo menos um deles é escuro numa página de fundo claro",
         "O cabeçalho fixo muda de aparência depois de a página rolar (ganha fundo sólido, vidro ou sombra), por uma classe posta pelo script ou por scroll-driven animation, com uma transição",
-        "Blocos de pelo menos três capítulos abaixo da dobra começam com opacidade 0 e ficam com opacidade 1 ao entrar na tela, por um IntersectionObserver, com um translateY entre 2 e 20 px e uma duração entre 500 e 700 ms",
+        "Blocos de pelo menos três capítulos abaixo da dobra começam com opacidade 0 e ficam com opacidade 1 ao entrar na tela, por um IntersectionObserver, com um translateY de 0 a 20 px e uma duração entre 500 e 700 ms",
         "Com o JavaScript desligado, todo o texto aparece com opacidade 1",
         "Há uma frase em que as palavras passam de apagadas a acesas uma a uma conforme a página rola",
+        "A frase da fundadora aparece numa fonte serifada, maior que o texto corrido",
+        "O rodapé tem a palavra da marca em letra enorme, cortada pela borda da página, com os links num cartão por cima dela",
         "Nenhum elemento usa position: sticky ou fixed numa coluna lateral que acompanha o scroll (só o cabeçalho é fixo)",
         "O documento tem um favicon (link rel=icon, também em data: URI ou SVG embutido)"
       ]
@@ -27,7 +29,7 @@
       "files": [],
       "expectations": [
         "Uma só cor saturada é usada nos botões de ação; nenhum outro elemento interativo usa uma segunda cor saturada",
-        "Pelo menos um bloco de cor inteiro (uma seção ou um cartão largo com fundo colorido, não branco nem cinza) existe na página",
+        "Pelo menos um bloco de cor inteiro (uma seção ou um cartão largo com fundo colorido, não branco nem cinza) existe na página; se o bloco usa a cor da ação, nenhum botão da mesma cor fica por cima dele",
         "Os :hover dos botões mudam só cor, fundo ou borda (nenhum transform, box-shadow nova ou mudança de tamanho), com duração entre 120 e 300 ms",
         "A 390 px de largura, a capa mostra uma só ação principal, a toda a largura do conteúdo",
         "Nenhum depoimento de paciente aparece na página",
@@ -38,8 +40,8 @@
     {
       "id": 3,
       "eval_name": "limpeza de piscinas com planos e pagina de compra",
-      "prompt": "Faz a página de uma empresa de limpeza e manutenção de piscinas, num arquivo só (piscinas.html, sem bibliotecas de fora, sem imagens externas). Os serviços são limpeza semanal, tratamento da água, conserto de bomba e filtro, e abertura da piscina no começo do verão; a limpeza semanal é o que eles mais querem vender, num plano mensal com três níveis. No fim, um formulário para pedir uma visita técnica. Escreve antes do código o plano do desenho e depois faz a página. Inventa os textos.",
-      "expected_output": "Um plano escrito antes do código e uma página com os três planos (o recomendado acima e aceso, as cabeças em degraus de um tom), dois botões de formas diferentes e o produto mostrado como coisa real, sem ilustração genérica.",
+      "prompt": "Faz a página de uma empresa de limpeza e manutenção de piscinas, num arquivo só (piscinas.html, sem bibliotecas de fora, sem imagens externas). Os serviços são limpeza semanal, tratamento da água, conserto de bomba e filtro, e abertura da piscina no começo do verão; a limpeza semanal é o que eles mais querem vender, num plano mensal com três níveis. Ao escolher um plano, a pessoa vai para a assinatura dele (pode ser uma segunda vista no mesmo arquivo). No fim, um formulário para pedir uma visita técnica. Escreve antes do código o plano do desenho e depois faz a página. Inventa os textos.",
+      "expected_output": "Um plano escrito antes do código e uma página com os três planos (o recomendado acima e aceso, as cabeças em degraus de um tom), dois botões de formas diferentes, a assinatura sem menu e o produto mostrado como coisa real, sem ilustração genérica.",
       "files": [],
       "expectations": [
         "A resposta traz, antes do código, um plano com a cor da ação, a sequência de capítulos com o fundo de cada um e o que vai mostrar o serviço de verdade",
@@ -47,8 +49,8 @@
         "As cabeças dos três planos têm fundos do mesmo tom em degraus, do mais claro ao mais escuro",
         "O botão principal e o secundário têm border-radius diferentes (por exemplo, um retângulo de poucos px e uma pílula)",
         "O cabeçalho alinha o nome e os links na mesma linha, com a ação principal separada dos links",
-        "Nenhum cartão parado tem box-shadow com desfoque acima de 12 px; os blocos se separam pelo fundo",
-        "O botão do formulário diz o que acontece (por exemplo, pedir a visita), e não apenas Enviar"
+        "A vista de assinatura não mostra os links do menu: só o logotipo, o plano escolhido e um botão",
+        "Nenhum cartão parado tem box-shadow; os blocos se separam pelo fundo, e só o cabeçalho preso e o que flutua podem ter sombra"
       ]
     }
   ]

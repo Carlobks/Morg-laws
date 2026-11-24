@@ -1,6 +1,6 @@
 ---
 name: desenhando-sites
-description: Guia o desenho de sites de empresa ou profissional — capa forte, letra, poucas palavras, textos que surgem com o scroll e vidro. Usar ao criar, redesenhar ou rever um site ou landing page. Não usar para telas de sistema (é a desenhando-telas) nem para acessibilidade (é a cuidando-da-acessibilidade).
+description: Guia o desenho de sites de empresa ou profissional — capa forte, letra, poucas palavras, capítulos de cor e textos que surgem com o scroll. Usar ao criar, redesenhar ou rever um site ou landing page. Não usar para telas de sistema (é a desenhando-telas) nem para acessibilidade (é a cuidando-da-acessibilidade).
 ---
 
 # Desenhando sites
@@ -13,6 +13,11 @@ As regras vêm dos padrões medidos em cinco produtos que o dono aprovou um a um
 cegas; os números são faixas medidas. A origem de cada uma está em `references/fontes.md`. Contraste, alvos, foco e
 movimento reduzido são da `cuidando-da-acessibilidade`, que se passa no fim.
 
+**Escolha do dono acima da `cuidando-da-acessibilidade`, só nestes pontos:** o cinza da continuação do título (até
+~3,7:1), as entradas de 500–700 ms, a troca de fundo por capítulos e a frase que se acende ficam como medidos. No resto
+ela vale: o texto corrido fica em ≥ 4,5:1, e cada efeito tem a versão com `prefers-reduced-motion` (sem movimento, só
+cor ou nada).
+
 ## 1. Antes do código
 
 Escreva um plano curto:
@@ -24,21 +29,22 @@ Escreva um plano curto:
 
 ## 2. Letra
 
-- **Títulos a 700 e muito apertados:** espaço entre letras de −3 % a −4 % nos títulos grandes, perto de zero no texto
+- **Títulos a 700 e muito apertados:** espaço entre letras de cerca de −3 % nos títulos, perto de zero no texto
   corrido. O aperto acompanha o tamanho: quanto maior, mais apertado.
-- **Linha justa nos títulos, folgada no texto:** altura de linha de 0,8 a 1,2 nos títulos e de 1,5 a 1,6 no texto.
-- **Títulos equilibrados:** `text-wrap: balance` nos títulos e `pretty` nos parágrafos; títulos centrados com largura
-  limitada.
-- **Uma citação em serifa:** o depoimento ou a frase do fundador numa serifada grande, a única serifa da página.
+- **Linha justa nos títulos, folgada no texto:** altura de linha de 1,0 a 1,2 nos títulos e de 1,5 a 1,6 no texto.
+- **Títulos equilibrados:** `text-wrap: balance` nos títulos e `pretty` nos parágrafos; títulos centrados numa largura
+  de 550 a 824 px.
+- **Título em duas tintas:** a frase principal no tom do texto e a continuação, no mesmo tamanho, num cinza mais claro.
+- **Uma citação em serifa:** o depoimento ou a frase do fundador numa serifada grande.
 - **Texto nunca preto puro:** carvão quente (por volta de `#2d2c2b`) no claro, quase branco no escuro.
 
 ## 3. Cor
 
-- **Uma só cor saturada, guardada para a ação.** O botão principal e mais nada. O resto em neutros, de preferência
+- **Uma só cor saturada, guardada para a ação:** só a ação é «a cor que se clica». O resto em neutros, de preferência
   quentes no claro (branco e creme).
 - **Cor em superfícies grandes, não em salpicos.** Blocos de cor inteiros (uma seção, um cartão largo, raio de 16 px,
-  sem sombra) contam mais do que dez detalhes coloridos. A paleta é do cliente; evite duas cores vibrantes da mesma
-  força lado a lado.
+  sem sombra) contam mais do que dez detalhes coloridos. Os blocos usam tons que não se confundem com a cor da ação, ou
+  a própria cor da ação sem botões da mesma cor por cima. A paleta é do cliente.
 - **Capítulos pela cor do fundo.** A página muda de luz a cada capítulo: claro, creme, uma banda escura, outra vez
   claro. Bandas escuras numa página clara marcam o que importa (a prova, a chamada final, o rodapé). O fundo troca
   com uma transição de cerca de 500 ms, nunca de repente.
@@ -51,13 +57,15 @@ Escreva um plano curto:
 - **O produto verdadeiro em vez de ilustração.** A capa mostra o que só esse cliente tem: a interface real com dados, a
   obra, o espaço, o resultado. Melhor ainda **o produto a ser usado**: uma janela feita em HTML que se preenche
   sozinha, um cursor que edita.
+- **A capa entra ao carregar**, sem esperar pelo scroll: por exemplo, a imagem que se abre como um portão, crescendo.
+- **Uma imagem a toda a largura** num capítulo, ocupando o quadro inteiro.
 - **O cabeçalho se veste ao descer:** transparente sobre a capa; ao sair do topo ganha um fundo sólido (ou vidro) e,
   se precisar, uma sombra curta (`0 5px 10px` a 7 %). A troca leva cerca de 600 ms.
 - **O cabeçalho alinhado:** o nome ou logotipo de um lado, os links na mesma linha de base, a ação principal separada
   dos links. Texto desalinhado no cabeçalho foi a queixa que quase derrubou o site mais bonito do ensaio.
 - **Dois botões, duas formas:** a ação principal e a secundária se distinguem pela forma (um retângulo de cor e uma
   pílula com borda), não só pela cor.
-- **Favicon sempre.** O dono repara, e só uma das quatro páginas do ensaio o tinha.
+- **Favicon sempre.** O dono repara, e só uma página em cada quatro o tinha, nos dois sites do ensaio.
 
 ## 5. Espaço e estrutura
 
@@ -66,7 +74,7 @@ Escreva um plano curto:
 - **Nada de objeto lateral fixo** que acompanha o scroll. Três vezes no ensaio uma coluna presa à direita encolheu o
   site e deixou uma faixa vazia; o dono gostou da ideia e condenou a execução as três vezes. A ação principal volta
   no fim de cada capítulo, ou no cabeçalho preso.
-- **Poucas palavras:** cada ideia num cartão curto, com um ícone cuidado; linhas abaixo de 80 caracteres.
+- **Poucas palavras:** cada ideia num cartão curto, com um ícone próprio; linhas abaixo de 80 caracteres.
 - **No celular, um só caminho:** a capa troca os dois botões por uma ação só, a toda a largura; o menu abre em tela
   cheia.
 
@@ -82,17 +90,18 @@ Escreva um plano curto:
 
 O dono valoriza animações que vão aparecendo com o tempo, e condenou as rápidas demais.
 
-- **Entradas curtas ao rolar:** opacidade e uma subida de 2 a 20 px, em 500 a 700 ms, uma vez só, disparadas com 10 a
+- **Entradas curtas ao rolar:** opacidade e uma subida de 0 a 20 px, em 500 a 700 ms, uma vez só, disparadas com 10 a
   20 % do bloco à vista (um `IntersectionObserver`, nunca um evento de scroll). Em cascata pela importância: o título,
   depois o apoio, depois o detalhe.
-- **Uma curva da casa**, que arranca depressa e assenta devagar (`cubic-bezier(0.23, 1, 0.32, 1)` ou parecida), para
-  entradas, cabeçalho e trocas.
+- **Uma curva da casa**, que trava no fim (`cubic-bezier(0.23, 1, 0.32, 1)` ou parecida), para entradas, cabeçalho e
+  trocas.
 - **A frase que se acende ao rolar:** uma frase grande (a promessa, a citação) em que as palavras passam de apagadas a
-  acesas uma a uma, conforme a pessoa desce; cada palavra em cerca de 200 ms. Uma por página.
-- **Passar o mouse muda só a cor**, em 120 a 300 ms; o botão de ação escurece um tom e **pousa**, sem crescer nem subir.
-- **A capa entra ao carregar**, sem esperar pelo scroll.
+  acesas uma a uma, conforme a pessoa desce; cada palavra em cerca de 200 ms.
+- **Passar o mouse muda só a cor**, em 120 a 300 ms; o botão de ação escurece um tom (`#0061ef` → `#0040ea`) e
+  **pousa**, sem crescer nem subir.
 - **O conteúdo existe sem JavaScript:** sem script, tudo está visível no lugar.
-- **Só `transform`, `opacity`, `filter` e cor**, com as propriedades nomeadas (nunca `transition: all`).
+- **Anima-se `transform` e `opacity`; a cor e o `filter` só em transições curtas de estado** (o hover, a troca de
+  capítulo, a frase que se acende); nunca o layout. Propriedades nomeadas, nunca `transition: all`.
 
 ## 8. O rodapé
 
@@ -112,10 +121,10 @@ links num cartão por cima dela. Fecha a página com a marca, sem uma lista cinz
 
 ## 10. Lista de verificação
 
-- [ ] Títulos a 700, apertados de −3 a −4 %, linha ≤ 1,2; texto de linha 1,5–1,6, nunca preto puro?
+- [ ] Títulos a 700, apertados a cerca de −3 %, linha 1,0–1,2; texto de linha 1,5–1,6, nunca preto puro?
 - [ ] Uma só cor saturada na ação, cor em superfícies grandes, capítulos pela cor do fundo, quase sem sombras?
 - [ ] O produto verdadeiro na capa? Cabeçalho alinhado, que se veste ao descer? Dois botões, duas formas? Favicon?
 - [ ] Nenhum objeto lateral fixo? Vazios só em volta, nunca dentro da grade? No celular, um só caminho?
 - [ ] Preços com o recomendado acima e aceso? Página de compra sem menu?
-- [ ] Entradas de 500–700 ms com 2–20 px, uma vez só? Uma frase que se acende? Hover só de cor em 120–300 ms?
+- [ ] Entradas de 500–700 ms com 0–20 px, uma vez só? Uma frase que se acende? Hover só de cor em 120–300 ms?
 - [ ] A `cuidando-da-acessibilidade` passou?
