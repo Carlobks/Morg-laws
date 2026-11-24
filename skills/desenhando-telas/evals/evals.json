@@ -11,9 +11,9 @@
         "Ao carregar, sem rolar nem clicar, há uma legenda de teclas visível que diz como começar a usar o teclado (por exemplo, que o Tab entra no quadro)",
         "Com um pedido em foco, as teclas numéricas (1 a 4) o mudam para a coluna da mesma ordem, e a legenda mostra essas teclas",
         "As teclas da legenda são desenhadas como peças (elemento kbd ou equivalente com borda, raio e fundo próprio) em fonte monoespaçada",
-        "Os títulos e rótulos usam font-weight entre 400 e 500; nenhum título passa de 600",
+        "Os títulos e rótulos usam font-weight entre 360 e 500; nenhum título passa de 500",
         "Nenhuma cor de texto é #000, #000000, black, #fff, #ffffff ou white puros",
-        "Fora as cores de estado (o atrasado), uma só cor saturada aparece nos botões e no selecionado; o resto da página é neutro",
+        "Fora as cores de estado (o atrasado), uma só cor saturada aparece, nos botões de ação; o item selecionado e o resto da página são neutros (saturação HSL abaixo de 15 %)",
         "Os cartões têm border-radius de 12 px",
         "Os :hover dos cartões e botões mudam só cor, fundo ou borda (nenhum transform, box-shadow nova ou mudança de tamanho), com duração entre 120 e 300 ms",
         "Nenhum fundo usa repeating-linear-gradient nem listras decorativas",
@@ -27,13 +27,13 @@
       "expected_output": "Um painel com os seis indicadores em grade, as pendências num bloco perto do topo com ícones por tipo, a lista longa embaixo na largura toda, nenhuma coluna alta deixando a tela vazia, e entradas curtas ao abrir.",
       "files": [],
       "expectations": [
-        "A 1440 px de largura, os seis indicadores ficam numa grade de 3 colunas por 2 linhas (ou 2 por 3), e não numa só linha",
+        "A 1440 px de largura, os seis indicadores ficam numa grade de 2 ou 3 colunas, e não numa só linha",
         "A lista das últimas matrículas fica abaixo dos indicadores e do gráfico, na largura do conteúdo, e não numa coluna estreita e alta ao lado deles",
-        "Nenhum elemento usa position: sticky ou fixed para uma coluna lateral que acompanha o scroll",
-        "A 1440 px, nenhuma coluna da página termina com mais de 300 px de vazio abaixo dela enquanto a coluna vizinha continua",
+        "Se houver uma lateral que acompanha o scroll (sticky ou fixed), a 1440 px a coluna principal fica com pelo menos dois terços da largura do conteúdo, e a lateral não termina com uma faixa vazia abaixo dela enquanto a coluna principal continua",
+        "A 1440 px, nenhuma coluna da página termina com mais de 300 px de vazio abaixo dela enquanto a coluna vizinha continua (o critério de medida desta eval para a faixa vazia)",
         "As pendências ficam num bloco próprio perto do topo, cada tipo com um ícone diferente",
-        "Ao abrir a página, os blocos entram com opacity e um translateY entre 2 e 20 px, com duração entre 500 e 700 ms",
-        "Nenhuma transition usa all, e nenhuma usa ease-in",
+        "Ao abrir a página, os blocos entram com opacity (e, se subirem, com um translateY de até 20 px), com duração entre 500 e 700 ms",
+        "Nenhuma transition usa all, e nenhuma usa a palavra-chave ease-in (ease-in-out e cubic-bezier não contam)",
         "Pelo menos um título tem duas cores no mesmo tamanho (a frase principal e a continuação num cinza)",
         "Os títulos têm line-height até 1,2 e letter-spacing negativo; o texto corrido tem line-height entre 1,35 e 1,6"
       ]
@@ -41,18 +41,35 @@
     {
       "id": 3,
       "eval_name": "ficha do aluno da escola de musica com o cartao do nome",
-      "prompt": "Faz a ficha de um aluno de uma escola de música, num arquivo só (ficha-do-aluno.html, sem bibliotecas de fora), com dados inventados: dados pessoais, responsável, instrumento e professor, horários das aulas, as 30 últimas presenças, pagamentos dos últimos 12 meses, avaliações semestrais, os 15 documentos (contrato, autorização de imagem, atestados), observações dos professores e o que está pendente (uma mensalidade atrasada e um atestado vencido). A secretaria abre essa ficha o dia todo e reclama que as fichas de hoje mostram tudo de uma vez.",
-      "expected_output": "Uma ficha que abre com o cartão do nome (uma só coisa em destaque à direita e o editar encaixado), as pendências num bloco próprio, blocos resumidos da mesma altura e profundidade pela cor, sem sombras pesadas.",
+      "prompt": "Faz a ficha de um aluno de uma escola de música, num arquivo só (ficha-do-aluno.html, sem bibliotecas de fora), com dados inventados: dados pessoais, responsável, instrumento e professor, horários das aulas, as 30 últimas presenças, pagamentos dos últimos 12 meses, avaliações semestrais, os 15 documentos (contrato, autorização de imagem, atestados), o histórico da matrícula (entrada, trocas de turma, um trancamento), observações dos professores e o que está pendente (uma mensalidade atrasada e um atestado vencido). A secretaria abre essa ficha o dia todo e reclama que as fichas de hoje mostram tudo de uma vez.",
+      "expected_output": "Uma ficha que abre com o cartão do nome (uma só coisa em destaque perto do nome e o editar encaixado), as pendências num bloco próprio, blocos resumidos da mesma altura, o histórico em linha do tempo e profundidade pela cor, sem sombras.",
       "files": [],
       "expectations": [
-        "O nome do aluno é o maior texto da página e, no mesmo cartão do topo, há uma só coisa em destaque do lado direito (por exemplo, o estado da matrícula ou o saldo)",
+        "O nome do aluno é o maior texto da página e, no mesmo cartão do topo, há uma só coisa em destaque (por exemplo, o estado da matrícula ou o saldo), perto do nome e não encostada ao canto direito do cartão",
         "O botão de editar fica dentro do cartão do nome, e não solto fora dele",
         "As pendências (a mensalidade atrasada e o atestado vencido) ficam num bloco próprio perto do topo, cada uma com um ícone diferente",
-        "Ao carregar, as 30 presenças, os 12 pagamentos e os 15 documentos não aparecem todos à vista: cada um mostra um resumo e o resto abre ao clicar",
+        "Ao carregar, as 30 presenças, os 12 pagamentos e os 15 documentos não aparecem todos à vista: cada bloco mostra de 3 a 5 linhas e um «ver tudo» com a contagem, e o resto abre ao clicar",
         "Os blocos-resumo vizinhos na mesma linha da grade têm a mesma altura a 1440 px",
-        "Nenhum cartão parado (fora menus, modais e gavetas) tem box-shadow com desfoque acima de 8 px; os blocos se separam pelo fundo ou por uma borda de 1 px",
-        "Códigos e números de documento usam fonte monoespaçada ou tabular-nums",
-        "A 390 px de largura a ficha cabe sem scroll horizontal e os botões que abrem os blocos medem pelo menos 44 px de altura"
+        "O histórico da matrícula aparece como linha do tempo: um círculo por evento, ligados por uma linha",
+        "Nenhum cartão parado (fora menus, modais e gavetas) tem box-shadow além de um realce de 1 px; os blocos se separam pelo fundo ou por uma borda de 1 px",
+        "Códigos e números de documento usam fonte monoespaçada; valores em dinheiro e datas usam tabular-nums",
+        "A 390 px de largura a página não tem scroll horizontal e os botões que abrem os blocos medem pelo menos 44 px de altura"
+      ]
+    },
+    {
+      "id": 4,
+      "eval_name": "fila do suporte em tema escuro",
+      "prompt": "O suporte de um provedor de internet trabalha à noite e pediu a fila de chamados em tema escuro, num arquivo só (fila-do-suporte.html, sem bibliotecas de fora). Mostra uns 40 chamados inventados (número, cliente, assunto, prioridade, hora de abertura e estado), um botão para atender o próximo chamado, e o detalhe do chamado ao clicar. Tem de servir também no celular.",
+      "expected_output": "Uma fila em tema escuro feita de uma escada de cinzas e véus, com cartões iluminados de cima, o botão principal claro e neutro, e números alinhados.",
+      "files": [],
+      "expectations": [
+        "O fundo é escuro e nenhuma cor de texto é #fff, #ffffff, white, #000, #000000 ou black puros",
+        "As superfícies (cartões, painéis) são o fundo com um véu branco entre 2 % e 10 % (rgba(255,255,255,0.02 a 0.10)) ou degraus de uma escada de cinzas definida em variáveis CSS, e não cores novas",
+        "Os cartões levam uma borda branca de 1 px com opacidade entre 4 % e 10 % e um realce interno no topo (box-shadow inset 0 1px 0 branco)",
+        "O botão de atender o próximo é claro e neutro (fundo quase branco, texto escuro) ou a única cor saturada da página; as prioridades e os estados são as únicas outras cores",
+        "Os números de chamado e as horas usam tabular-nums ou fonte monoespaçada",
+        "Os títulos usam font-weight entre 360 e 500",
+        "A 390 px a página não tem scroll horizontal e mostra um só caminho até atender o próximo chamado"
       ]
     }
   ]
