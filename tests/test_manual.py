@@ -520,6 +520,13 @@ class TermosExplicados(unittest.TestCase):
                          ["manual/prefacio.md", "manual/como-ler.md", "manual/cap-02-x.md", "manual/cap-01-x.md",
                           "manual/referencias.md"])
 
+    def test_a_introducao_tem_o_lugar_0_logo_a_seguir_ao_como_ler(self):
+        novos = ["manual/cap-02-x.md", "manual/introducao.md", "manual/prefacio.md", "manual/referencias.md",
+                 "manual/como-ler.md", "manual/cap-01-x.md"]
+        self.assertEqual(verificador.ordem_de_leitura(novos),
+                         ["manual/prefacio.md", "manual/como-ler.md", "manual/introducao.md", "manual/cap-02-x.md",
+                          "manual/cap-01-x.md", "manual/referencias.md"])
+
 
 class TermosNoLivro(ManualTemporario):
 

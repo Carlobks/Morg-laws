@@ -221,11 +221,12 @@ class DosNovos(DoLivroNovo):
         self.assertEqual(self.erros_de_hoje(CAP, desafio * 4), [])
 
     def test_n6_nao_testado_a_vista(self):
-        sem = "## B.2 A pasta\n\nNo Windows faça assim.\n\n## B.3 Outra\n\nTexto sem sistema.\n"
+        sem = "## B.2 A pasta\n\nNo macOS faça assim.\n\n## B.3 Outra\n\nTexto sem sistema.\n"
         erros = self.erros_novos(APENDICE_B, sem)
         self.assertEqual(len(erros), 1)
         self.assertIn("«B.2 A pasta»", erros[0])
-        for ok in (sem.replace("assim.", "assim (não testado pelo autor)."), sem.replace("Windows", "app")):
+        for ok in (sem.replace("assim.", "assim (não testado pelo autor)."), sem.replace("macOS", "app"),
+                   sem.replace("macOS", "Windows"), sem.replace("macOS", "Linux").replace("Texto", "O terminal. Texto")):
             with self.subTest(ok=ok):
                 self.assertEqual(self.erros_novos(APENDICE_B, ok), [])
         with mock.patch.object(verificador, "FUNCOES_DO_APP", frozenset({(APENDICE_B, "B.2 A pasta")})):
@@ -240,6 +241,20 @@ class DosNovos(DoLivroNovo):
         erros = self.erros_novos(CAP, "![Figura 7.1 Foto](imagens/foto.png)\n")
         self.assertEqual(len(erros), 1)
         self.assertIn("as artes são do molde", erros[0])
+
+    def test_n7_a_peca_sem_numero_leva_figura_sem_numero_e_o_nome_unico(self):
+        intro = "manual/introducao.md"
+        self.assertEqual(self.erros_novos(intro, "![Figura · Quem faz o quê.](imagens/figura-da-introducao.svg)\n"), [])
+        for texto in ("![Quem faz o quê.](imagens/figura-da-introducao.svg)\n",
+                      "![Figura 1.1 Quem faz o quê.](imagens/figura-da-introducao.svg)\n"):
+            with self.subTest(texto=texto):
+                erros = self.erros_novos(intro, texto)
+                self.assertEqual(len(erros), 1)
+                self.assertIn("«Figura ·»", erros[0])
+        erros = self.erros_novos(intro, "![Figura · Quem faz o quê.](imagens/figura-1-1.svg)\n")
+        self.assertEqual(len(erros), 1)
+        self.assertIn("figura-<nome>.svg", erros[0])
+        self.assertEqual(len(self.erros_novos(CAP, "![Figura · A janela.](imagens/figura-da-introducao.svg)\n")), 1)
 
     def test_n7_as_12_artes_e_o_molde_que_as_chama(self):
         cap, arte = [CAP], "manual/imagens/arte-parte-4-{}.svg"

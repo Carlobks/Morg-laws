@@ -44,7 +44,8 @@ CAPITULOS = ("cap-01-duas-empresas", "cap-02-uma-pasta-que-lembra", "cap-03-inst
              "cap-05-quatro-partes-e-um-oraculo", "cap-06-pouca-cerimonia", "cap-07-compactar-parar-e-retomar",
              "cap-08-sessoes-filhas", "cap-09-uma-orquestradora", "cap-10-quem-escreveu-nao-audita", "cap-11-o-plano-e-o-sim",
              "cap-12-commits-pequenos", "cap-13-bug-traz-teste", "cap-14-as-regras-uma-por-uma", "cap-15-texto-vira-barreira")
-PECAS = ("prefacio", "como-ler", "posfacio", "apendice-a", "apendice-b", "referencias", "de-onde-veio", "glossario")
+COMECO = ("prefacio", "como-ler", "introducao")  # o começo do livro, sem número, antes da Parte I
+PECAS = ("prefacio", "como-ler", "introducao", "posfacio", "apendice-a", "apendice-b", "referencias", "de-onde-veio", "glossario")
 PARTE_DO_CAPITULO = {1: 1, 2: 2, 3: 2, 4: 2, 5: 3, 6: 3, 7: 4, 8: 4, 9: 4, 10: 4, 11: 5, 12: 5, 13: 5, 14: 6, 15: 6}
 SECOES_DO_MAPA = frozenset({f"A.{n}" for n in range(1, 8)} | {f"B.{n}" for n in (2, 3, 4, 7, 9, 12, 15, 16)})
 TETOS_POR_PARTE = {  # palavras da prosa (fora de blocos de código) por parte; com pares: n × (243 + 410) + 200
@@ -378,7 +379,8 @@ REMISSAO_DE_APENDICE = re.compile(r"\b(?:[Aa]pêndice|Ap\.|[Ss]eção) ([A-Z])(?
 IMAGEM = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)\)")
 FIGURA = re.compile(r"(?:.*/)?figura-(\d+)-(\d+)\.svg")
 ARTE_DE_PARTE = re.compile(r"manual/imagens/arte-parte-([1-6])-([ab])\.svg")
-FALA_DO_SISTEMA = re.compile(r"\b(?:Windows|macOS|terminal)\b", re.IGNORECASE)
+FIGURA_DE_PECA = re.compile(r"(?:.*/)?figura-(?!\d)[a-z][a-z0-9-]*\.svg")  # a peça sem número: nome único, sem capítulo
+FALA_DO_SISTEMA = re.compile(r"\bmacOS\b", re.IGNORECASE)  # só o macOS leva a marca: o Windows e o terminal foram testados
 NOTA_DE_AUTOR = re.compile(r"[A-ZÀ-Ý][A-ZÀ-Ý' -]*[A-ZÀ-Ý], \d{4}\b")
 ENTRADA_DE_REFERENCIA = re.compile(r"[ \t]*(?:[-*+][ \t]+)?([A-ZÀ-Ý][A-ZÀ-Ý' -]*[A-ZÀ-Ý]),\s")
 APENDICE_B, COMO_LER, GLOSSARIO, REFERENCIAS = ("manual/apendice-b.md", "manual/como-ler.md", "manual/glossario.md",
@@ -469,21 +471,26 @@ def desafios_demais(nome, texto):
 
 
 def nao_testado_a_vista(nome, texto):
-    """N6 · cada seção do Ap. B que fala de Windows, macOS ou terminal diz «não testado pelo autor», salvo as do app."""
+    """N6 · cada seção do Ap. B que fala de macOS diz «não testado pelo autor», salvo as do app."""
     if nome != APENDICE_B:
         return []
-    return [f"{nome}: «{titulo}»: fala de Windows, macOS ou terminal sem «não testado pelo autor»"
+    return [f"{nome}: «{titulo}»: fala de macOS sem «não testado pelo autor»"
             for titulo, linhas in linhas_por_secao(texto, 2) if (nome, titulo) not in FUNCOES_DO_APP
             and FALA_DO_SISTEMA.search(titulo + " " + " ".join(prosa(linhas)))
             and "não testado pelo autor" not in " ".join(prosa(linhas)).lower()]
 
 
 def figuras_dos_capitulos(nome, texto):
-    """N7 · cada imagem de um arquivo é `figura-<capítulo>-<n>.svg` e a legenda abre com «Figura <capítulo>.<n>»."""
-    erros = []
+    """N7 · cada imagem de um capítulo é `figura-<capítulo>-<n>.svg` e a legenda abre com «Figura <capítulo>.<n>»; numa peça sem
+    número (a Introdução) é `figura-<nome>.svg` e a legenda abre com «Figura ·»."""
+    erros, de_peca = [], chave_do_arquivo(nome) in PECAS
     for legenda, caminho in IMAGEM.findall(texto_de_prosa(texto)):
         achado = FIGURA.fullmatch(caminho)
-        if not achado:
+        if de_peca:
+            erros += [f"{nome}: imagem «{caminho}» — as figuras desta peça são figura-<nome>.svg"] * (not FIGURA_DE_PECA.fullmatch(caminho))
+            erros += [f"{nome}: a figura «{caminho}» precisa da legenda «Figura ·»"] * (
+                bool(FIGURA_DE_PECA.fullmatch(caminho)) and not legenda.startswith("Figura ·"))
+        elif not achado:
             erros.append(f"{nome}: imagem «{caminho}» — as figuras são figura-<capítulo>-<n>.svg (as artes são do molde)")
         elif not re.match(rf"Figura {int(achado[1])}\.{int(achado[2])}\b", legenda):
             erros.append(f"{nome}: a figura «{caminho}» precisa da legenda «Figura {int(achado[1])}.{int(achado[2])}»")
@@ -648,10 +655,10 @@ def termos_do_arquivo(texto):
 
 
 def ordem_de_leitura(novos):
-    """Os arquivos novos na ordem em que o livro se lê: o Prefácio e o «Como ler», os capítulos, as outras peças."""
+    """Os arquivos novos na ordem em que o livro se lê: o Prefácio, o «Como ler» e a Introdução, os capítulos, as outras peças."""
     def lugar(nome):
         chave = chave_do_arquivo(nome)
-        return 0 if chave in ("prefacio", "como-ler") else 1 if chave.startswith("cap-") else 2
+        return (0, COMECO.index(chave)) if chave in COMECO else (1, 0) if chave.startswith("cap-") else (2, 0)
     return sorted(novos, key=lugar)
 
 
