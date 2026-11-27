@@ -52,6 +52,7 @@ PARTE_DO_CAPITULO = {1: 1, 2: 1, 3: 2, 4: 2, 5: 2, 6: 3, 7: 3, 8: 3, 9: 3, 10: 4
 SECOES_DO_MAPA = frozenset({f"A.{n}" for n in range(1, 8)} | {f"B.{n}" for n in (2, 5, 6, 10, 12, 15)})
 TETOS_POR_PARTE = {  # palavras da prosa (fora de blocos de código) por parte; com pares: n × (243 + 410) + 200
     "manual/README.md": 500, "manual/introducao.md": 1000, "manual/cap-01-o-morg-laws.md": 1300,
+    "manual/cap-02-as-ferramentas-e-as-palavras.md": 1600,  # ≈ 5 pp. (as 1300 do Cap. 1 são 4 pp.)
     "manual/cap-06-os-passos-do-agente.md": 1300,  # ≈ 4 pp.; cada outro capítulo novo acrescenta o seu teto quando nasce
     "manual/02-preparar-o-computador.md": 2650, "manual/03-instalar.md": 3465, "manual/04-pedir.md": 2812, "manual/05-sessoes.md": 5424,
     "manual/06-o-ciclo-de-uma-mudanca.md": 3465, "manual/07-as-regras.md": 2000,

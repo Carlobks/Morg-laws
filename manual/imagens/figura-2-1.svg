@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 324 170" width="324" height="170" fill="none" stroke="#1b2238" stroke-linecap="round" stroke-linejoin="round">
+  <!-- O diário aberto: o repositório. À esquerda, duas páginas (dois commits), cada uma com a data num quadrinho e a frase do que mudou; embaixo, um desenho. -->
+  <path d="M114 22 C96 14 44 14 14 22 V150 C44 142 96 142 114 150 C132 142 184 142 214 150 V22 C184 14 132 14 114 22 Z" stroke-width="1.2"/>
+  <path d="M114 22 V150" stroke-width="0.8"/>
+  <rect x="24" y="32" width="16" height="14" rx="3" stroke-width="0.8"/>
+  <path d="M28 38 H36 M28 42 H34" stroke-width="0.8"/>
+  <path d="M48 36 H100 M48 44 H86" stroke-width="0.8"/>
+  <rect x="24" y="62" width="16" height="14" rx="3" stroke-width="0.8"/>
+  <path d="M28 68 H36 M28 72 H34" stroke-width="0.8"/>
+  <path d="M48 66 H100 M48 74 H90" stroke-width="0.8"/>
+  <circle cx="40" cy="112" r="8" stroke-width="0.8"/>
+  <path d="M30 128 C38 120 46 136 54 128 C62 120 70 136 100 126" stroke-width="0.8"/>
+  <!-- À direita, a terceira página: a data, a frase e o diff. A linha tirada leva o «−» e vai tracejada; a linha posta leva o «+» e vai cheia; a cor ajuda, a forma basta. -->
+  <rect x="126" y="32" width="16" height="14" rx="3" stroke-width="0.8"/>
+  <path d="M130 38 H138 M130 42 H136" stroke-width="0.8"/>
+  <path d="M150 36 H202 M150 44 H190" stroke-width="0.8"/>
+  <path d="M126 64 H202" stroke-width="0.8"/>
+  <path d="M128 84 H136" stroke="#b3261e" stroke-width="1.4"/>
+  <path d="M144 84 H202" stroke="#b3261e" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <path d="M128 106 H136 M132 102 V110" stroke="#1e7a46" stroke-width="1.4"/>
+  <path d="M144 106 H202" stroke="#1e7a46" stroke-width="1.2"/>
+  <path d="M126 126 H202" stroke-width="0.8"/>
+  <!-- O caderno fino ao lado: a branch, que sai do diário e volta a ele, sem o rasgar. -->
+  <path d="M214 90 C226 90 228 84 240 84" stroke-width="0.8" stroke-dasharray="3 3"/>
+  <rect x="240" y="44" width="62" height="82" rx="6" stroke-width="1.2"/>
+  <path d="M240 56 H236 M240 72 H236 M240 88 H236 M240 104 H236" stroke-width="1.2"/>
+  <path d="M254 62 H290 M254 72 H282 M254 82 H288 M254 92 H276" stroke-width="0.8"/>
+</svg>
