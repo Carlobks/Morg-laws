@@ -17,7 +17,8 @@ Antigravity | ferramenta do Google para programar com IA
 vibe coding | programar pedindo tudo à IA
 ERP | sistema que cobre todas as partes da empresa
 script | programa pequeno
-Claude | assistente de IA da Anthropic
+repositório | pasta do projeto
+Claude | assistente de IA da Anthropic / app da Anthropic
 git | programa que guarda cada versão do trabalho
 skill | pasta com instruções
 Omarchy | distribuição de Linux
