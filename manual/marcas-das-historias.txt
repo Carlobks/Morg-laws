@@ -26,11 +26,15 @@ introducao: falar menos
 introducao: bem rígido
 introducao: extremamente flexível
 introducao: skill de design
-# As 8 marcas que seguem são do Cap. 1 de hoje e vão para os capítulos novos: ficam em comentário porque o teste reprova a marca de
+# As 5 marcas comentadas que seguem são do Cap. 1 de hoje e vão para os capítulos novos: ficam em comentário porque o teste reprova a marca de
 # um arquivo que ainda não existe. A sessão que escrever o capítulo tira o «# » das suas linhas, no mesmo commit.
-# cap-01-o-morg-laws: Morg-laws
-# cap-01-o-morg-laws: AGENTS.md
-# cap-01-o-morg-laws: o uso real
+cap-01-o-morg-laws: Morg-laws
+cap-01-o-morg-laws: AGENTS.md
+cap-01-o-morg-laws: o uso real
+cap-01-o-morg-laws: revelador
+cap-01-o-morg-laws: pensar por si
+cap-01-o-morg-laws: detector de dados pessoais
+cap-01-o-morg-laws: tabela de clientes
 # cap-02-as-ferramentas-e-as-palavras: Sessão
 # cap-02-as-ferramentas-e-as-palavras: Repositório
 # cap-02-as-ferramentas-e-as-palavras: Git
