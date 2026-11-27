@@ -5,9 +5,6 @@
 # que já o aponta (ex.: «ronda 3») ou «novo».
 # O teste aceita só o que está aqui, e uma exceção que já não acontece também reprova: a lista só encolhe, até ficar vazia.
 # Este arquivo é público.
-como-ler | termos-primeira-mencao | skill | novo
-como-ler | termos-primeira-mencao | Omarchy | novo
-como-ler | termos-primeira-mencao | Codex | novo
 glossario | termos-glossario | Godot | ronda 3
 glossario | termos-glossario | GDScript | ronda 3
 glossario | termos-glossario | JavaScript | ronda 3
