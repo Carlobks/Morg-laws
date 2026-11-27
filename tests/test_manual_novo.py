@@ -349,7 +349,7 @@ class DoMapaNovo(unittest.TestCase):
     def test_as_marcas_do_cap_1_antigo_estao_na_introducao_e_nenhuma_ficou_para_tras(self):
         marcas, erros = verificador.marcas_do_arquivo((RAIZ / verificador.ARQUIVO_DE_MARCAS).read_text(encoding="utf-8"))
         self.assertEqual(erros, [])
-        self.assertEqual(len(marcas["introducao"]), 12)
+        self.assertEqual(len(marcas["introducao"]), 15)
         self.assertNotIn("cap-01-duas-empresas", marcas)
 
 

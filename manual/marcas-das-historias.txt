@@ -17,7 +17,10 @@ prefacio: Competente o Suficiente
 introducao: só batendo papo
 introducao: E eu, de início, estava.
 introducao: Me sinto um mentalista
-introducao: descrever em palavras
+introducao: descrevê-la em palavras
+introducao: botão de exportar para Excel
+introducao: estava impecável
+introducao: página de portfólio
 introducao: Megazord
 introducao: Power Rangers
 introducao: eu ficava louco
