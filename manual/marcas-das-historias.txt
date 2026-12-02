@@ -16,7 +16,7 @@ prefacio: só batendo papo
 prefacio: que eu o apelidei como Argos
 introducao: só batendo papo
 introducao: E eu, de início, estava.
-introducao: Sinto-me um mentalista
+introducao: Me sinto um mentalista
 introducao: descrevê-la em palavras
 introducao: botão de exportar para Excel
 introducao: estava impecável
