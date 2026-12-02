@@ -10,7 +10,7 @@ Nos dias seguintes batemos o limite da ferramenta. Ao ver os planos do Google, o
 
 A pergunta que este livro tenta responder não fui eu que fiz. Foram as pessoas que me viam usar a IA, e achavam que eu estava só batendo papo. E no início eu estava. A minha resposta de hoje cabe numa frase do Fabio Akita.
 
-> A IA faz somente o que eu sei pedir. Senão, ela não faz.
+> A IA faz somente o que eu sei pedir. Senão, ela não faz.[^akitaflow]
 
 Gosto da ideia que vi em alguns podcasts de tecnologia, de que somos o maestro e a IA, os tocadores. Ela sabe tocar todos os instrumentos do mundo, mas quem decide qual vai usar naquele concerto, sou eu. É servir como diretor: saber o que sai e o que entra, tomar a direção para que ela dê o passo, e ir buscando o que é preciso. A segurança está sendo considerada? O que está sendo considerado? Digo às claras que este livro bebeu muito do Fabio Akita, e que é um projeto em crescimento, porque continuo lendo outros livros e vendo aulas.
 
@@ -19,3 +19,5 @@ Pedi demissão da empresa onde tudo isto começou no dia 17 de novembro de 2026,
 19 de novembro de 2026
 
 
+
+[^akitaflow]: AKITA, 2026, no [Flow #663](https://www.youtube.com/live/N3eU-2VIByQ), de 14 de outubro.
