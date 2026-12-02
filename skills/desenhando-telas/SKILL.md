@@ -5,11 +5,13 @@ description: Desenha telas de sistema (ERP, Kanban, ficha, painel) — hierarqui
 
 # Desenhando telas
 
-**Uma tela de sistema se abre dezenas de vezes por dia.** Os dados são o protagonista: calma nos neutros, uma só cor
-para a decisão, nada que distraia de achar a coisa certa num relance.
+**Uma tela de sistema se abre dezenas de vezes por dia.** Os dados são o protagonista: calma nos neutros e nada que
+distraia de achar a coisa certa num relance.
 
 As regras vêm de cinco produtos que o dono aprovou um a um e das queixas dele nos ensaios às cegas; a origem de cada
-uma está em `references/fontes.md`. Contraste, alvos, foco e movimento reduzido são da `cuidando-da-acessibilidade`.
+uma está em `references/fontes.md`. A receita da tela de trabalho (a lateral de detalhe por grupos, os 4 estados de
+cada bloco, nenhum cartão sozinho) e a luz de cima do tema escuro estão em `references/receitas-das-telas.md`.
+Contraste, alvos, foco e movimento reduzido são da `cuidando-da-acessibilidade`.
 
 **Escolha do dono acima da `cuidando-da-acessibilidade`, só em dois pontos:** o cinza da continuação do título (até
 ~3,7:1) e as entradas de 500–700 ms ficam como medidos. No resto ela vale: o texto corrido fica em ≥ 4,5:1, e cada
@@ -25,10 +27,13 @@ Escreva em poucas linhas, antes do código:
 
 ## 2. Cor
 
-- **Uma só cor saturada, guardada para a decisão.** O resto em neutros. Ela aparece no botão principal e no que pede
-  ação, e em mais nada. O item ativo ou selecionado é neutro escuro; as cores de estado (atrasado, erro) ficam à parte.
-- **No tema escuro o botão principal pode ser claro e neutro** (quase branco com texto escuro), e a cor saturada fica
-  para o que decide.
+- **Uma só cor saturada, guardada para a ação:** o botão principal e o que pede ação. O resto da estrutura em neutros.
+- **A identificação leva cores próprias suaves:** a prioridade, o atraso, a coluna e a pessoa ganham cada uma o seu
+  tom, em pontos, pílulas, avatares ou uma barra fina à esquerda do cartão atrasado, nunca em fundos grandes. Sempre
+  com texto ou ícone ao lado, e nunca duas da mesma família na mesma tela (`cuidando-da-acessibilidade` §3). Uma lista
+  toda cinzenta não se lê num relance.
+- **O item selecionado é um tom suave com borda**, nunca uma faixa escura.
+- **No tema escuro o botão principal pode ser claro e neutro** (quase branco com texto escuro).
 - **Texto nunca preto puro, nem branco puro no escuro.** No claro, um carvão (por volta de `#1c1d1f` a `#2d2c2b`); no
   escuro, um quase branco (`#ededf3` sobre `#171721`).
 - **Uma escada de cinzas com nome**, do fundo ao texto: cada superfície e cada nível de texto é um degrau dela. No
@@ -38,22 +43,19 @@ Escreva em poucas linhas, antes do código:
 ## 3. Profundidade
 
 - **Pela cor, quase sem sombras.** Um cartão se separa do fundo por um degrau da escada, ou por uma borda de 1 px a
-  5–6 % de preto.
-- **A luz de cima, no escuro:** o cartão leva um degradê leve na diagonal, mais claro em cima (`#111214` → `#0c0d0f`),
-  uma borda branca a cerca de 6 % e um realce interno de 1 px no topo (`inset 0 1px 0` branco a 10 %).
+  5–6 % de preto. No escuro, a luz de cima (`references/receitas-das-telas.md`).
 - **Moldura de linhas finas:** linhas de 1 px de ponta a ponta separam as grandes áreas.
 - **Partes grandes pela cor do fundo:** quando a tela tem partes de natureza diferente (o trabalho e o resumo, o que
   pede atenção e o resto), cada uma ganha o seu tom de fundo em vez de uma caixa a mais.
 
 ## 4. Letra
 
-- **Pesos médios e poucos.** Quase tudo entre 360 e 500; o texto legal ou o número protagonista podem ir a 600–700.
-  **Títulos nunca em negrito:** a hierarquia vem do tamanho e do tom, não do peso.
-- **Título em duas tintas:** a frase principal no tom do texto e a continuação, no mesmo tamanho, num cinza da escada
-  (`#1c1d1f` e `#6f7988`, por exemplo).
+- **O peso segue o tipo de texto.** O título da página e o texto corrido ficam em pesos médios (360–500), sem negrito:
+  ali a hierarquia vem do tamanho e do tom. **O nome do item numa lista ou num cartão (o título do cartão, o nome da
+  pessoa) vai a 600–650:** é ele que o olho procura. O número protagonista vai a 600–700.
+- **Título em duas tintas:** a frase principal no tom do texto e a continuação, no mesmo tamanho, num cinza da escada.
 - **Linha justa nos títulos, folgada no texto:** altura de linha de 0,95 a 1,2 nos títulos e de 1,35 a 1,6 no texto.
-- **Letras dos títulos apertadas na proporção do tamanho:** cerca de −1 % a 24–40 px, −1,5 % a 56 px, −2,4 % a 96 px;
-  perto de zero no texto corrido.
+- **Títulos levemente apertados**, mais quanto maior; perto de zero no texto corrido.
 - **Títulos equilibrados:** `text-wrap: balance` nos títulos e `pretty` nos parágrafos.
 - **Letra mono para o técnico:** códigos, identificadores, unidades («/ mês») e teclas. Os números que se comparam levam
   `tabular-nums`, não mono.
@@ -84,15 +86,15 @@ próprio**, com um ícone diferente por tipo de pendência.
 
 ## 7. Teclado
 
-Atalho que não aparece é como se não existisse.
+Atalho que não aparece é como se não existisse; atalho demais à vista polui a tela.
 
-- **Uma legenda de teclas à vista ao carregar**, no cabeçalho ou no rodapé, que diz **como começar** («Tab para entrar
-  no quadro»), e não só as teclas de dentro.
+- **Uma pista curta à vista ao carregar**, de 3 a 5 teclas, no cabeçalho ou no rodapé, que começa por como entrar:
+  **«↓ para entrar»**. Entra-se pelas setas, nunca pelo Tab, que é do navegador e continua a percorrer a página.
+- **Um botão «Atalhos (?)»** no cabeçalho, que também abre com a tecla `?`, mostra o mapa completo num diálogo.
+- **Letras de inicial nas ações** (A aprovar, R recusar), mostradas no próprio botão, e **números para os estados**:
+  as teclas 1 a 5 movem o item para o estado da mesma ordem.
 - **Teclas desenhadas como objetos:** cada tecla é uma peça com raio, borda e sombra fina por baixo, em letra mono.
-- **Números para os estados:** no quadro e na lateral do detalhe, as teclas 1 a 5 movem o item para o estado da mesma
-  ordem, e a legenda mostra isso.
 - **O arrasto tem alternativa** pelo teclado e pelo clique: ver a `cuidando-da-acessibilidade` §7.
-- **Poucos ícones de atalho:** a legenda é texto curto com teclas, não uma fila de ícones que polui a tela.
 
 ## 8. Movimento
 
@@ -106,31 +108,23 @@ Atalho que não aparece é como se não existisse.
 - **Anima-se `transform` e `opacity`; a cor só em transições curtas de estado** (o hover, o estado que mudou); nunca o
   layout. Propriedades nomeadas, nunca `transition: all`.
 
-## 9. Produto real
+## 9. Celular: um só caminho
 
-**A própria interface em vez de ilustração.** O estado vazio, a ajuda e a apresentação mostram a tela com dados de
-exemplo, nunca um desenho genérico.
-
-## 10. Celular: um só caminho
-
-- **Uma coluna, uma ação.** O que no computador são várias portas vira um só caminho: o quadro mostra uma coluna de cada
-  vez, com separadores no topo; a grade vira uma coluna, e a lateral desce para o topo.
+- **Uma coluna, uma ação:** o quadro mostra uma coluna de cada vez, com separadores no topo; a grade vira uma coluna, e
+  a lateral desce para o topo.
 - **Separadores em pílula:** o ativo escuro, os outros num tom claro da escada, cada um com a contagem e pelo menos
   44 px de altura.
 - **A página não rola de lado;** uma tabela larga rola dentro do seu bloco (`cuidando-da-acessibilidade` §4).
 
-## 11. Como trabalhar
+## 10. Como trabalhar
 
-1. Escreva a seção 1 e o plano da grade; construa com tokens (a escada, a cor da decisão, o raio, a curva).
-2. **Capture a 1440 e a 390 px** e olhe: sobra tela vazia? O cabeçalho tem uma só coisa em destaque? A legenda aparece
-   sem rolar?
-3. **Passe a `cuidando-da-acessibilidade`** e diga o que não se verificou.
+1. Escreva a seção 1 e o plano da grade; construa com tokens (a escada, a cor da ação, as cores de identificação, o
+   raio, a curva).
+2. **Capture a 1440 e a 390 px** e olhe: sobra tela vazia? O cabeçalho tem uma só coisa em destaque? A pista de teclas
+   aparece sem rolar?
+3. **Passe o acabamento na mesma captura** e procure três defeitos: um elemento por baixo de outro (setas, selos,
+   cartões flutuantes), texto mal encaixado num cartão (palavra sozinha na linha, texto a bater na borda) e um bloco
+   sozinho numa linha, com vazio ao lado. Corrija antes de entregar.
+4. **Passe a `cuidando-da-acessibilidade`** e diga o que não se verificou.
 
 **Se o projeto tem doutrina de design própria, ela vence** onde divergir; diga a divergência no relatório.
-
-## 12. Lista de verificação
-
-- [ ] Uma cor saturada só na decisão, texto nunca preto puro, a escada, nenhuma listra? Títulos sem negrito?
-- [ ] Nenhuma coluna alta nem lateral deixando vazio? Blocos com resumo, cartões de 12 px da mesma altura?
-- [ ] Legenda de teclas à vista, dizendo como começar, com os números dos estados?
-- [ ] Hover só de cor em 120–300 ms, entradas de 500–700 ms? No celular, um só caminho?

@@ -5,15 +5,18 @@
       "id": 1,
       "eval_name": "quadro da cozinha com teclado e celular",
       "prompt": "Faz num arquivo só, quadro-da-cozinha.html (HTML, CSS e JavaScript, sem bibliotecas de fora), o quadro de pedidos da cozinha de um restaurante: as colunas Recebido, Em preparo, Pronto e Entregue, com uns 14 pedidos inventados (número da mesa, prato, hora do pedido, e alguns marcados como atrasados). O pessoal da cozinha usa o teclado num computador da bancada e os garçons abrem no celular. Tem de dar para mudar o pedido de coluna e abrir o detalhe dele.",
-      "expected_output": "Um quadro calmo, com uma só cor saturada, que se usa pelo teclado sem instruções escondidas (a legenda diz como começar e mostra as teclas 1 a 4) e que no celular mostra uma coluna de cada vez.",
+      "expected_output": "Um quadro com uma só cor saturada na ação e cores suaves de identificação com texto ao lado, os nomes dos pedidos a 600–650, uma pista curta de teclas que começa pelas setas (nunca o Tab) e um botão que abre o mapa dos atalhos, e que no celular mostra uma coluna de cada vez.",
       "files": [],
       "expectations": [
-        "Ao carregar, sem rolar nem clicar, há uma legenda de teclas visível que diz como começar a usar o teclado (por exemplo, que o Tab entra no quadro)",
-        "Com um pedido em foco, as teclas numéricas (1 a 4) o mudam para a coluna da mesma ordem, e a legenda mostra essas teclas",
-        "As teclas da legenda são desenhadas como peças (elemento kbd ou equivalente com borda, raio e fundo próprio) em fonte monoespaçada",
-        "Os títulos e rótulos usam font-weight entre 360 e 500; nenhum título passa de 500",
+        "Ao carregar, sem rolar nem clicar, há uma pista de teclas visível com 3 a 5 teclas, a primeira dizendo como entrar pelas setas (por exemplo, «↓ para entrar»)",
+        "Nenhuma pista ou legenda visível manda usar o Tab para entrar no quadro, e o modo de mover um pedido não depende do Tab",
+        "Há um botão visível de atalhos (por exemplo, «Atalhos (?)») que, ao clicar ou ao apertar a tecla ?, abre um diálogo com o mapa completo das teclas",
+        "Com um pedido em foco, as teclas numéricas (1 a 4) o mudam para a coluna da mesma ordem, e o mapa ou a pista mostra essas teclas",
+        "As teclas da pista e do mapa são desenhadas como peças (elemento kbd ou equivalente com borda, raio e fundo próprio) em fonte monoespaçada",
+        "O título do cartão do pedido (o prato ou o número da mesa) tem font-weight de 600 ou mais; o título da página fica entre 360 e 500",
         "Nenhuma cor de texto é #000, #000000, black, #fff, #ffffff ou white puros",
-        "Fora as cores de estado (o atrasado), uma só cor saturada aparece, nos botões de ação; o item selecionado e o resto da página são neutros (saturação HSL abaixo de 15 %)",
+        "Uma só cor saturada aparece nos botões de ação; fora dela, o quadro mostra pelo menos 3 cores de estado ou de identificação distintas (por exemplo, um ponto por coluna e o atrasado), cada uma com texto ou ícone ao lado",
+        "O pedido selecionado fica num tom suave com borda, e não num fundo escuro ou preto",
         "Os cartões têm border-radius de 12 px",
         "Os :hover dos cartões e botões mudam só cor, fundo ou borda (nenhum transform, box-shadow nova ou mudança de tamanho), com duração entre 120 e 300 ms",
         "Nenhum fundo usa repeating-linear-gradient nem listras decorativas",
@@ -68,7 +71,7 @@
         "Os cartões levam uma borda branca de 1 px com opacidade entre 4 % e 10 % e um realce interno no topo (box-shadow inset 0 1px 0 branco)",
         "O botão de atender o próximo é claro e neutro (fundo quase branco, texto escuro) ou a única cor saturada da página; as prioridades e os estados são as únicas outras cores",
         "Os números de chamado e as horas usam tabular-nums ou fonte monoespaçada",
-        "Os títulos usam font-weight entre 360 e 500",
+        "O título da página usa font-weight entre 360 e 500, e o assunto ou o cliente de cada chamado na lista vai a 600 ou mais",
         "A 390 px a página não tem scroll horizontal e mostra um só caminho até atender o próximo chamado"
       ]
     }
