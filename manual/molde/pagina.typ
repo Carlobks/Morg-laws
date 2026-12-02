@@ -10,7 +10,7 @@
 #let entrelinha = 0.62em
 
 // O nome da obra, num só lugar: o rosto, o cabeçalho par, o título do PDF e o colofão leem estas três variáveis.
-#let nome-da-obra = "A IA Faz. E Eu?"
+#let nome-da-obra = "O meu martelo Claudio"
 #let subtitulo-da-obra = "O que sobra para quem não escreve código quando o agente escreve tudo"
 #let cabecalho-par = nome-da-obra
 
