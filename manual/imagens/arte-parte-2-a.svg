@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 324 432" width="324" height="432" fill="none" stroke="#1b2238" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A folha da Parte I numa pilha alta e torta: as folhas do meio escorregam para os lados e a pilha já não se aguenta direita. -->
+  <g transform="rotate(-4 162 400)">
+    <rect x="88" y="372" width="148" height="26" rx="3" stroke-width="1.2"/>
+    <rect x="94" y="346" width="140" height="26" rx="3" stroke-width="1.2"/>
+    <rect x="84" y="320" width="150" height="26" rx="3" stroke-width="1.2"/>
+    <rect x="96" y="294" width="142" height="26" rx="3" stroke-width="1.2"/>
+    <rect x="62" y="268" width="146" height="26" rx="3" stroke-width="1.2"/>
+    <rect x="124" y="242" width="150" height="26" rx="3" stroke-width="1.2"/>
+    <rect x="50" y="216" width="144" height="26" rx="3" stroke-width="1.2"/>
+    <rect x="136" y="190" width="148" height="26" rx="3" stroke-width="1.2"/>
+    <rect x="82" y="164" width="146" height="26" rx="3" stroke-width="1.2"/>
+    <rect x="98" y="138" width="142" height="26" rx="3" stroke-width="1.2"/>
+    <rect x="90" y="112" width="148" height="26" rx="3" stroke-width="1.2"/>
+    <rect x="104" y="86" width="140" height="26" rx="3" stroke-width="1.2"/>
+    <rect x="96" y="60" width="146" height="26" rx="3" stroke-width="1.2"/>
+  </g>
+  <!-- A folha de cima, a mesma da Parte I, com as linhas escritas, quase a cair. -->
+  <g transform="rotate(9 170 30)">
+    <path d="M118 10 H212 V50 H118 Z" stroke-width="1.2"/>
+    <path d="M128 22 H198 M128 32 H198 M128 42 H174" stroke-width="0.8"/>
+  </g>
+  <!-- O que cai: uma folha solta, a meio caminho do chão. -->
+  <g transform="rotate(-18 264 330)">
+    <path d="M240 304 H292 V350 H240 Z" stroke-width="0.8"/>
+    <path d="M248 316 H284 M248 326 H284 M248 336 H270" stroke-width="0.8"/>
+  </g>
+</svg>

@@ -50,3 +50,10 @@ cap-02-as-ferramentas-e-as-palavras: acho desonesto apagar
 cap-02-as-ferramentas-e-as-palavras: a história do projeto
 cap-02-as-ferramentas-e-as-palavras: posso fazer o push?
 cap-02-as-ferramentas-e-as-palavras: Apêndice B.2
+cap-03-o-que-o-agente-nao-sabe: 328 KB
+cap-03-o-que-o-agente-nao-sabe: medida de segurança
+cap-03-o-que-o-agente-nao-sabe: curva em U
+cap-03-o-que-o-agente-nao-sabe: feito para alucinar
+cap-03-o-que-o-agente-nao-sabe: 100 linhas
+cap-03-o-que-o-agente-nao-sabe: extremamente melhor
+cap-03-o-que-o-agente-nao-sabe: Não tenho medo do agente

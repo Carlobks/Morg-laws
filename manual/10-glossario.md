@@ -4,6 +4,7 @@ Cada termo numa frase, em ordem alfabética, com a parte do manual que o explica
 
 - **agente**: o programa de IA que lê o seu projeto e escreve código por você, como o Claude Code (parte 00).
 - **`AGENTS.md`**: o arquivo curto de regras que o agente lê inteiro em todo turno; o `CLAUDE.md` ao lado só aponta para ele (parte 01 e P2).
+- **alucinação**: quando o modelo inventa, com a mesma certeza com que acerta; vem de o treino premiar o palpite mais do que o “não sei” (Capítulo 3).
 - **amend**: refazer o último commit em vez de fazer um novo; reescreve o histórico, e por isso o manual manda corrigir num commit novo (ver o P20).
 - **auditoria a frio**: uma sessão nova, sem a conversa que produziu o trabalho, que o lê e dá um veredito (ver o P15).
 - **barreira**: um programa que recusa o que não pode passar, em vez de só pedir; o texto é conselho, e o que tem de valer vira barreira (parte 08 e P3).
@@ -34,6 +35,7 @@ Cada termo numa frase, em ordem alfabética, com a parte do manual que o explica
 - **linha de base**: a lista do que já viola uma regra e fica congelado; é o que uma catraca protege (parte 08).
 - **lista negra**: os termos que nunca podem entrar no repositório; fica fora dele, e o hook mostra só as linhas que casaram (ver o P4 e a parte 08).
 - **modelo**: o motor de IA por trás do agente, em tamanhos diferentes, como Haiku, Sonnet e Opus no Claude Code (ver o P12).
+- **modo adaptativo**: o modo em que o próprio modelo decide quanto pensa antes de responder, em vez de o leitor fixar a quantidade (Capítulo 3).
 - **Morg-laws**: este repositório de regras, skills e modelos para agentes de código (parte 01).
 - **noreply**: o e-mail que o GitHub dá a cada conta para os commits, e que é público por desenho (ver o P4).
 - **oráculo**: a conferência que você escreve antes de começar, e que diz se o resultado está certo, sem dizer como se faz (ver o P7).

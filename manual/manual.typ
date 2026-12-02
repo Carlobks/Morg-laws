@@ -16,7 +16,7 @@
   "06-o-ciclo-de-uma-mudanca", "07-as-regras", "08-como-se-garante", "09-quando-da-errado", "10-glossario", "11-pedidos-prontos", "12-como-este-manual-foi-feito")
 
 // O livro novo, na ordem do mapa: os capítulos e as peças já escritos (o verificador confere-os com o git e só neles vale N1 a N7).
-#let capitulos-novos = ("cap-01-o-morg-laws", "cap-02-as-ferramentas-e-as-palavras")
+#let capitulos-novos = ("cap-01-o-morg-laws", "cap-02-as-ferramentas-e-as-palavras", "cap-03-o-que-o-agente-nao-sabe")
 #let pecas-novas = ("prefacio", "como-ler", "introducao", "referencias")
 
 // A parte de cada capítulo (pelo número) e o título-pergunta de cada parte; cada sessão acrescenta a arte das suas partes.
@@ -25,6 +25,8 @@
   "Como começo, e como peço o que quero?", "Por que uma conversa só não basta?", "Como uma mudança chega ao repositório sem estragar nada?")
 #let artes-da-parte(parte) = if parte == 1 {
   (image("imagens/arte-parte-1-a.svg", width: 100%, height: 100%, fit: "contain"), image("imagens/arte-parte-1-b.svg", width: 324pt))
+} else if parte == 2 {
+  (image("imagens/arte-parte-2-a.svg", width: 100%, height: 100%, fit: "contain"), image("imagens/arte-parte-2-b.svg", width: 324pt))
 } else if parte == 4 {
   (image("imagens/arte-parte-4-a.svg", width: 100%, height: 100%, fit: "contain"), image("imagens/arte-parte-4-b.svg", width: 324pt))
 } else { (none, none) }

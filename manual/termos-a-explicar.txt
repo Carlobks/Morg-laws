@@ -23,3 +23,6 @@ git | programa que guarda cada versão do trabalho
 skill | pasta com instruções
 Omarchy | distribuição de Linux
 Codex | agente de programação da OpenAI
+janela de contexto | tudo o que o agente tem à vista numa conversa
+alucinação | quando o modelo inventa, com a mesma certeza com que acerta
+modo adaptativo | o próprio modelo decide quanto pensa

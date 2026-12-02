@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 324 130" width="324" height="130" fill="none" stroke="#1b2238" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Uma folha curta presa a um trinco fechado: a folha com poucas linhas, o gancho que a prende e a cancela do outro lado. -->
+  <path d="M40 24 H120 V104 H40 Z" stroke-width="1.2"/>
+  <path d="M52 44 H108 M52 58 H108 M52 72 H88" stroke-width="0.8"/>
+  <path d="M120 64 H168" stroke-width="1.2"/>
+  <circle cx="124" cy="64" r="4" stroke-width="0.8"/>
+  <!-- O trinco: a argola presa à cancela, a barra que passa por ela e o pino que a fecha. -->
+  <rect x="168" y="48" width="36" height="32" rx="6" stroke-width="1.2"/>
+  <path d="M204 64 H250" stroke-width="1.2"/>
+  <rect x="250" y="52" width="12" height="24" rx="3" stroke-width="0.8"/>
+  <path d="M186 48 V36 C186 22 202 22 202 36 V48" stroke-width="1.2"/>
+  <!-- A cancela fechada ao fundo, as duas tábuas e o poste. -->
+  <path d="M262 20 V112 M262 40 H304 M262 88 H304 M304 40 V88" stroke-width="1.2"/>
+</svg>

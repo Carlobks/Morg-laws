@@ -346,6 +346,17 @@ Lidas em 2026-11-04, para a `biblia-akita/leituras.md`. São as fontes originais
 - **Hot take: Harness, Loop Engineering, Graph Engineering são Bullshit** (2026-08-18) — https://akitaonrails.com/2026/08/18/hot-take-harness-loop-engineering-graph-engineering-sao-bullshit/ — Sustenta: a base da engenharia de software em vez de cursos de moda, e o conhecimento do projeto guardado no projeto.
 - **Você é um idiota se acredita nas propagandas enganosas da OpenAI, Anthropic, NVIDIA** (2026-09-09) — https://akitaonrails.com/2026/09/09/propagandas-enganosas-da-openai-anthropic-nvidia/ — Sustenta: perguntar quem lucra com um anúncio e exigir provas que se possam conferir.
 
+## O Capítulo 3 do livro (o que o agente não sabe)
+
+- **Akita — Falando um pouco sobre minhas Skills de IA** (2026-09-17) — https://akitaonrails.com/2026/09/17/falando-um-pouco-sobre-minhas-skills-de-ia/ — lido em 2026-11-27. Sustenta: no começo da sessão o agente carrega só o nome e a descrição de cada skill, e o corpo carrega quando a skill é chamada; cada skill instalada é mais uma linha que o agente pesa ao escolher.
+- **Akita — LLM Benchmark v4** (2026-10-28) — https://akitaonrails.com/2026/10/28/llm-benchmark-v4-gemini-4-argon-gpt-sol-6-1-terra-kimi-k3-1-pro-claude-sonnet-5-5/ — lido em 2026-11-27. Sustenta: na prova dele, o mesmo modelo fez 100 numa rodada e 91 em outra (medida dele, não conferida por mais ninguém).
+- **Liu e outros — Lost in the Middle: How Language Models Use Long Contexts** (*Transactions of the ACL* 12, 2024, pp. 157–173) — https://aclanthology.org/2024.tacl-1.9/ — resumo lido em 2026-11-24 *(secundária: resumo de busca)*. Sustenta: o desempenho dos modelos desenha «a distinctive U-shaped performance curve» conforme o lugar da informação num texto longo.
+- **Wikipédia — Free recall** — https://en.wikipedia.org/wiki/Free_recall — lido em 2026-11-24 *(secundária: resume o estudo de 1962)*. Sustenta: na lembrança livre de uma lista, lembram-se melhor os primeiros e os últimos itens; é a base do exercício 3.2.
+- **OpenAI — Why language models hallucinate** (2025-09-05) — https://openai.com/index/why-language-models-hallucinate/ — lido em 2026-11-24 *(secundária: resumo de busca)*. Sustenta: o treino e as provas premiam o palpite mais do que o «não sei».
+- **Anthropic — Tracing the thoughts of a large language model** (2025) — https://www.anthropic.com/research/tracing-thoughts-language-model — lido em 2026-11-24 *(secundária: resumo de busca)*. Sustenta: o Claude tende a não especular, e inventa quando um sinal de «isto eu conheço» dispara por engano.
+- **Anthropic — Thinking, steering and cost** — https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost — lido em 2026-11-24 *(secundária: resumo de busca)*. Sustenta: o pensamento que se vê é um raciocínio escrito antes da resposta; hoje o modelo decide sozinho quanto pensa, e o modo anterior ficou como legado.
+- **Anthropic — Reasoning models don't always say what they think** (2025) — https://www.anthropic.com/research/reasoning-models-dont-say-think — lido em 2026-11-24 *(secundária: resumo de busca)*. Sustenta: o raciocínio que se vê nem sempre conta tudo o que pesou na resposta.
+
 ## CI e links vivos
 
 Lidas em 2026-11-07 para o workflow `links` (`.github/workflows/links.yml`) e o `lychee.toml`, com o `gh api` na tag indicada ou, nas páginas do GitHub e do Claude Code, com o `WebFetch`.
