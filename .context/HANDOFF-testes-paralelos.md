@@ -20,6 +20,11 @@ mais o passo de medir isso num projeto novo. Plano de 3 fases, aprovado pelo don
 - Já medido na Fase 2 (relatado pela sessão, não verificado): tempos do Morg-laws em série e com `-n`; na Cidadela,
   os e2e já usam `mkdtemp(join(tmpdir(), 'life-e2e-'))` e `port: 0`; partilham só `dist/Cidadela` (leitura) e as
   fotografias em `docs/fases/…/revisao`, gravadas só com uma variável `FOTOS_*`.
+- Fase 2 parada em ponto seguro: medido o Morg-laws inteiro e os tempos da Cidadela; faltam as duas corridas da
+  Cidadela na mesma cópia e as sessões simultâneas (o teto; script `lote-sessoes.sh`). Cópias apagadas; nenhum
+  processo de testes a correr (`pgrep` vazio às ~16:00 de Lisboa).
+- Achado de passagem: há 82 pastas `/tmp/morg-metas-*` deixadas pela própria suíte do Morg-laws
+  (`tests/test_metas_da_narrativa.py:118`, `mkdtemp` sem limpeza). Entra na Fase 3 como caso real da regra.
 - `git status -s` sem mudanças antes deste handoff.
 
 ## Decisões e porquê
