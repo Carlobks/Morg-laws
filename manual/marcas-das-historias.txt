@@ -57,3 +57,10 @@ cap-03-o-que-o-agente-nao-sabe: feito para alucinar
 cap-03-o-que-o-agente-nao-sabe: 100 linhas
 cap-03-o-que-o-agente-nao-sabe: extremamente melhor
 cap-03-o-que-o-agente-nao-sabe: Não tenho medo do agente
+cap-04-cada-regra-nasceu-de-um-erro: incidente não registrado
+cap-04-cada-regra-nasceu-de-um-erro: Não sei
+cap-04-cada-regra-nasceu-de-um-erro: cada regra tem a mesma forma
+cap-04-cada-regra-nasceu-de-um-erro: Parecer certo não é prova
+cap-04-cada-regra-nasceu-de-um-erro: cicatriz
+cap-04-cada-regra-nasceu-de-um-erro: vai melhorando
+cap-04-cada-regra-nasceu-de-um-erro: conhecimento de causa

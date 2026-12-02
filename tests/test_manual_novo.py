@@ -339,6 +339,7 @@ class DoMapaNovo(unittest.TestCase):
                           tetos["manual/cap-02-as-ferramentas-e-as-palavras.md"],
                           tetos["manual/cap-06-os-passos-do-agente.md"]), (1000, 1300, 1600, 1300))
         self.assertEqual(tetos["manual/cap-03-o-que-o-agente-nao-sabe.md"], 1600)
+        self.assertEqual(tetos["manual/cap-04-cada-regra-nasceu-de-um-erro.md"], 1600)
         self.assertNotIn("manual/cap-01-duas-empresas.md", tetos)
 
     def test_o_molde_e_o_verificador_dizem_o_mesmo_das_partes(self):

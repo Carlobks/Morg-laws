@@ -357,6 +357,11 @@ Lidas em 2026-11-04, para a `biblia-akita/leituras.md`. São as fontes originais
 - **Anthropic — Thinking, steering and cost** — https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost — lido em 2026-11-24 *(secundária: resumo de busca)*. Sustenta: o pensamento que se vê é um raciocínio escrito antes da resposta; hoje o modelo decide sozinho quanto pensa, e o modo anterior ficou como legado.
 - **Anthropic — Reasoning models don't always say what they think** (2025) — https://www.anthropic.com/research/reasoning-models-dont-say-think — lido em 2026-11-24 *(secundária: resumo de busca)*. Sustenta: o raciocínio que se vê nem sempre conta tudo o que pesou na resposta.
 
+## O Capítulo 4 do livro (cada regra nasceu de um erro)
+
+- **Akita — Falando um pouco sobre minhas Skills de IA** (2026-09-17) — https://akitaonrails.com/2026/09/17/falando-um-pouco-sobre-minhas-skills-de-ia/ — lido em 2026-11-27. Sustenta: para o Akita, as regras das skills dele vieram do erro que ele sofreu, e a frase «Cada linha dessas skills é cicatriz.».
+- **Sociedade Chesterton — Taking a fence down** — https://www.chesterton.org/taking-a-fence-down/ — lido em 2026-11-24 *(secundária: resumo de busca)*. Sustenta: a ideia de G. K. Chesterton em *The Thing* (1929), p. 35, de que quem encontra uma cerca no caminho só a pode tirar depois de saber para que serve; a frase «don't ever take a fence down until you know the reason» não é dele e o capítulo não a usa.
+
 ## CI e links vivos
 
 Lidas em 2026-11-07 para o workflow `links` (`.github/workflows/links.yml`) e o `lychee.toml`, com o `gh api` na tag indicada ou, nas páginas do GitHub e do Claude Code, com o `WebFetch`.

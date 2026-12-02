@@ -9,5 +9,6 @@ Source Sans
 The Legend of Zelda
 Megazord
 Power Rangers
+The Thing
 # O verificador lê «The Legend of Zelda» como «The Legend» e «Zelda» (o «of» não é partícula); por isso a primeira metade também entra.
 The Legend
