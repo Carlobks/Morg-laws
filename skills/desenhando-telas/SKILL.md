@@ -9,8 +9,8 @@ description: Desenha telas de sistema (ERP, Kanban, ficha, painel) — hierarqui
 distraia de achar a coisa certa num relance.
 
 As regras vêm de cinco produtos que o dono aprovou um a um e das queixas dele nos ensaios às cegas; a origem de cada
-uma está em `references/fontes.md`. A receita da tela de trabalho (a lateral de detalhe por grupos, os 4 estados de
-cada bloco, nenhum cartão sozinho) e a luz de cima do tema escuro estão em `references/receitas-das-telas.md`.
+uma está em `references/fontes.md`. As receitas das duas telas de trabalho (o quadro com gaveta e a lista com detalhe),
+os 4 estados de cada bloco e a luz de cima do tema escuro estão em `references/receitas-das-telas.md`.
 Contraste, alvos, foco e movimento reduzido são da `cuidando-da-acessibilidade`.
 
 **Escolha do dono acima da `cuidando-da-acessibilidade`, só em dois pontos:** o cinza da continuação do título (até
@@ -24,27 +24,28 @@ Escreva em poucas linhas, antes do código:
 1. **Quem abre a tela e o verbo da tarefa** (aprovar, achar o atrasado, mover para o próximo estado).
 2. **O único número** que responde à pergunta da tela, e **a única ação principal**.
 3. **O volume:** quantos registros, o nome mais longo.
+4. **A receita:** mover entre estados pede o quadro com gaveta; decidir item a item, a lista com detalhe.
 
 ## 2. Cor
 
 - **Uma só cor saturada, guardada para a ação:** o botão principal e o que pede ação. O resto da estrutura em neutros.
-- **A identificação leva cores próprias suaves:** a prioridade, o atraso, a coluna e a pessoa ganham cada uma o seu
-  tom, em pontos, pílulas, avatares ou uma barra fina à esquerda do cartão atrasado, nunca em fundos grandes. Sempre
-  com texto ou ícone ao lado, e nunca duas da mesma família na mesma tela (`cuidando-da-acessibilidade` §3). Uma lista
-  toda cinzenta não se lê num relance.
+- **A identificação leva cores próprias:** a prioridade, o atraso, a coluna e a pessoa ganham cada uma o seu tom
+  suave, em pontos, pílulas ou uma barra fina à esquerda do cartão atrasado, nunca em fundos grandes. **Os avatares
+  são de cor cheia, com as iniciais a branco** (os tons nas receitas). Sempre com texto ou ícone ao lado, e nunca duas
+  da mesma família na mesma tela (`cuidando-da-acessibilidade` §3). Uma lista toda cinzenta não se lê num relance.
 - **O item selecionado é um tom suave com borda**, nunca uma faixa escura.
-- **No tema escuro o botão principal pode ser claro e neutro** (quase branco com texto escuro).
-- **Texto nunca preto puro, nem branco puro no escuro.** No claro, um carvão (por volta de `#1c1d1f` a `#2d2c2b`); no
-  escuro, um quase branco (`#ededf3` sobre `#171721`).
-- **Uma escada de cinzas com nome**, do fundo ao texto: cada superfície e cada nível de texto é um degrau dela. No
-  escuro, as superfícies são o próprio fundo com um véu branco de 2 a 10 %, e não cores novas.
+- **Texto nunca preto puro, nem branco puro no escuro:** um carvão no claro, um quase branco no escuro.
+- **Uma escada de cinzas com nome**, do fundo ao texto: cada superfície e cada nível de texto é um degrau dela. O tema
+  escuro tem regras próprias nas receitas.
 - **Nada de listras, barras cinza nem padrões decorativos** no fundo ou nos cartões.
 
 ## 3. Profundidade
 
-- **Pela cor, quase sem sombras.** Um cartão se separa do fundo por um degrau da escada, ou por uma borda de 1 px a
-  5–6 % de preto. No escuro, a luz de cima (`references/receitas-das-telas.md`).
-- **Moldura de linhas finas:** linhas de 1 px de ponta a ponta separam as grandes áreas.
+- **Pela cor, quase sem sombras.** Um cartão se separa do fundo por um degrau da escada e uma borda de 1 px a 5–6 % de
+  preto; no máximo, uma sombra difusa a ~4 %. No escuro, a luz de cima (`references/receitas-das-telas.md`).
+- **As áreas de trabalho são quadros sobre o fundo tingido:** as colunas, a lista e o detalhe, cada um no seu quadro,
+  com raio de 12–16 px e 16–24 px de intervalo e de margem. Uma linha de 1 px separa só o cabeçalho do resto, nunca
+  duas áreas encostadas.
 - **Partes grandes pela cor do fundo:** quando a tela tem partes de natureza diferente (o trabalho e o resumo, o que
   pede atenção e o resto), cada uma ganha o seu tom de fundo em vez de uma caixa a mais.
 
@@ -55,8 +56,7 @@ Escreva em poucas linhas, antes do código:
   o nome da pessoa) vai a 600–650:** é ele que o olho procura. O número protagonista vai a 600–700.
 - **Título em duas tintas:** a frase principal no tom do texto e a continuação, no mesmo tamanho, num cinza da escada.
 - **Linha justa nos títulos, folgada no texto:** altura de linha de 0,95 a 1,2 nos títulos e de 1,35 a 1,6 no texto.
-- **Títulos levemente apertados**, mais quanto maior; perto de zero no texto corrido.
-- **Títulos equilibrados:** `text-wrap: balance` nos títulos e `pretty` nos parágrafos.
+- **Títulos levemente apertados**, mais quanto maior, e equilibrados (`text-wrap: balance`; `pretty` nos parágrafos).
 - **Letra mono para o técnico:** códigos, identificadores, unidades («/ mês») e teclas. Os números que se comparam levam
   `tabular-nums`, não mono.
 
@@ -65,14 +65,12 @@ Escreva em poucas linhas, antes do código:
 - **Vazio de propósito, nunca vazio por acidente.** O ar fica em volta (margens, entre as partes, em volta do ponto
   focal). Dentro da grade não sobra buraco.
 - **Nenhuma coluna que cresce sozinha.** Uma lista alta e estreita ao lado do resto deixa metade da tela vazia. Listas
-  longas vão para baixo, na largura toda.
+  longas vão para baixo, na largura toda. Exceção: a lista ao lado do detalhe, que rola por dentro.
 - **Cada bloco mostra um resumo e abre o resto ao clicar:** as primeiras 3 a 5 linhas e um «ver tudo» com a contagem
   («Documentos · 15»). O resto abre num modal ou numa gaveta, que some quando acaba.
 - **Cartões vizinhos com a mesma altura**, alinhados em grade. Se um fica meio vazio ao lado de um cheio, troque a grade
   ou estique o cartão; desorganizar é pior.
-- **A lateral que acompanha o scroll pode ficar**, quando junta o que faz sentido junto (o estado, as pendências, as
-  ações do item). Duas condições: o conteúdo principal conserva a largura que tinha, e a lateral não deixa uma faixa
-  vazia ao lado nem embaixo.
+- **A lateral que acompanha o scroll pode ficar**, nas condições das receitas.
 - **KPIs agrupados por categoria**, numa grade de 2 ou 3 colunas, e não numa linha da largura toda.
 - **O histórico em linha do tempo:** cada evento um círculo, ligado ao seguinte por uma linha.
 - **Cartões com raio de 12 px**, borda fraca ou nenhuma. Botões e campos em 8 px, ou em pílula; nada de muitos raios.
@@ -84,16 +82,18 @@ logo abaixo e **uma só coisa em destaque** (o estado, o saldo, «trabalhando ag
 canto. O botão de editar fica encaixado nesse cartão, não solto. Logo abaixo, **o que precisa de atenção num bloco
 próprio**, com um ícone diferente por tipo de pendência.
 
+**Numa tela de trabalho, o cabeçalho é fino** (o nome, a data, quem usa); os números ficam por cima do que contam.
+
 ## 7. Teclado
 
 Atalho que não aparece é como se não existisse; atalho demais à vista polui a tela.
 
-- **Uma pista curta à vista ao carregar**, de 3 a 5 teclas, no cabeçalho ou no rodapé, que começa por como entrar:
-  **«↓ para entrar»**. Entra-se pelas setas, nunca pelo Tab, que é do navegador e continua a percorrer a página.
-- **Um botão «Atalhos (?)»** no cabeçalho, que também abre com a tecla `?`, mostra o mapa completo num diálogo.
+- **Uma pista curta à vista ao carregar**, de 3 a 5 teclas, pequena e em cinza, que começa por como entrar:
+  **«↓ para entrar»**. Fica junto do que o teclado percorre (por baixo da lista; num quadro de colunas, no cabeçalho, à
+  direita), longe dos números. Entra-se pelas setas, nunca pelo Tab, que é do navegador.
+- **Um «Atalhos (?)»** no fim da pista, que também abre com a tecla `?`, mostra o mapa completo num diálogo.
 - **Letras de inicial nas ações** (A aprovar, R recusar), mostradas no próprio botão, e **números para os estados**:
   as teclas 1 a 5 movem o item para o estado da mesma ordem.
-- **Teclas desenhadas como objetos:** cada tecla é uma peça com raio, borda e sombra fina por baixo, em letra mono.
 - **O arrasto tem alternativa** pelo teclado e pelo clique: ver a `cuidando-da-acessibilidade` §7.
 
 ## 8. Movimento
@@ -112,19 +112,18 @@ Atalho que não aparece é como se não existisse; atalho demais à vista polui 
 
 - **Uma coluna, uma ação:** o quadro mostra uma coluna de cada vez, com separadores no topo; a grade vira uma coluna, e
   a lateral desce para o topo.
-- **Separadores em pílula:** o ativo escuro, os outros num tom claro da escada, cada um com a contagem e pelo menos
-  44 px de altura.
+- **As colunas do quadro, em separadores em pílula:** o ativo escuro, os outros num tom claro da escada, cada um com a
+  contagem e pelo menos 44 px de altura. Os filtros de uma fila não são isto (ver as receitas).
 - **A página não rola de lado;** uma tabela larga rola dentro do seu bloco (`cuidando-da-acessibilidade` §4).
 
 ## 10. Como trabalhar
 
 1. Escreva a seção 1 e o plano da grade; construa com tokens (a escada, a cor da ação, as cores de identificação, o
    raio, a curva).
-2. **Capture a 1440 e a 390 px** e olhe: sobra tela vazia? O cabeçalho tem uma só coisa em destaque? A pista de teclas
-   aparece sem rolar?
-3. **Passe o acabamento na mesma captura** e procure três defeitos: um elemento por baixo de outro (setas, selos,
-   cartões flutuantes), texto mal encaixado num cartão (palavra sozinha na linha, texto a bater na borda) e um bloco
-   sozinho numa linha, com vazio ao lado. Corrija antes de entregar.
+2. **Capture a 1440 e a 390 px** e olhe: sobra tela vazia? O cabeçalho tem uma só coisa em destaque? A ação principal
+   e a pista de teclas aparecem sem rolar?
+3. **Passe o acabamento na mesma captura:** um elemento por baixo de outro, texto mal encaixado num cartão (palavra
+   sozinha na linha, texto a bater na borda) e um bloco sozinho numa linha. Corrija antes de entregar.
 4. **Passe a `cuidando-da-acessibilidade`** e diga o que não se verificou.
 
 **Se o projeto tem doutrina de design própria, ela vence** onde divergir; diga a divergência no relatório.

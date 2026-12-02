@@ -7,7 +7,10 @@ uma medida do oráculo, que só mediu páginas de vendas:
   de cada caso sem saber qual era qual (C1 o Kanban, C3 o painel, C6 as despesas), com comentários. A letra depois do
   caso (C1·A) é a versão; «l.» é a linha das notas dele. Três análises a frio, que não se viram, juntaram as queixas
   num plano, e o dono decidiu os pontos em aberto: P1 o peso da letra, P2 as cores de identificação, P3 a tecla para
-  começar.
+  começar. Depois, as notas do dono à V2 (o Kanban e as Despesas da skill nova, lado a lado com as vencedoras), a
+  auditoria a frio A1, que juntou as duas vencedoras (C1·D e C6·D) nas mesmas regras, e as quatro decisões do dono
+  sobre ela (2026-12-02): as duas receitas, os pormenores de um só exemplo, os avatares de cor cheia e a linha do tempo
+  no SKILL.md.
 - **O oráculo (2026-11-24):** cinco produtos de que o dono gosta (Mercury, Raycast e Attio, aplicações; Headspace e
   Pitch, sites), medidos no navegador por duas leituras independentes que não se viram, numa junção e nas marcas do
   dono, destaque por destaque («é bom», «não me diz nada», «não gosto»). Só entra o que ele marcou «é bom». Os números
@@ -26,20 +29,27 @@ como regra («não me diz nada»).
 mede 3,7:1, o Attio 4,2–4,4:1) e as entradas de 500–700 ms também nas telas ficam como medidos. A versão com o
 movimento reduzido e o texto corrido a ≥ 4,5:1 continuam a valer.
 
+## Seção 1 · Antes de desenhar
+
+| Regra | Origem |
+|---|---|
+| A receita escolhe-se pelo verbo: mover entre estados, o quadro com gaveta; decidir item a item, a lista com detalhe | A1: as duas vencedoras, C1·D (o Kanban) e C6·D (as Despesas), pedem o mesmo (a ação sempre à vista), mas em sítios diferentes, porque a gaveta é curta e o detalhe da despesa é longo. Uma só receita (a da gaveta) empurrava a tela de aprovação para longe da vencedora. Dono (2026-12-02): as duas receitas, «sim» |
+
 ## Seções 2 e 3 · Cor e profundidade
 
 | Regra | Origem |
 |---|---|
 | Uma só cor saturada, para a ação | Padrão de 5/5 sites, «é bom»; Mercury `#5266eb`, Attio `#266df0` só no plano recomendado, Raycast `#ff6363`. O «em mais nada» saiu: a F7 o leu como «tudo cinza» |
 | Cores próprias suaves de identificação, com texto ao lado, nunca duas da mesma família | F7, C1·A (seguiu o «em mais nada»: prioridade e áreas em cinza), Cor 3 e Diversidade 2, l. 12: «Ficou super mediano»; C1·D (um ponto de cor por coluna, prioridade em pílulas de cor, avatares de cor), Cor 5 e Diversidade 5; C6·D (avatares de cor), 5,00, l. 47: «Perfeito». F6, C1 (a sem skill, em 1.º): «as cores são fáceis de distinguir». Dono, P2: «São cores suaves, com texto ao lado e nunca duas da mesma família» |
+| Os avatares de cor cheia, com as iniciais a branco (os tons em `receitas-das-telas.md`) | F7, C6·D (a vencedora das Despesas, 5,00, l. 47: «Perfeito»): avatares de 7 tons cheios, com as iniciais a branco a 600; o Kanban vencedor (C1·D) tinha-os pastel. Dono (2026-12-02): cor cheia nas duas receitas, **contra a recomendação da A1** (não mexer, pelo P2). Os 4 tons foram escolhidos pela sessão S3: o branco por cima medido a ≥ 4,5:1 (`cuidando-da-acessibilidade`), e a paleta da vencedora reduzida a uma cor por família, porque o azul `#3f6fb5` e o violeta `#6650a8`, e a terracota `#b0622e` e o ocre `#8a6a1f`, quase se igualam com a deuteranopia simulada (Machado 2009: ΔE 5,1 e 4,3). O par mais perto que fica é a ameixa e o verde-azulado (ΔE 17,6). A terracota escureceu de `#b0622e` (4,53:1, no limite) para `#a0582a` (5,35:1), e o verde-azulado de `#2f7d6d` (4,91:1) para `#256b5d` (6,29:1) |
 | O selecionado num tom suave com borda | F7, C6·A: a linha escolhida é uma faixa preta (a regra antiga «o ativo é neutro escuro»), Acabamento 3; C6·D e C1·D, selecionado suave. Dono, P2: «o selecionado deixa de ser uma faixa preta» |
 | Botão principal claro no escuro | Raycast, «é bom» (`#e6e6e6` com texto `#2f3031`); Attio, ação quase preta no claro |
 | Texto nunca preto puro | Padrão de 4/5, «é bom»; Mercury `#272735` e `#ededf3` sobre `#171721`, Attio `#1c1d1f`, Headspace `#2d2c2b` |
 | Escada de cinzas, véus de 2–10 % no escuro | Raycast, «é bom» (10 cinzas com nome, superfícies como véus brancos) |
 | Nada de listras nem padrões | F6, C1: «as listras que usa, não gosto delas» (regra antiga que ficou) |
-| Profundidade pela cor, quase sem sombras | Padrão de 4/5, «é bom»; Mercury e Attio sem sombra, Attio borda de 5–6 % |
+| Profundidade pela cor, quase sem sombras | Padrão de 4/5, «é bom»; Mercury e Attio sem sombra, Attio borda de 5–6 %. A sombra difusa a ~4 %, no máximo uma: A1, as duas vencedoras da F7 têm-na (C6·D `--shadow-card`, e os cartões do C1·D) |
 | Luz de cima (em `receitas-das-telas.md`) | Raycast, «é bom». Saiu do SKILL.md para caber no teto: é só do tema escuro e nenhum ensaio a testou (degradê a 137° `#111214` → `#0c0d0f`, borda branca a 6 %, realce interno de 1 px a 10 %) |
-| Moldura de linhas finas | Attio, «é bom» (linhas de 1 px de ponta a ponta) |
+| As áreas de trabalho em quadros sobre o fundo tingido, raio de 12–16 px, intervalo de 16–24 px | A1, de duas vencedoras: C6·D, dois quadros de raio 14–16 px com 20 px de intervalo e de margem sobre `#f4f4f1`; C1·D, as colunas em `.column` de raio 12 px com 12 px de intervalo. Substitui a **moldura de linhas finas** (Attio, «é bom», um só produto), que nenhuma das vencedoras usa; a V2 das Despesas seguiu-a (duas metades encostadas por uma linha) e perdeu |
 | Partes pela cor do fundo | Padrão «capítulos pela cor do fundo», 4/5, «é bom» |
 
 ## Seção 4 · Letra
@@ -60,7 +70,7 @@ movimento reduzido e o texto corrido a ≥ 4,5:1 continuam a valer.
 | Regra | Origem |
 |---|---|
 | Vazios de propósito, em volta | Padrão de 5/5, «é bom» |
-| Nenhuma coluna que cresce sozinha | F6, C3: «colunas verticais imensas… grande parte da tela ficava vazia» |
+| Nenhuma coluna que cresce sozinha | F6, C3: «colunas verticais imensas… grande parte da tela ficava vazia». A exceção da lista ao lado do detalhe, que rola por dentro: A1, é o centro da tela de aprovação da C6·D, e a regra lida à letra proibia-a |
 | Resumo de 3 a 5 linhas e «ver tudo» | Versão anterior («3 a 5 linhas é o nosso ponto de partida, a calibrar»); F6, C2: os cartões grandes com «informação espalhada» |
 | Cartões vizinhos da mesma altura | F6, C2: esticar o cartão «é melhor que deixar desorganizado» (regra antiga que ficou) |
 | A lateral que acompanha o scroll, sem roubar largura nem deixar vazio | F6, C2:10 (a ficha em 1.º): «uma barra lateral que acompanha o scroll, as informações que fazem sentido juntam. Muito bom»; C1:20 e C1:26, «a barra lateral… é muito boa», «é boa, bem feita». As condições vêm das queixas da lateral nos sites (C4, C5, C7) |
@@ -75,6 +85,8 @@ movimento reduzido e o texto corrido a ≥ 4,5:1 continuam a valer.
 |---|---|
 | O cartão do nome, uma coisa em destaque perto do nome, editar encaixado | F6, C2:10: «puxando o card onde está a trabalhar mais para o centro e encaixando melhor o botão de editar»; C1: «falha no cabeçalho» |
 | Pendências com ícone por tipo | F6, C2: «falta ícones diferentes» (regra antiga que ficou) |
+| Numa tela de trabalho, o cabeçalho fino e os números por cima do que contam | A1, das duas vencedoras: C6·D com a marca, a data e quem usa, e «17 faltam decidir» no topo da lista; C1·D com o total no cabeçalho do quadro. A V2 das Despesas, com o cabeçalho alto e cheio (os 3 números, o aviso e a pista), aplicava a regra da ficha à tela de trabalho |
+| A pista pequena e em cinza, junto do que o teclado percorre, longe dos números; o «Atalhos (?)» no fim dela | A1: C6·D põe-na por baixo da lista, à esquerda, com «todos os atalhos (?)» no fim; C1·D e a V2 do Kanban, no cabeçalho, à direita. A pista por baixo da lista vem das palavras do dono na V2 das Despesas, onde ela competia com os números no cabeçalho |
 | Uma pista curta de 3 a 5 teclas, que começa por «↓ para entrar», nunca o Tab | F6, C1: «esqueceu de colocar a indicação do TAB» (pedia saber como começar). F7, C1·C, l. 18: «O unico problema foi aquele tanto de teclas de atalho» e «o TAB é um pessimo botao para entrar no modo seleçao, pois ele é a tecla padrao para o chrome». F7, C6·D (5,00) mostra uma legenda curta de 5 teclas. Dono, P3: «as setas («↓ para entrar»), nunca o Tab». A regra antiga («Tab para entrar no quadro» e a legenda com todas as teclas) saiu |
 | Um botão «Atalhos (?)» que abre o mapa num diálogo | F7, C1·B, l. 15: «Gostei muito do botao dos atalhos»; C1·C, l. 18, e C1·D, l. 21: «se tivesse o mapa de atalhos do B estava perfeito». F7, C6·D: o link «todos os atalhos (?)» |
 | Letras de inicial nas ações | F7, C3·B (o painel em 1.º), l. 29: «Os atalhos foram bons, o atalho A ficou otimo»; C6·D (5,00), atalhos de uma letra (A, R, E, Z) |
@@ -94,7 +106,8 @@ movimento reduzido e o texto corrido a ≥ 4,5:1 continuam a valer.
 | Mover cartão anima | F6, C3: «animação nas colunas, que valorizo muito» (regra antiga que ficou). Ler como mover o cartão é inferência |
 | Anima-se `transform` e `opacity`, a cor só no estado | A `cuidando-da-acessibilidade` §5, com a cor do hover (padrão de 5/5, «é bom») |
 | Um só caminho no celular | Attio, «é bom» |
-| Separadores em pílula | Headspace, «é bom» (ativo carvão, os outros creme, 44–48 px) |
+| Separadores em pílula, só para as colunas do quadro | Headspace, «é bom» (ativo carvão, os outros creme, 44–48 px); o C1·D usa-os a 390 px para trocar de coluna. O «só para as colunas»: A1, os filtros da fila da C6·D são um segmentado claro em todas as larguras, e a V2 das Despesas, com pílulas de ativo escuro no computador, perdeu. Dono, P2: «o selecionado deixa de ser uma faixa preta» |
+| A ação principal à vista sem rolar (na captura) | A1: na V2 das Despesas os botões de decisão rolavam com o detalhe e sumiam; a regra antiga só mandava ver a pista |
 | A página não rola de lado; a tabela rola no bloco | Remissão à `cuidando-da-acessibilidade` §4 |
 | A passagem de acabamento na captura: um elemento por baixo de outro, texto mal encaixado, um bloco sozinho | Quatro queixas da F7 em casos diferentes: C3·B, l. 29, «o texto fica mal encaixado» no cartão de boas-vindas; C3·C, Acabamento 2, l. 32, «A aba Atividade recente ficou abandonada sozinha na tela»; C4·A, l. 52, «a seta amarela na direta está por baixo da imagem»; C4·D, l. 60, «Falta um pequeno polimento». As versões desta skill nunca tiveram 5 em Acabamento na F7 |
 
@@ -106,7 +119,13 @@ produto, e o corte pagou as regras novas dentro do teto de ~1.500 palavras.
 | Receita | Origem |
 |---|---|
 | A lateral de detalhe por grupos, o «Mover para» em botões com o ícone do estado | F7, C1·C, l. 18: «A barra lateral ficou muito boa»; C1·D, l. 21: «a barra lateral de C». F6, C1:20 e C1:26, «a barra lateral… é muito boa». Estava na versão anterior da skill, antes do corte de tamanho |
-| A gaveta: o cabeçalho com fundo próprio, o título a 600–650, o «Mover para» primeiro e em pílulas compactas, os grupos em frase a 600–650 | V1 (2026-12-02), o dono: «A barra lateral do kaban novo não ficou muito boa, a que tinha ficado boa nao foi a do vencedor, foi a de outro». A gaveta da F7 C1·C, comparada lado a lado com a do Kanban novo da V1, que tinha os estados numa lista alta no fundo, o título a peso médio e os grupos em maiúsculas cinzentas |
+| A gaveta (o quadro com gaveta): o cabeçalho com fundo próprio, o título a 600–650, o «Mover para» primeiro e em pílulas compactas, os grupos em frase a 600–650 | V1 (2026-12-02), o dono: «A barra lateral do kaban novo não ficou muito boa, a que tinha ficado boa nao foi a do vencedor, foi a de outro». A gaveta da F7 C1·C, comparada lado a lado com a do Kanban novo da V1, que tinha os estados numa lista alta no fundo, o título a peso médio e os grupos em maiúsculas cinzentas |
+| O quadro com gaveta: o nome, e as colunas como quadros sobre o fundo | A1, e o «sim» do dono às duas receitas. As colunas já eram quadros no C1·D, no C1·C e na V2; a gaveta fica como estava |
+| A lista com detalhe: a tela parada, dois quadros que rolam por dentro, o número da fila no topo da lista, os filtros em segmentado claro, o aviso com «Desfazer» | A1, e o «sim» do dono às duas receitas. De uma só página: a vencedora das Despesas da F7 (C6·D, 5,00, l. 47: «Perfeito») |
+| A decisão num pé fixo, a principal à direita; a pista por baixo da lista | As palavras do dono na V2 das Despesas, conferidas na A1: na V2, a 1440 px, os botões rolavam com o detalhe e sumiam (`despesas-v2/index.html:274` e `:305`) |
+| O cabeçalho do detalhe sem faixa; a categoria como título, com o valor à direita; o corpo em duas colunas | **De um só exemplo**, a C6·D (`.d-grade`, a coluna da prova com 280 px). A1, onde a V2 das Despesas tinha uma faixa cinzenta alta, a descrição inteira em 3 linhas e uma coluna só. Dono (2026-12-02): entram marcados assim, e saem se o ensaio do C6 mostrar que estragam |
+| Os 4 tons dos avatares | Ver a seção 2 acima (os avatares de cor cheia) |
+| Os pormenores: o carvão e o quase branco do texto, as teclas desenhadas como objetos, os véus e o botão claro do tema escuro | Saíram do SKILL.md na A1 para pagar as regras novas, sem mudar de texto. A origem de cada um fica nas linhas acima («Texto nunca preto puro», «Teclas desenhadas como objetos», «Escada de cinzas», «Botão principal claro no escuro») |
 | Os 4 estados de cada bloco | A régua da Vercel da F7 acusa a falta dos estados vazio e de erro nas 8 páginas do Kanban e do painel; a `cuidando-da-acessibilidade` §11 também os pede. Estava na versão anterior |
 | Nenhum cartão abandonado sozinho | F7, C3·C, l. 32: «era somente ter colocado ela horizontalmente ou ter a colocado de outra forma»; F6, C3, as colunas que deixam a tela vazia |
 | A luz de cima | Ver a seção 3 acima |
