@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 324 170" width="324" height="170" fill="none" stroke="#1b2238" stroke-linecap="round" stroke-linejoin="round" font-family="Source Sans 3, sans-serif">
+  <!-- O cardápio: cada skill é um prato, com o nome e um resumo de uma linha. O agente lê só isto, em todo pedido. -->
+  <rect x="14" y="8" width="218" height="154" rx="8" stroke-width="1.2"/>
+  <text x="123" y="26" font-size="10" font-weight="600" text-anchor="middle" fill="#1b2238" stroke="none">Cardápio de skills</text>
+  <path d="M30 33 H216" stroke-width="0.8"/>
+  <text x="26" y="48" font-size="8.5" font-weight="600" fill="#1b2238" stroke="none">git-e-commits</text>
+  <text x="26" y="58" font-size="7.5" font-weight="300" fill="#1b2238" stroke="none">como guardar o trabalho, com o porquê</text>
+  <text x="26" y="78" font-size="8.5" font-weight="600" fill="#1b2238" stroke="none">testes-e-provas</text>
+  <text x="26" y="88" font-size="7.5" font-weight="300" fill="#1b2238" stroke="none">como provar que o trabalho funciona</text>
+  <text x="26" y="108" font-size="8.5" font-weight="600" fill="#1b2238" stroke="none">desenhando-telas</text>
+  <text x="26" y="118" font-size="7.5" font-weight="300" fill="#1b2238" stroke="none">como desenhar telas de sistema</text>
+  <text x="26" y="138" font-size="8.5" font-weight="600" fill="#1b2238" stroke="none">passando-o-trabalho</text>
+  <text x="26" y="148" font-size="7.5" font-weight="300" fill="#1b2238" stroke="none">como deixar o trabalho para amanhã</text>
+  <!-- O agente, à direita, pede só o prato de que o assunto precisa: a seta aponta para uma linha e a folha mostra que o resto abre ali. -->
+  <path d="M278 8 V16 M272 8 H284" stroke-width="1.2"/>
+  <rect x="252" y="16" width="52" height="40" rx="10" stroke-width="1.2"/>
+  <circle cx="268" cy="32" r="5" stroke-width="0.8"/>
+  <circle cx="288" cy="32" r="5" stroke-width="0.8"/>
+  <path d="M266 46 H290" stroke-width="0.8"/>
+  <path d="M278 56 V84 M272 76 L278 84 L284 76" stroke-width="1.2"/>
+  <path d="M252 92 H304 V150 H252 Z" stroke-width="0.8"/>
+  <path d="M260 102 H296 M260 112 H296 M260 122 H284 M260 132 H290" stroke-width="0.8"/>
+  <path d="M232 52 C242 52 246 94 252 94" stroke-width="0.8" stroke-dasharray="3 3"/>
+</svg>

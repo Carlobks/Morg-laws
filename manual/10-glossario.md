@@ -19,6 +19,7 @@ Cada termo numa frase, em ordem alfabética, com a parte do manual que o explica
 - **contexto**: tudo o que o agente tem diante de si numa conversa: a sua mensagem, o que ele leu e o que já se disse; ocupa a janela (ver o P10).
 - **desvio**: um ponto em que o resultado não bateu com o que o pedido mandava; é registrado no relatório, e não resolvido por conta própria (ver o P11).
 - **diff**: a lista exata do que mudou entre duas versões de um arquivo (ver o P22).
+- **ERP**: um sistema que cobre todas as partes da empresa; o do autor, o Argos, é o que aparece neste livro.
 - **fonte**: o lugar de onde vem uma afirmação, com a data em que foi lida e o que ela sustenta; as fontes do Morg-laws ficam no `FONTES.md` (parte 07).
 - **fragmento do changelog**: um arquivo pequeno, um por mudança, em vez de um arquivo único de histórico que colide quando várias sessões escrevem (ver o P19).
 - **git**: o programa que guarda cada versão do trabalho em commits: dá para ver o que o agente mudou, voltar atrás e não perder nada (parte 00 e P19).

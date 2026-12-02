@@ -11,12 +11,12 @@ prefacio: Cenora
 prefacio: The Legend of Zelda
 prefacio: tediosas
 prefacio: ganharam vida
-prefacio: projeto no drive
+prefacio: Bill Gates
 prefacio: só batendo papo
-prefacio: Competente o Suficiente
+prefacio: que eu o apelidei como Argos
 introducao: só batendo papo
 introducao: E eu, de início, estava.
-introducao: Me sinto um mentalista
+introducao: Sinto-me um mentalista
 introducao: descrevê-la em palavras
 introducao: botão de exportar para Excel
 introducao: estava impecável
@@ -42,7 +42,6 @@ cap-02-as-ferramentas-e-as-palavras: sabe que é Linux
 cap-02-as-ferramentas-e-as-palavras: foi simples
 cap-02-as-ferramentas-e-as-palavras: botão Salvar
 cap-02-as-ferramentas-e-as-palavras: nome e o e-mail
-cap-02-as-ferramentas-e-as-palavras: onde o Morg-laws mora
 cap-02-as-ferramentas-e-as-palavras: como um diário
 cap-02-as-ferramentas-e-as-palavras: corrige o botão Salvar
 cap-02-as-ferramentas-e-as-palavras: ao lado da principal
