@@ -64,3 +64,10 @@ cap-04-cada-regra-nasceu-de-um-erro: Parecer certo não é prova
 cap-04-cada-regra-nasceu-de-um-erro: cicatriz
 cap-04-cada-regra-nasceu-de-um-erro: vai melhorando
 cap-04-cada-regra-nasceu-de-um-erro: conhecimento de causa
+cap-05-texto-vira-barreira: modo automático
+cap-05-texto-vira-barreira: eu não tinha que pedir
+cap-05-texto-vira-barreira: ensaio de push
+cap-05-texto-vira-barreira: três camadas
+cap-05-texto-vira-barreira: só encolhe
+cap-05-texto-vira-barreira: Boa sorte
+cap-05-texto-vira-barreira: tudo que quebro posso consertar

@@ -55,6 +55,7 @@ TETOS_POR_PARTE = {  # palavras da prosa (fora de blocos de código) por parte; 
     "manual/cap-02-as-ferramentas-e-as-palavras.md": 1600,  # ≈ 5 pp. (as 1300 do Cap. 1 são 4 pp.)
     "manual/cap-03-o-que-o-agente-nao-sabe.md": 1600,  # ≈ 5 pp., o mesmo critério do Cap. 2
     "manual/cap-04-cada-regra-nasceu-de-um-erro.md": 1600,  # ≈ 5 pp., o mesmo critério do Cap. 2
+    "manual/cap-05-texto-vira-barreira.md": 1925,  # ≈ 6 pp., o precedente do Cap. 2 (≈ 321 palavras por página)
     "manual/cap-06-os-passos-do-agente.md": 1300,  # ≈ 4 pp.; cada outro capítulo novo acrescenta o seu teto quando nasce
     "manual/02-preparar-o-computador.md": 2650, "manual/03-instalar.md": 3465, "manual/04-pedir.md": 2812, "manual/05-sessoes.md": 5424,
     "manual/06-o-ciclo-de-uma-mudanca.md": 3465, "manual/07-as-regras.md": 2000,

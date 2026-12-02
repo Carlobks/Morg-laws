@@ -9,3 +9,5 @@ Matt Pocock
 Christopher Alexander
 Clóvis de Barros
 Bill Gates
+Jason Lemkin
+Don Norman

@@ -16,7 +16,7 @@
   "06-o-ciclo-de-uma-mudanca", "07-as-regras", "08-como-se-garante", "09-quando-da-errado", "10-glossario", "11-pedidos-prontos", "12-como-este-manual-foi-feito")
 
 // O livro novo, na ordem do mapa: os capítulos e as peças já escritos (o verificador confere-os com o git e só neles vale N1 a N7).
-#let capitulos-novos = ("cap-01-o-morg-laws", "cap-02-as-ferramentas-e-as-palavras", "cap-03-o-que-o-agente-nao-sabe", "cap-04-cada-regra-nasceu-de-um-erro")
+#let capitulos-novos = ("cap-01-o-morg-laws", "cap-02-as-ferramentas-e-as-palavras", "cap-03-o-que-o-agente-nao-sabe", "cap-04-cada-regra-nasceu-de-um-erro", "cap-05-texto-vira-barreira")
 #let pecas-novas = ("prefacio", "como-ler", "introducao", "referencias")
 
 // A parte de cada capítulo (pelo número) e o título-pergunta de cada parte; cada sessão acrescenta a arte das suas partes.

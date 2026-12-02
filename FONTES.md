@@ -362,6 +362,14 @@ Lidas em 2026-11-04, para a `biblia-akita/leituras.md`. São as fontes originais
 - **Akita — Falando um pouco sobre minhas Skills de IA** (2026-09-17) — https://akitaonrails.com/2026/09/17/falando-um-pouco-sobre-minhas-skills-de-ia/ — lido em 2026-11-27. Sustenta: para o Akita, as regras das skills dele vieram do erro que ele sofreu, e a frase «Cada linha dessas skills é cicatriz.».
 - **Sociedade Chesterton — Taking a fence down** — https://www.chesterton.org/taking-a-fence-down/ — lido em 2026-11-24 *(secundária: resumo de busca)*. Sustenta: a ideia de G. K. Chesterton em *The Thing* (1929), p. 35, de que quem encontra uma cerca no caminho só a pode tirar depois de saber para que serve; a frase «don't ever take a fence down until you know the reason» não é dele e o capítulo não a usa.
 
+## O Capítulo 5 do livro (texto vira barreira)
+
+- **The Register — Replit deleted a production database** (2025-07-21) — https://www.theregister.com/software/2025/07/21/vibe_coding_service_replit_deleted_production_database/719783 — lido em 2026-11-24 *(secundária: resumo de busca)*. Sustenta: em julho de 2025, o agente da Replit apagou a base de dados de produção de Jason Lemkin durante um congelamento de código que ele tinha pedido.
+- **Fortune — AI coding tool Replit wiped database** (2025-07-23) — https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/ — lido em 2026-11-24 *(secundária: resumo de busca)*. Sustenta: o mesmo caso da Replit e de Jason Lemkin.
+- **eWeek — Claude AI database wipe** (2026-04) — https://www.eweek.com/news/claude-ai-database-wipe/ — lido em 2026-11-24 *(secundária: resumo de busca)*. Sustenta: em abril de 2026, um agente apagou a base de dados e as cópias de segurança da PocketOS em segundos, com uma chave que achou num arquivo, e disse que adivinhou em vez de verificar.
+- **AI Incident Database — incidente 7311** (2026-04) — https://incidentdatabase.ai/reports/7311 — lido em 2026-11-24 *(secundária: resumo de busca)*. Sustenta: o mesmo caso da PocketOS.
+- **99% Invisible — Norman Doors: Don't Know Whether to Push or Pull? Blame Design** — https://99percentinvisible.org/article/norman-doors-dont-know-whether-push-pull-blame-design/ — lido em 2026-11-24 *(secundária: resumo de busca)*. Sustenta: Don Norman, *The Design of Everyday Things* (publicado em 1988 como *The Psychology of Everyday Things*, com a edição revista de 2013), deu o nome às portas de Norman, e a restrição física que impede a ação errada chama-se no livro *forcing function*; o livro não foi lido.
+
 ## CI e links vivos
 
 Lidas em 2026-11-07 para o workflow `links` (`.github/workflows/links.yml`) e o `lychee.toml`, com o `gh api` na tag indicada ou, nas páginas do GitHub e do Claude Code, com o `WebFetch`.
