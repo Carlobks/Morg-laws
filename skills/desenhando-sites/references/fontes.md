@@ -8,7 +8,9 @@ Três origens, nesta ordem de peso:
   são as faixas medidas pelas duas leituras.
 - **Os julgamentos às cegas do dono:** os da F6 (2026-11-19; C4 o site da empresa, C5 o da psicóloga, C7 o da escola
   de música; o número depois dos dois pontos é a linha do julgamento) e, uma vez, o da psicóloga anterior à F6. O dono
-  ordenou quatro versões de cada caso sem saber qual era qual, e comentou.
+  ordenou quatro versões de cada caso sem saber qual era qual, e comentou. Na F7 (2026-12-02) deu notas às cegas e
+  comentou (C4 o site da empresa, C7 a escola de música; a letra depois do caso, C4·B, é a versão, e «l.» a linha das
+  notas dele); três análises a frio juntaram as queixas num plano, e o dono decidiu os pontos em aberto no mesmo dia.
 - **A versão anterior e as skills de fora** que ela destilou (em [`FONTES.md`](https://github.com/Carlobks/Morg-laws/blob/main/FONTES.md), «Ensaios de design»): só quando a regra
   não choca com as duas acima. Cada linha diz quando é o caso.
 
@@ -20,7 +22,9 @@ anterior que não respondia a uma queixa.
 - **Acima da `cuidando-da-acessibilidade`:** o cinza da continuação do título (~3,7:1), as entradas de 500–700 ms, a
   troca de fundo por capítulos e a frase que se acende ficam como medidos. A versão com o movimento reduzido e o texto
   corrido a ≥ 4,5:1 continuam a valer.
-- **A lateral fixa nos sites continua proibida**, como se decidiu a 19-11, sem botão flutuante no lugar.
+- **A lateral fixa nos sites continua proibida**, como se decidiu a 19-11, sem botão flutuante no lugar. A 2026-12-02
+  o dono confirmou (P4): apesar do elogio na F7, C4·B, l. 55 («Foi a primeira vez que a o balao flutuante que acompanha
+  o scroll ficou bom»), o balão fica proibido como está.
 
 ## Seção 2 · Letra
 
@@ -77,9 +81,13 @@ anterior que não respondia a uma queixa.
 | Animações que aparecem com o tempo, não rápidas | F6, C4: «vão aparecendo com tempo» e «as animações de D são demasiado rápidas» |
 | Entradas de 500–700 ms, 0–20 px | Padrão «Entradas curtas ao rolar», 5/5, «é bom»: «opacidade (e às vezes 2–20 px de subida)»; Headspace 500 ms só por opacidade, Pitch 600 ms e 20 px, Mercury 670 ms |
 | Disparo com 10–20 % à vista, `IntersectionObserver`, uma vez, sem JavaScript tudo visível | Fonte de fora: `ui-animation` (em [`FONTES.md`](https://github.com/Carlobks/Morg-laws/blob/main/FONTES.md)), receita da versão anterior testada nos ensaios; protege a queixa do conteúdo que não aparece |
+| Pelo menos dois tipos de entrada ao longo da página | F7, C4·B, l. 55: «Faltou tentar animacoes diferentes, ao descer o site tenho muito do igual» e «Sinto que ficou meio sem graça»; F6, C4: as animações que «vão aparecendo com tempo». Os tipos (crescer de 0,96, máscara, números que contam) são exemplos da análise a frio 1 |
+| Um momento marcante, uma vez só, na oferta principal | F7, C7·D, l. 71: «A animaçcao de entrada da primeira aula gratis ficou incrivel. Chama muito bem a atencao e ficou lindo»; F6, C5:10, a capa que se abre «como fosse um portão». Três análises a frio concordaram, e entrou no plano juntado que o dono aceitou |
+| Cada efeito com a versão de movimento reduzido | A `cuidando-da-acessibilidade` §5; vale também para o momento marcante |
 | Uma curva da casa, que trava no fim | Entra pela marca «Entradas curtas ao rolar» («com uma curva que trava no fim»). Quatro de 5 arrancam depressa (Raycast `(.23,1,.32,1)`, Attio, Mercury, Headspace `(.32,.94,.6,1)`); o Pitch arranca devagar, `(.6,0,.05,1)` em 600 ms |
 | A frase que se acende ao rolar | Pitch, «é bom» (20–21 palavras, `filter` e `opacity`, 200 ms cada) |
 | Hover só de cor, que pousa | Padrão de 5/5, «é bom»; Headspace, «hover que pousa», `#0061ef` → `#0040ea` em 150 ms |
 | Anima-se `transform` e `opacity`, a cor e o `filter` só no estado | A `cuidando-da-acessibilidade` §5, com as escolhas do dono acima (a troca de capítulo e a frase que se acende) |
 | Rodapé em cartão sobre a marca gigante | Pitch, «é bom» |
+| A passagem de acabamento na captura: um elemento por baixo de outro, texto mal encaixado, um bloco sozinho | Quatro queixas da F7 em casos diferentes: C4·A, l. 52, «a seta amarela na direta está por baixo da imagem»; C4·D, l. 60, «Falta um pequeno polimento»; C3·B, l. 29, «o texto fica mal encaixado»; C3·C, l. 32, «ficou abandonada sozinha na tela». As versões desta skill levaram 4 em Acabamento nos dois sites da F7, nunca 5 |
 | O plano confrontado com o pedido | Fonte de fora: `frontend-design` (em [`FONTES.md`](https://github.com/Carlobks/Morg-laws/blob/main/FONTES.md)), o padrão que serviria a qualquer cliente |

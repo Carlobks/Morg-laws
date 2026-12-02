@@ -65,7 +65,7 @@ Escreva um plano curto:
   dos links. Texto desalinhado no cabeçalho foi a queixa que quase derrubou o site mais bonito do ensaio.
 - **Dois botões, duas formas:** a ação principal e a secundária se distinguem pela forma (um retângulo de cor e uma
   pílula com borda), não só pela cor.
-- **Favicon sempre.** O dono repara, e só uma página em cada quatro o tinha, nos dois sites do ensaio.
+- **Favicon sempre:** o dono repara.
 
 ## 5. Espaço e estrutura
 
@@ -90,9 +90,14 @@ Escreva um plano curto:
 
 O dono valoriza animações que vão aparecendo com o tempo, e condenou as rápidas demais.
 
-- **Entradas curtas ao rolar:** opacidade e uma subida de 0 a 20 px, em 500 a 700 ms, uma vez só, disparadas com 10 a
-  20 % do bloco à vista (um `IntersectionObserver`, nunca um evento de scroll). Em cascata pela importância: o título,
-  depois o apoio, depois o detalhe.
+- **Entradas curtas ao rolar:** em 500 a 700 ms, uma vez só, disparadas com 10 a 20 % do bloco à vista (um
+  `IntersectionObserver`, nunca um evento de scroll). Em cascata pela importância: o título, depois o apoio, depois o
+  detalhe.
+- **Pelo menos dois tipos de entrada ao longo da página**, e não o mesmo efeito em todos os capítulos: alterne entre
+  subir de 0 a 20 px com opacidade, crescer de 0,96, revelar com máscara (`clip-path`) e números que contam.
+- **Um momento marcante, uma vez só, na oferta principal** (a primeira aula grátis, o plano recomendado, a chamada
+  final): uma entrada própria, mais demorada e mais visível que as outras, que leva o olho à ação.
+- **Cada efeito, o marcante incluído, tem a versão com `prefers-reduced-motion`:** aparece no lugar, só com opacidade.
 - **Uma curva da casa**, que trava no fim (`cubic-bezier(0.23, 1, 0.32, 1)` ou parecida), para entradas, cabeçalho e
   trocas.
 - **A frase que se acende ao rolar:** uma frase grande (a promessa, a citação) em que as palavras passam de apagadas a
@@ -114,17 +119,10 @@ links num cartão por cima dela. Fecha a página com a marca, sem uma lista cinz
    essa parte não foi escolhida.
 2. Monte os capítulos e a capa; o movimento entra depois de o conteúdo estar certo sem ele.
 3. **Capture a 1440 e a 390 px** e role até o fim e de volta: cada bloco surge uma vez? Algum capítulo deixa meia tela
-   vazia? O cabeçalho se veste ao descer?
-4. **Passe a `cuidando-da-acessibilidade`** e diga o que não se verificou.
+   vazia? O cabeçalho se veste ao descer? As entradas variam, e o momento marcante aparece uma vez?
+4. **Passe o acabamento na mesma captura** e procure três defeitos: um elemento por baixo de outro (setas, selos,
+   cartões flutuantes), texto mal encaixado num cartão (palavra sozinha na linha, texto a bater na borda) e um bloco
+   sozinho numa linha, com vazio ao lado. Corrija antes de entregar.
+5. **Passe a `cuidando-da-acessibilidade`** e diga o que não se verificou.
 
 **O manual de marca do cliente vence** onde divergir; diga a divergência no relatório.
-
-## 10. Lista de verificação
-
-- [ ] Títulos a 700, apertados a cerca de −3 %, linha 1,0–1,2; texto de linha 1,5–1,6, nunca preto puro?
-- [ ] Uma só cor saturada na ação, cor em superfícies grandes, capítulos pela cor do fundo, quase sem sombras?
-- [ ] O produto verdadeiro na capa? Cabeçalho alinhado, que se veste ao descer? Dois botões, duas formas? Favicon?
-- [ ] Nenhum objeto lateral fixo? Vazios só em volta, nunca dentro da grade? No celular, um só caminho?
-- [ ] Preços com o recomendado acima e aceso? Página de compra sem menu?
-- [ ] Entradas de 500–700 ms com 0–20 px, uma vez só? Uma frase que se acende? Hover só de cor em 120–300 ms?
-- [ ] A `cuidando-da-acessibilidade` passou?
