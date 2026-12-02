@@ -57,7 +57,7 @@ do Morg-laws.
 | `text-wrap: balance` | nos títulos | Vercel | 2026-11-17 | 6 de 10 |
 | `theme-color` | com a cor do fundo | Vercel | 2026-11-17 | 6 de 10 (as 6 telas de sistema) |
 | Estados vazio e de erro | previstos | Vercel | 2026-11-17 | 4 de 10 (pela leitura do código) |
-| Hover não é affordance | a tabela da seção 10 | a `desenhando-telas` do Morg-laws | — | — |
+| Hover não é affordance | a seção 10 | a `desenhando-telas` do Morg-laws | — | — |
 | Duas cores de identidade da mesma família | evitar na mesma tela | regra do projeto de origem, sem fonte oficial | — | — |
 
 ## O que a régua dos ensaios mediu e o que não mediu
@@ -73,6 +73,60 @@ do Morg-laws.
   exemplo (falhou em 2 de 2 onde se aplicava), porque são acabamento de texto e não barram ninguém; e a regra de subir o
   contraste no `:hover`, no `:active` e no foco, porque a régua não mediu esses estados (está em «Não medido» da
   skill).
+
+## Os detalhes e as histórias por trás das regras
+
+Estavam no SKILL.md até 2026-12-02 e passaram para cá para ele caber em ~1.500 palavras. Nenhuma regra saiu: lá
+ficou a regra com o número, aqui fica o exemplo, o caso e a história. A numeração é a das seções do SKILL.md.
+
+**1. Alvos.** Nos ensaios, 9 de 10 páginas tinham alvos abaixo de 44 px no celular, e todas pareciam ter botões
+normais: por isso se mede a caixa renderizada. Os que mais falharam foram as abas de coluna, os botões de ação dentro
+de cartões e de linhas, os atalhos, o logotipo como link, os links de telefone e os botões só de ícone (copiar,
+favoritar, fixar). As duas réguas divergem: um botão de 20 px com folga em volta falha na Vercel e passa na WCAG.
+
+**2. Contraste.** Em 9 de 10 páginas, códigos, datas, rótulos e legendas de 11 a 13 px estavam em cinzas entre 3,2:1 e
+4,4:1. Um cinza abaixo do limite não é hierarquia: é texto que uma parte das pessoas não lê. Um relatório que não diz
+o método (WCAG 2 ou APCA) não se confere, porque os números não são os mesmos. O título que passa no limite do texto
+grande não vira falha só por estar ao lado de um texto pequeno da mesma cor que falha.
+
+**3. Cor.** Um ponto verde e um vermelho sem nada ao lado falham. Para separar estado de identidade, a pergunta de um
+segundo: uma pessoa daltônica precisa desta cor para saber se é bom ou ruim? Então é estado. Duas cores de identidade
+da mesma família (dois verdes, dois azuis) confundem quem vê pouco a diferença de matiz.
+
+**4. Letra.** Numa WebView sem configuração de letra (widgets, apps embutidas) o `1rem` é sempre 16 px e a escala do
+sistema chega por outro caminho: por isso ali o `px` é aceitável, como decisão escrita do projeto.
+
+**5. Movimento.** Duas das 10 páginas tinham várias animações infinitas sem nenhum controle, e metade animava
+propriedades de layout: o acordeão das perguntas abrindo pela altura e o link de pular surgindo pelo `top`. O acordeão
+pode abrir direto, com o conteúdo entrando só com opacidade.
+
+**5. Quem decide o movimento reduzido: a história e os custos.** A preferência do sistema é o que a pessoa já
+escolheu, sem pedir nada a ela, mas pode estar ligada por outra razão. Num projeto real, o sistema operacional do
+próprio dono tinha os efeitos de animação desligados por velocidade; o navegador leu isso como movimento reduzido, e a
+animação de uma comemoração aparecia parada para ele. O teste de tela não pegou, porque a ferramenta de teste roda sem
+preferência por padrão. Aquele projeto passou a ter um interruptor seu
+([regras e incidentes do projeto, regra 27](https://github.com/Carlobks/Morg-laws/blob/main/projetos/erp-de-servicos/regras-e-incidentes.md#telas-e-design)).
+O interruptor exige que a pessoa o ache; começar pelo valor da preferência do sistema poupa esse trabalho a quem
+precisa, mas traz de volta o custo do primeiro lado até a pessoa achar o interruptor, e o projeto de origem preferiu
+não começar por ela.
+
+**7. Teclado.** As páginas preferidas acertaram o básico sozinhas (foco visível em tudo, nada tapado, tudo
+alcançável). Entre elas estava uma janela com `aria-modal="true"` em que o Tab saía para a página de trás. Os 4 sites
+dos ensaios tinham cabeçalho fixo, links para as seções e nenhum `scroll-margin-top`: o título da seção ficava debaixo
+do cabeçalho.
+
+**8. Formulários.** Desligar o `autocomplete` do único campo de contato tira o preenchimento automático de quem mais
+precisa dele. A borda vermelha sozinha também falha na regra da cor como único sinal.
+
+**9. Semântica.** Metade das páginas esquecia o `aria-hidden` no logotipo, nas setas e nas ilustrações; é um atributo
+só.
+
+**11. Acabamento.** Telefones, anos, preços e horas de uma lista foram os números esquecidos no `tabular-nums`. O
+`text-wrap: balance` evita a palavra sozinha na última linha. O painel e a lista que só mostram o caminho feliz deixam
+a pessoa sem saber o que houve.
+
+**13. O relatório.** «Passou» existe para a próxima revisão não refazer o que já se conferiu. Um relatório sem «Não
+medido» diz mais do que mediu; entra ali também o estado que não se conseguiu abrir.
 
 ## As fontes
 
