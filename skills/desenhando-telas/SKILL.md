@@ -51,8 +51,8 @@ Escreva em poucas linhas, antes do código:
 ## 4. Letra
 
 - **O peso segue o tipo de texto.** O título da página e o texto corrido ficam em pesos médios (360–500), sem negrito:
-  ali a hierarquia vem do tamanho e do tom. **O nome do item numa lista ou num cartão (o título do cartão, o nome da
-  pessoa) vai a 600–650:** é ele que o olho procura. O número protagonista vai a 600–700.
+  ali a hierarquia vem do tamanho e do tom. **O nome do item numa lista, num cartão ou na gaveta (o título do cartão,
+  o nome da pessoa) vai a 600–650:** é ele que o olho procura. O número protagonista vai a 600–700.
 - **Título em duas tintas:** a frase principal no tom do texto e a continuação, no mesmo tamanho, num cinza da escada.
 - **Linha justa nos títulos, folgada no texto:** altura de linha de 0,95 a 1,2 nos títulos e de 1,35 a 1,6 no texto.
 - **Títulos levemente apertados**, mais quanto maior; perto de zero no texto corrido.

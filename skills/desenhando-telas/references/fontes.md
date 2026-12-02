@@ -106,6 +106,7 @@ produto, e o corte pagou as regras novas dentro do teto de ~1.500 palavras.
 | Receita | Origem |
 |---|---|
 | A lateral de detalhe por grupos, o «Mover para» em botões com o ícone do estado | F7, C1·C, l. 18: «A barra lateral ficou muito boa»; C1·D, l. 21: «a barra lateral de C». F6, C1:20 e C1:26, «a barra lateral… é muito boa». Estava na versão anterior da skill, antes do corte de tamanho |
+| A gaveta: o cabeçalho com fundo próprio, o título a 600–650, o «Mover para» primeiro e em pílulas compactas, os grupos em frase a 600–650 | V1 (2026-12-02), o dono: «A barra lateral do kaban novo não ficou muito boa, a que tinha ficado boa nao foi a do vencedor, foi a de outro». A gaveta da F7 C1·C, comparada lado a lado com a do Kanban novo da V1, que tinha os estados numa lista alta no fundo, o título a peso médio e os grupos em maiúsculas cinzentas |
 | Os 4 estados de cada bloco | A régua da Vercel da F7 acusa a falta dos estados vazio e de erro nas 8 páginas do Kanban e do painel; a `cuidando-da-acessibilidade` §11 também os pede. Estava na versão anterior |
 | Nenhum cartão abandonado sozinho | F7, C3·C, l. 32: «era somente ter colocado ela horizontalmente ou ter a colocado de outra forma»; F6, C3, as colunas que deixam a tela vazia |
 | A luz de cima | Ver a seção 3 acima |

@@ -4,10 +4,17 @@ O detalhe que a `desenhando-telas` aponta e não repete. A origem de cada linha 
 
 ## A lateral de detalhe, por grupos
 
-- Ao abrir um item, a lateral junta o que se decide nele em **grupos com título curto**: o estado e o responsável, as
-  pendências, as ações. Cada grupo é um bloco da escada, sem caixa a mais.
-- **O «Mover para» em botões, um por estado**, cada um com o ícone do estado e a tecla do número dele. O estado atual
-  fica marcado no tom suave do selecionado, com borda.
+- **O cabeçalho é uma faixa com fundo próprio** (um degrau da escada acima do corpo). Leva o código e o estado numa
+  linha pequena, o botão de fechar com a tecla, e **o título do item a 600–650, numa linha larga**. É o nome do item, e
+  não o título de uma página.
+- **A ação principal vem logo abaixo do cabeçalho, antes dos dados:** no quadro, o «Mover para». A seguir vem a
+  posição na coluna («Posição 1 de 15»), com «Subir» e «Descer».
+- **O «Mover para» em pílulas compactas, numa fila que quebra**, uma por estado, cada uma com o ícone do estado, e não
+  numa lista alta a toda a largura. O estado atual fica marcado no tom suave do selecionado, com borda. A tecla do
+  número diz-se numa linha por baixo.
+- Depois, os dados em **grupos com título curto, numa frase a 600–650** («Responsável e prazo», «Checklist»,
+  «Atividade»), e não em maiúsculas pequenas e cinzentas. Cada grupo é um bloco da escada, sem caixa a mais. A área
+  vai numa etiqueta, e os contadores da atividade em dois blocos lado a lado.
 - A lateral cumpre as duas condições do SKILL.md: o conteúdo principal conserva a largura, e não sobra faixa vazia ao
   lado nem embaixo.
 
