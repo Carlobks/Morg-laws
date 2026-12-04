@@ -6,13 +6,21 @@ Fazer a skill `orquestrando-sessoes` carregar sozinha (também no meio de um tra
 uma fase: uma filha por pedaço independente, o modelo de cada filha pela dificuldade, e a orquestradora que não
 executa. Plano de 6 fases aprovado pelo dono em 2026-12-04, em
 `~/.claude/plans/humming-cuddling-steele-of-247be59c-96a1-4dc5-b908-4337972aa926.md` (aba Plano). A **Fase 1 (linha
-de base) está fechada**; o passo em curso é abrir a **Fase 2** (gatilho e conteúdo da skill) numa sessão nova.
+de base) e a Fase 2 (gatilho e conteúdo da skill) estão fechadas**; o passo em curso é o push da Fase 2, com o sim do
+dono, e depois abrir a **Fase 3** (cópia instalada em dia).
 
 ## Estado verificado (2026-12-04, ramo main)
 
 - Commits da Fase 1, em ordem: `cc8f0ac` (os 6 pedidos), `8b4b367` (protocolo), `c57460c` (formas do Brasil),
   `bd42af4` (pedidos 7 a 10), `00753b8` (resultados das 20 corridas), `43ae354` (correções C1 a C7 da auditoria e
   pedido 9 refeito), `e1c352f` (9A e 9B refeitas). Nenhum com push.
+- Commits da Fase 2, em ordem: `456ee7c` (descrição e corpo), `18e2ad9` (casos de gatilho), `c7ef567` (correções C1 e
+  C2, N3 e N4) e `94b3386` (teste das seções novas e mais casos). Nenhum com push.
+- Auditoria da Fase 2: **aprovada com correções** C1 a C3, todas aplicadas (relatório em
+  `~/.morg-laws/documentos/fase2-auditoria.md`). N2 fica para a Fase 5; N1, N3, N4 e N5 aplicadas.
+- Descrição da skill: 608 caracteres, no teto de 4000 das gerais (uma versão de 721 estourou: soma 4113);
+  `trigger-eval.json` com 25 casos (16 `true`, 9 `false`). A prova «com a skill nova» (variante B) **fica para depois
+  da Fase 3**, porque as corridas usam a cópia instalada.
 - Auditoria da Fase 1: **aprovada com correções**, 7 achados (C1 a C7), todos confirmados na fonte e aplicados.
 - Números (pesquisa `pesquisas/2026-12-orquestrando-sessoes-linha-de-base.md`):
   - pedidos 1 a 6 (abertos por outra sessão): a skill carregou 12 de 12;
@@ -77,11 +85,10 @@ Todas do dono, 2026-12-04, pela recomendação:
 
 ## Próximos passos
 
-1. Abrir a **Fase 2** numa sessão nova (Opus), com a skill `orquestrando-sessoes` carregada antes e com os achados
-   da Fase 1: o gatilho (a descrição do repositório, ~600 caracteres, abre pelo momento do uso) **e** o conteúdo
-   (a mãe não executa, mesmo com a skill carregada: 6 de 8 corridas implícitas). Arquivos:
-   `skills/orquestrando-sessoes/SKILL.md`, `skills/orquestrando-sessoes/evals/trigger-eval.json` e `evals/evals.json`.
-2. Ao fechar a Fase 2: `scripts/testar.sh` verde, auditoria numa sessão nova, depois a Fase 3 (só após o push, com o
-   sim do dono).
+1. O **push da Fase 2**, com o sim do dono. Depois abrir a **Fase 3** (Sonnet): reinstalar a `orquestrando-sessoes` e
+   a `passando-o-trabalho` pelo `npx skills add Carlobks/Morg-laws -a claude-code -y` e escrever o script que acusa a
+   cópia instalada atrasada (onde ele corre, pergunta-se ao dono na Fase 3).
+2. Depois da Fase 3: correr a prova da Fase 2 que ficou pendente (variante «com a skill» dos pedidos 7 a 10, com a
+   cópia reinstalada).
 3. Antes da Fase 5: fixar a skill medida (instalar a versão do repositório anterior à Fase 2 ou declarar o «antes»
    como a descrição de 2026-11-14) e rodar pelo menos 3 repetições das corridas A de 7 a 10.
