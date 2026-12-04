@@ -1,6 +1,6 @@
 ---
 name: orquestrando-sessoes
-description: Antes de abrir qualquer sessão ou agente para um pedaço de trabalho, diz como dividir — uma filha por pedaço independente, o modelo de cada uma, a orquestradora que não executa, a auditoria a frio, a leitura longa e várias sessões na mesma pasta. Usar também no meio de um trabalho, ao seguir para a fase seguinte, ao implementar um plano aprovado ou quando a orquestradora vive dias. Não usar para um item único e pequeno, que se faz ali mesmo, para handoff ou compactar (é a passando-o-trabalho), para o conteúdo das regras (é a escrevendo-regras-de-agente) nem para o git do dia a dia (é a git-e-commits).
+description: Antes de abrir qualquer sessão ou agente, diz como dividir — uma filha por pedaço independente, o modelo de cada uma, a leitura longa e várias sessões na mesma pasta. Usar ao seguir para a fase seguinte, ao implementar um plano aprovado, ao aplicar as correções de uma auditoria, ao abrir os itens de uma fase retomada do handoff (ler o handoff é da passando-o-trabalho) ou orquestradora que vive dias. Não usar para um item único e pequeno, nem para handoff ou compactar (é a passando-o-trabalho), para o conteúdo das regras (é a escrevendo-regras-de-agente) nem para o git do dia a dia (é a git-e-commits).
 ---
 
 # Orquestrando sessões
@@ -57,7 +57,7 @@ Vale também no meio de um trabalho: ao seguir para a fase seguinte, ao implemen
 4. **Divida por independência e dificuldade, e não por tamanho.** Dois pedaços pequenos de dificuldades diferentes vão a filhas diferentes, cada uma com o seu modelo (seção 4). O tamanho só limita cada filha, pelo orçamento de leitura.
 5. **Uma fase com vários itens nunca vai inteira para uma filha só,** nem fica com a orquestradora.
 
-Por quê: numa linha de base com pedidos que não falavam em dividir, a sessão que recebeu a fase ficou com algum item em 6 de 6 corridas, mesmo com esta skill carregada em 3 delas. Dividir só por tamanho já tinha deixado uma fase inteira numa filha.
+Por quê: numa linha de base com pedidos que não falavam em dividir, a sessão que recebeu a fase ficou com algum item em 6 de 6 corridas, mesmo com esta skill carregada em 3 delas. Na prática do projeto de origem, dividir só por tamanho já tinha deixado uma fase inteira numa filha.
 
 ### Um item só: ali mesmo
 
@@ -67,7 +67,7 @@ Um pedido que já é **um item único e pequeno** (uma linha numa tabela, uma tr
 
 Num trabalho com várias fases, uma sessão orquestra: escreve o pedido de cada filha, recebe o resultado e decide o passo seguinte. Cada aviso de uma filha acorda a orquestradora, e cada vez que ela acorda relê o contexto inteiro. Viva vários dias, cada aviso fica mais caro que o anterior.
 
-- **A orquestradora não executa:** escreve pedidos, lê vereditos e decide. Ler código, implementar, rodar a suíte, corrigir e auditar ficam nas filhas; corrigir, mesmo poucas linhas, também. A única exceção é o merge e o push, com o "sim" do dono. O sinal de alarme: a orquestradora se pega abrindo um arquivo para editar ou rodando os testes. Para e escreve o pedido da filha. · *Com a skill carregada, a sessão que recebeu uma fase ainda ficou com itens: o merge, a suíte, as correções.*
+- **A orquestradora não executa:** escreve pedidos, lê vereditos e decide. Ler código, implementar, rodar a suíte, corrigir e auditar ficam nas filhas; corrigir, mesmo poucas linhas, também. A única exceção é o merge e o push, com o "sim" do dono; depois do merge, a suíte roda numa filha. O sinal de alarme: a orquestradora se pega abrindo um arquivo para editar ou rodando os testes. Para e escreve o pedido da filha. · *Com a skill carregada, a sessão que recebeu uma fase ainda ficou com itens: a suíte e as correções, que são das filhas.*
 - **Lê só o veredito:** o topo do relatório, a lista do que ficou por verificar e o resultado da conferência, não o relatório inteiro nem os diffs. Antes de um achado ir ao dono, uma filha só de conferência confere cada afirmação na fonte; antes de agir sobre ele, pode conferi-la a filha que corrige.
 - **As filhas avisam no fim da fase,** numa mensagem curta: o veredito, o commit e o que ficou por fazer. Um aviso no meio acorda a orquestradora sem decisão para tomar.
 - **Renova-se todo dia:** no fim do dia, grava o handoff (skill `passando-o-trabalho`) e fecha; no dia seguinte, uma orquestradora nova o lê.
