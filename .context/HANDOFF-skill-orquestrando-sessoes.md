@@ -6,8 +6,28 @@ Fazer a skill `orquestrando-sessoes` carregar sozinha (também no meio de um tra
 uma fase: uma filha por pedaço independente, o modelo de cada filha pela dificuldade, e a orquestradora que não
 executa. Plano de 6 fases aprovado pelo dono em 2026-12-04, em
 `~/.claude/plans/humming-cuddling-steele-of-247be59c-96a1-4dc5-b908-4337972aa926.md` (aba Plano). A **Fase 1 (linha
-de base) e a Fase 2 (gatilho e conteúdo da skill) estão fechadas**; o passo em curso é o push da Fase 2, com o sim do
-dono, e depois abrir a **Fase 3** (cópia instalada em dia).
+de base), a Fase 2 (gatilho e conteúdo da skill; no GitHub em `048b65c`) e a Fase 3 (cópia instalada em dia e a
+conferência) estão fechadas**; o passo em curso é a auditoria da Fase 3 e depois a **Fase 4** (o hook antes do
+`start_session`).
+
+## Fase 3 (fechada em 2026-12-04, Sonnet)
+
+- Commit `48b798e` (sem push): `scripts/conferir_copias_das_skills.py`, `tests/test_conferir_copias_das_skills.py`,
+  `.claude/settings.json` (hook `SessionStart --aviso`, `onFailure: continue`) e a seção «Cópias instaladas» no
+  `scripts/testar.sh`. O teste foi visto falhar antes (`FileNotFoundError` do script); `testar.sh` verde, 854
+  testes, cobertura 100 %, ruff limpo.
+- Reinstalado com o sim do dono, `--copy`: `orquestrando-sessoes` e `passando-o-trabalho` em `~/.claude/skills`
+  (`npx skills add Carlobks/Morg-laws -g -a claude-code -s … --copy -y`); e as 10 skills do Morg-laws em
+  `~/Projects/Morg-Nor/.claude/skills`, **sem commit** (`M` no git dele, mais `skills-lock.json`). `diff -r` contra
+  `skills/`: iguais nas duas pastas.
+- **Fica atrasada:** `~/.agents/skills/{orquestrando-sessoes,passando-o-trabalho}` (a loja que o Codex e outros
+  leem; o `-a claude-code` não a toca). A conferência e o hook a acusam em toda sessão aqui até o dono decidir
+  reinstalá-la (`-g -a codex`/`'*'`). O `testar.sh` só avisa (não reprova): editar `skills/` antes de reinstalar é o
+  fluxo normal.
+- O outro projeto da máquina com `.claude/skills` não tem skills do Morg-laws (o `supabase` dele é de outra origem,
+  não conta).
+- O `npx skills add` mostrou aviso Snyk MÉDIO nas duas skills (2 e 1 achados): o dono não o viu; ver
+  `skills.sh/Carlobks/Morg-laws`.
 
 ## Estado verificado (2026-12-04, ramo main)
 
@@ -85,10 +105,9 @@ Todas do dono, 2026-12-04, pela recomendação:
 
 ## Próximos passos
 
-1. O **push da Fase 2**, com o sim do dono. Depois abrir a **Fase 3** (Sonnet): reinstalar a `orquestrando-sessoes` e
-   a `passando-o-trabalho` pelo `npx skills add Carlobks/Morg-laws -a claude-code -y` e escrever o script que acusa a
-   cópia instalada atrasada (onde ele corre, pergunta-se ao dono na Fase 3).
-2. Depois da Fase 3: correr a prova da Fase 2 que ficou pendente (variante «com a skill» dos pedidos 7 a 10, com a
-   cópia reinstalada).
+1. Auditoria da Fase 3 (sessão nova) e o push de `48b798e`, com o sim do dono. Depois a **Fase 4** (Sonnet,
+   auditoria Opus): provar se um `PreToolUse` dispara em `mcp__ccd_session__start_session|…hand_off_to_session`.
+2. Agora que a cópia global está em dia: correr a prova da Fase 2 que ficou pendente (variante «com a skill» dos
+   pedidos 7 a 10). Decidir com o dono o `~/.agents/skills` e a revisão/commit das 10 skills no Morg-Nor.
 3. Antes da Fase 5: fixar a skill medida (instalar a versão do repositório anterior à Fase 2 ou declarar o «antes»
    como a descrição de 2026-11-14) e rodar pelo menos 3 repetições das corridas A de 7 a 10.
