@@ -217,7 +217,7 @@ class OrquestrandoSessoes(unittest.TestCase):
 
     def test_a_description_sem_a_leitura_longa_reprova(self):
         self.assertEqual(["a description não fala da leitura longa"],
-                         erros_da_descricao_da_leitura(self.texto.replace("uma leitura longa em partes", "uma coisa")))
+                         erros_da_descricao_da_leitura(self.texto.replace("leitura longa", "coisa")))
 
 
 if __name__ == "__main__":

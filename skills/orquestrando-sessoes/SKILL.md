@@ -1,6 +1,6 @@
 ---
 name: orquestrando-sessoes
-description: Guia como dividir trabalho entre sessões de agente — sessão nova ou sub-agente, leitura independente, uma leitura longa em partes e várias sessões na mesma pasta. Usar ao planejar trabalho em fases, abrir a fase seguinte e escolher o modelo da filha, pedir uma auditoria ou conferir o achado de outra sessão, quando a orquestradora vive dias ou várias sessões mexem no mesmo repositório. Não usar para handoff ou compactar (é a passando-o-trabalho), para o conteúdo das regras (é a escrevendo-regras-de-agente) nem para o git do dia a dia (é a git-e-commits).
+description: Antes de abrir qualquer sessão ou agente para um pedaço de trabalho, diz como dividir — uma filha por pedaço independente, o modelo de cada uma, a orquestradora que não executa, a auditoria a frio, a leitura longa e várias sessões na mesma pasta. Usar também no meio de um trabalho, ao seguir para a fase seguinte, ao implementar um plano aprovado ou quando a orquestradora vive dias. Não usar para um item único e pequeno, que se faz ali mesmo, para handoff ou compactar (é a passando-o-trabalho), para o conteúdo das regras (é a escrevendo-regras-de-agente) nem para o git do dia a dia (é a git-e-commits).
 ---
 
 # Orquestrando sessões
@@ -45,18 +45,35 @@ Por quê: o agente pode ter lido só um pedaço de um arquivo (as leituras vêm 
 ## 3. Fases: uma de cada vez, cada uma curta
 
 - **A fase seguinte só abre depois da auditoria da anterior** e das correções que ela pediu. Várias fases abertas ao mesmo tempo multiplicam as sessões vivas, e cada uma que acorda relê o contexto inteiro.
-- **Uma fase cabe numa sessão curta,** abaixo do limiar de compactação da skill `passando-o-trabalho` (~150 mil tokens). Uma fase que não cabe parte-se no plano, antes de começar, e não no meio.
+- **Cada filha cabe numa sessão curta,** abaixo do limiar de compactação da skill `passando-o-trabalho` (~150 mil tokens). O tamanho limita a filha; quem decide a divisão é a subseção abaixo.
+
+### Dividir uma fase em filhas
+
+Vale também no meio de um trabalho: ao seguir para a fase seguinte, ao implementar um plano aprovado, ao aplicar as correções de uma auditoria, ao retomar uma fase pelo handoff. Nenhum desses pedidos fala em dividir, e é neles que a divisão costuma ser esquecida.
+
+1. **Liste os pedaços da fase** antes de abrir a primeira filha.
+2. **Marque o que é independente:** um pedaço é independente quando não mexe nos arquivos de outro e não precisa do resultado de outro.
+3. **Uma filha por pedaço independente,** abertas ao mesmo tempo. Os pedaços dependentes vão em sequência, na ordem em que um precisa do outro.
+4. **Divida por independência e dificuldade, e não por tamanho.** Dois pedaços pequenos de dificuldades diferentes vão a filhas diferentes, cada uma com o seu modelo (seção 4). O tamanho só limita cada filha, pelo orçamento de leitura.
+5. **Uma fase com vários itens nunca vai inteira para uma filha só,** nem fica com a orquestradora.
+
+Por quê: numa linha de base com pedidos que não falavam em dividir, a sessão que recebeu a fase ficou com algum item em 6 de 6 corridas, mesmo com esta skill carregada em 3 delas. Dividir só por tamanho já tinha deixado uma fase inteira numa filha.
+
+### Um item só: ali mesmo
+
+Um pedido que já é **um item único e pequeno** (uma linha numa tabela, uma troca de palavra), sem uma fase em curso, se faz na própria conversa, sem filha. Uma filha custa a carga fixa de uma sessão nova (seção 4) e um aviso a mais; para uma linha, custa mais do que o trabalho. Na mesma linha de base, as duas corridas do pedido de uma linha fizeram certo ali mesmo. Se a sessão já orquestra uma fase, vale a regra da seção 4: a correção vai para uma filha.
 
 ## 4. A orquestradora magra e diária
 
 Num trabalho com várias fases, uma sessão orquestra: escreve o pedido de cada filha, recebe o resultado e decide o passo seguinte. Cada aviso de uma filha acorda a orquestradora, e cada vez que ela acorda relê o contexto inteiro. Viva vários dias, cada aviso fica mais caro que o anterior.
 
-- **Só encaminha:** ler código, implementar e auditar ficam nas filhas. A orquestradora escreve pedidos e decide.
+- **A orquestradora não executa:** escreve pedidos, lê vereditos e decide. Ler código, implementar, rodar a suíte, corrigir e auditar ficam nas filhas; corrigir, mesmo poucas linhas, também. A única exceção é o merge e o push, com o "sim" do dono. O sinal de alarme: a orquestradora se pega abrindo um arquivo para editar ou rodando os testes. Para e escreve o pedido da filha. · *Com a skill carregada, a sessão que recebeu uma fase ainda ficou com itens: o merge, a suíte, as correções.*
 - **Lê só o veredito:** o topo do relatório, a lista do que ficou por verificar e o resultado da conferência, não o relatório inteiro nem os diffs. Antes de um achado ir ao dono, uma filha só de conferência confere cada afirmação na fonte; antes de agir sobre ele, pode conferi-la a filha que corrige.
 - **As filhas avisam no fim da fase,** numa mensagem curta: o veredito, o commit e o que ficou por fazer. Um aviso no meio acorda a orquestradora sem decisão para tomar.
 - **Renova-se todo dia:** no fim do dia, grava o handoff (skill `passando-o-trabalho`) e fecha; no dia seguinte, uma orquestradora nova o lê.
 - **A filha tem um orçamento de leitura.** A carga fixa de uma sessão nova (sistema, ferramentas, lista de skills, plugins, MCP, AGENTS.md) conta primeiro: num projeto real, ~81 mil tokens antes de qualquer leitura. Mede-se no primeiro `usage` da filha ou com `/context`. Orçamento = janela do modelo da filha − carga fixa − margem para trabalhar e escrever o relatório; numa janela de 150 mil, a leitura vai até ~20–25 mil. O pedido manda ler trechos (uma seção, `grep -n`, offset e limit) e nunca "leia inteiros" os documentos grandes. Uma skill grande que a filha vai carregar entra na conta, e saídas grandes (HTML, SVG, diffs) vão para arquivo, não para a conversa. A filha confere o próprio uso depois de ler e, perto do limite, grava o relatório e para. · *Uma filha de 150 mil que nasceu com ~81 mil chegou a ~111 mil só lendo documentos inteiros, antes de escrever.*
-- **O pedido da filha** leva o objetivo, os arquivos, o que já se descartou, como se prova e o modelo, por esta tabela:
+- **O pedido da filha** leva o objetivo, os arquivos, o que já se descartou, como se prova e o modelo.
+- **O modelo por pedaço é um passo obrigatório:** todo pedaço fora da conversa leva um modelo escrito no próprio pedido, escolhido pela dificuldade daquele pedaço, e não da fase. Conferências e auditorias também levam modelo. «Por mim ou com o pequeno» ou «se der, o médio» não são escolha: escolha um. A tabela:
 
 | Tarefa da filha | Modelo |
 |---|---|
@@ -65,6 +82,14 @@ Num trabalho com várias fases, uma sessão orquestra: escreve o pedido de cada 
 | Escrever um plano, auditar a frio, segurança, bug difícil | O maior (Opus) |
 
 Os nomes entre parênteses são os do Claude Code; em outra ferramenta, use o modelo do mesmo tamanho. O modelo escolhe-se ao abrir a filha, e não no `settings.json`: um `model` fixo valeria para todas. Um modelo mais barato pode baixar a qualidade; por isso o plano e a auditoria ficam no maior. Uma segunda auditoria, em outro modelo ou em outra ferramenta, continua a valer.
+
+### Quando a ferramenta limita
+
+A ferramenta que abre as sessões pode trazer regras próprias sobre quando abrir, quantas e de que forma. Três casos:
+
+- **A regra do projeto prevalece** sobre a sugestão da ferramenta. Se o projeto escolheu só sessões (seção 1) e a ferramenta sugere um sub-agente, a filha é uma sessão.
+- **Num turno que não foi o dono quem abriu** (o aviso de uma filha, um evento), a ferramenta pode só deixar propor a sessão, e não abri-la. A orquestradora deixa a proposta com o pedido completo, o modelo incluído, e o dono a abre.
+- **Se a ferramenta limita quantas sessões abrem,** as que faltam ficam propostas, e a orquestradora diz ao dono quais esperam. Nenhuma delas volta para a orquestradora por isso.
 
 ## 5. Passar o trabalho (handoff)
 
