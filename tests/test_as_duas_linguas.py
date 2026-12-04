@@ -146,7 +146,7 @@ GEMEOS = [  # (regra, caso, arquivos para o molde Python, arquivos para o molde 
      {"a.test.ts": "const base = tmpdir()\n"}, "aprova"),
     (CAMINHOS, "comentário que cita /tmp", {"test_a.py": "# guarda em /tmp/x\n"},
      {"a.test.ts": "// guarda em /tmp/x\n"}, "aprova"),
-    # Os casos abaixo o TypeScript ainda erra: ver DIVERGENCIAS_DO_TS.
+    # Os casos de baixo vieram da auditoria da Fase 3 (B1 a B14); as duas línguas dão hoje o mesmo veredito.
     (CAMINHOS, "pasta temporária sozinha numa f-string", {"test_a.py": "alvo = f'{tempfile.gettempdir()}'\n"},
      {"a.test.ts": "const alvo = `${tmpdir()}`\n"}, "aprova"),
     (CAMINHOS, "nome único junto da pasta", {"test_a.py": "alvo = os.path.join(tempfile.gettempdir(), str(uuid.uuid4()))\n"},
@@ -180,21 +180,8 @@ GEMEOS = [  # (regra, caso, arquivos para o molde Python, arquivos para o molde 
 
 # O que o molde TypeScript ainda não faz como o Python: (regra, caso) → porque o TypeScript erra. Na linha, o Python
 # tem de dar o esperado e o TypeScript o contrário; quando o TypeScript for corrigido, o teste cai e a linha sai daqui.
+# Vazia: as 14 divergências da auditoria da Fase 3 foram corrigidas no TypeScript, nenhuma é diferença da língua.
 DIVERGENCIAS_DO_TS = {
-    (CAMINHOS, "pasta temporária sozinha numa f-string"): "B10: o ${tmpdir()} sozinho é recusado (falso positivo)",
-    (CAMINHOS, "nome único junto da pasta"): "B1: o nome único junto do tmpdir() é recusado como fixo",
-    (CAMINHOS, "entre parênteses"): "B12: os parênteses (e o `as`) escondem o tmpdir() do detector",
-    (CAMINHOS, "dentro de outra chamada"): "B12: join(resolve(tmpdir()), …) não sobe pelo resolve",
-    (CAMINHOS, "prefixo fixo do mkdtemp"): "B13: o prefixo inteiro dentro do mkdtempSync passa",
-    (CAMINHOS, "pasta fixa dentro do mkdtemp"): "B13: o join(tmpdir(), 'fixo', …) dentro do mkdtempSync passa",
-    (CAMINHOS, "pasta numa variável do arquivo"): "B13 (B2): a variável ligada ao tmpdir() passa",
-    (CAMINHOS, "TMPDIR do ambiente"): "B13 (B2): o process.env.TMPDIR passa",
-    (CAMINHOS, "lista juntada com o separador"): "B13 (B2): [tmpdir(), 'x'].join('/') passa",
-    (CAMINHOS, "pasta /private/tmp do macOS"): "B13 (B5): o /private/tmp passa",
-    (CAMINHOS, "pasta /dev/shm"): "B13 (B5): o /dev/shm passa",
-    (CAMINHOS, "basetemp com espaço"): "B13 (B3): o --basetemp com espaço passa",
-    (CAMINHOS, "basetemp e o valor em dois itens"): "B13 (B3): o --basetemp e o valor em itens separados passa",
-    (CAMINHOS, "arquivo de apoio aos testes"): "B14: o vitest.setup.ts e as fixtures do e2e não são julgados",
 }
 
 
