@@ -9,25 +9,57 @@ de cada projeto em `~/Projetos` e `~/Projects`. Com argumentos: o primeiro é o 
 as pastas de cópias.
 Modo padrão: imprime uma linha por cópia atrasada e sai com 1. Com `--aviso` (hook SessionStart): nunca falha, e o
 aviso vai para o contexto do agente.
-Uma skill do projeto que o repositório não tem, e uma skill do repositório que o projeto não instalou, não contam.
+Uma skill do projeto que o repositório não tem (inclusive uma apagada de `skills/` e ainda instalada), e uma skill do
+repositório que o projeto não instalou, não contam. Compara com a árvore de trabalho de `skills/`, não com o GitHub:
+uma edição local sem push aparece como atrasada, e a reinstalação (que puxa do GitHub) só a apaga depois do push.
+Arquivo ou pasta que não abre, e link quebrado, saem como `ilegível` e `link quebrado`, sem derrubar o script.
 """
 
 import json
+import os
 import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 PASTAS_DA_CASA = (".claude/skills", ".agents/skills")
 PASTAS_DOS_PROJETOS = ("Projetos", "Projects")
-TEXTO_DO_AVISO = ("Cópia de skill atrasada em relação a skills/ do Morg-laws (o agente lê a cópia, não o repositório):"
-                  "\n{linhas}\nReinstale com `npx skills add Carlobks/Morg-laws -a claude-code --copy -y -s <skill>` "
-                  "(com `-g` para a global), depois de perguntar ao dono.")
+TEXTO_DO_AVISO = ("Cópia de skill que difere de skills/ do Morg-laws (o agente lê a cópia, não o repositório):"
+                  "\n{linhas}\nCada linha traz o comando da sua pasta (sem `-g`, rode-o na raiz do projeto); "
+                  "pergunte ao dono antes de reinstalar. `-a claude-code` só grava em .claude/skills; a pasta "
+                  ".agents/skills é a dos outros agentes (o `npx skills list -g` mostra o Codex nela).")
+
+
+def _levantar(erro):
+    raise erro
 
 
 def arquivos_da_skill(pasta):
-    """{caminho relativo: conteúdo em bytes} de cada arquivo da skill."""
-    return {arquivo.relative_to(pasta).as_posix(): arquivo.read_bytes()
-            for arquivo in sorted(pasta.rglob("*")) if arquivo.is_file() and "__pycache__" not in arquivo.parts}
+    """{caminho relativo: conteúdo em bytes} de cada arquivo, seguindo links de pasta; OSError se algo não abre."""
+    encontrados = {}
+    for raiz, subpastas, nomes in os.walk(pasta, followlinks=True, onerror=_levantar):
+        subpastas[:] = [subpasta for subpasta in subpastas if subpasta != "__pycache__"]
+        for nome in nomes:
+            arquivo = Path(raiz) / nome
+            encontrados[arquivo.relative_to(pasta).as_posix()] = arquivo.read_bytes()
+    return encontrados
+
+
+def comando_de_reinstalar(pasta, skill, casa):
+    """O `npx skills add` que reinstala a skill nesta pasta: global se ela está direto na casa, e o agente da pasta."""
+    agente = "codex" if pasta.parent.name == ".agents" else "claude-code"
+    escopo = " -g" if pasta.parent.parent == casa else ""
+    return f"npx skills add Carlobks/Morg-laws{escopo} -a {agente} --copy -y -s {skill}"
+
+
+def motivo_do_atraso(skill, copia):
+    """Por que a cópia não serve (`difere`, `ilegível`, `link quebrado`), ou None se é igual à skill do repositório."""
+    if copia.is_symlink() and not copia.exists():
+        return "link quebrado"
+    try:
+        igual = arquivos_da_skill(skill) == arquivos_da_skill(copia)
+    except OSError:
+        return "ilegível"
+    return None if igual else "difere"
 
 
 def pastas_de_copias(casa):
@@ -38,13 +70,17 @@ def pastas_de_copias(casa):
     return [pasta for pasta in candidatas if pasta.is_dir()]
 
 
-def acusacoes(skills_do_repositorio, pastas):
-    """Uma linha por skill copiada que difere da do repositório, com o caminho dela."""
+def acusacoes(skills_do_repositorio, pastas, casa=None):
+    """Uma linha por skill copiada que não serve, com o caminho, o motivo e o comando para reinstalar."""
+    casa = casa or Path.home()
     linhas = []
     for pasta in pastas:
-        for skill in sorted(path for path in Path(skills_do_repositorio).iterdir() if (pasta / path.name).is_dir()):
-            if arquivos_da_skill(skill) != arquivos_da_skill(pasta / skill.name):
-                linhas.append(f"ATRASADA: {pasta / skill.name} (a skill {skill.name} difere de skills/{skill.name})")
+        for skill in sorted(Path(skills_do_repositorio).iterdir()):
+            copia = pasta / skill.name
+            motivo = motivo_do_atraso(skill, copia) if copia.is_dir() or copia.is_symlink() else None
+            if motivo:
+                comando = comando_de_reinstalar(pasta, skill.name, casa)
+                linhas.append(f"ATRASADA: {copia} ({skill.name}: {motivo} em relação a skills/) -> {comando}")
     return linhas
 
 
