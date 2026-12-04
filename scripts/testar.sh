@@ -13,6 +13,8 @@
 raiz=$(cd "$(dirname "$0")/.." && pwd) || exit 1
 cd "$raiz" || exit 1
 py=${MORG_PY:-$(command -v py || command -v python3)}
+# Os testes usam unittest.TestCase.enterContext, que pede o Python 3.11 (o CI fixa o 3.11.9).
+"$py" -c 'import sys; sys.exit(sys.version_info < (3, 11))' || { echo "FALHOU: o Python daqui é anterior ao 3.11 (ou não existe): use um Python 3.11 ou mais, por MORG_PY." >&2; exit 1; }
 
 echo "== TypeScript (npm ci no projeto de exemplo, só se o package-lock.json mudou)"
 exemplo=tests/exemplo-ts
@@ -28,6 +30,8 @@ fi
 echo "== Python (unittest + coverage)"
 # Os dados do coverage numa pasta só desta corrida, apagada no fim: com o .coverage fixo na raiz, duas sessões que
 # rodam o script ao mesmo tempo sobrescrevem os dados uma da outra; com o -p sozinho, o report juntaria os da outra.
+# A pasta some por trap no fim, no Ctrl-C e no kill; um kill -9 ou a falta de luz não passam pelo trap e deixam
+# um /tmp/tmp.* (sem risco para as outras corridas): apague-o à mão.
 pasta_da_cobertura=$(mktemp -d) || { echo "FALHOU: mktemp -d." >&2; exit 1; }
 trap 'rm -rf "$pasta_da_cobertura"' EXIT
 trap 'exit 1' INT TERM

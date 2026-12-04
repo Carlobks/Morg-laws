@@ -3,8 +3,15 @@ isolados e paralelos»). Com o `.coverage` fixo na raiz, duas sessões que rodam
 sobrescrevem os dados uma da outra (vermelho falso); com o `-p` sozinho, o `report` de uma junta os dados da outra
 (verde falso). Medido nos ensaios 1 e 2 de pesquisas/2026-12-02-testes-isolados-e-paralelos.md."""
 
+import os
 import re
+import shutil
+import signal
+import subprocess
+import tempfile
+import time
 import unittest
+from pathlib import Path
 
 from carregar_modelos import RAIZ
 
@@ -40,6 +47,99 @@ class CoberturaPorCorrida(unittest.TestCase):
                          ["o COVERAGE_FILE tem de vir antes do primeiro coverage run"])
         self.assertEqual(erros_da_cobertura_por_corrida(sem_trap),
                          ["falta o trap que apaga a pasta no fim", "o -p sozinho junta os dados de outra corrida"])
+
+
+PY_FALSO = """#!/bin/sh
+# Faz de Python: aceita o -c da versão e, no coverage run, anota a pasta do COVERAGE_FILE e demora um pouco.
+[ "$1" = "-c" ] && exit ${VERSAO_FALSA:-0}
+if [ "$3" = "run" ]; then
+  echo "$COVERAGE_FILE" >> "$ANOTACOES"
+  : > "$COVERAGE_FILE"
+  sleep 1
+fi
+exit 0
+"""
+
+
+class ArvoreDeTestar:
+    """Uma árvore mínima com o scripts/testar.sh (texto dado) e um Python falso, para rodar o script de verdade."""
+
+    def __init__(self, caso, texto):
+        self.raiz = Path(caso.enterContext(tempfile.TemporaryDirectory(prefix="morg-testar-")))
+        (self.raiz / "scripts").mkdir()
+        (self.raiz / "scripts" / "testar.sh").write_text(texto, encoding="utf-8")
+        exemplo = self.raiz / "tests" / "exemplo-ts"
+        (exemplo / "node_modules").mkdir(parents=True)
+        (exemplo / ".nvmrc").write_text("20.0.0\n", encoding="utf-8")
+        (exemplo / "package-lock.json").write_text("{}", encoding="utf-8")
+        (exemplo / "node_modules" / ".package-lock.json").write_text("{}", encoding="utf-8")
+        agora = time.time()
+        os.utime(exemplo / "package-lock.json", (agora - 10, agora - 10))
+        self.py = self.raiz / "py-falso"
+        self.py.write_text(PY_FALSO, encoding="utf-8")
+        self.py.chmod(0o755)
+        self.anotacoes = self.raiz / "anotacoes.txt"
+
+    def comecar(self, versao_falsa=0):
+        ambiente = dict(os.environ, MORG_PY=str(self.py), ANOTACOES=str(self.anotacoes), VERSAO_FALSA=str(versao_falsa))
+        return subprocess.Popen(["sh", str(self.raiz / "scripts" / "testar.sh")], env=ambiente,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+
+    def pastas_anotadas(self):
+        if not self.anotacoes.exists():
+            return []
+        return [Path(linha).parent for linha in self.anotacoes.read_text(encoding="utf-8").split()]
+
+    def esperar_a_primeira_pasta(self):
+        for _ in range(100):
+            if self.pastas_anotadas():
+                return self.pastas_anotadas()[0]
+            time.sleep(0.05)
+        raise AssertionError("o script não chegou ao coverage run")
+
+
+class CoberturaPorCorridaRodando(unittest.TestCase):
+    """Roda o testar.sh de verdade, com o Python falso: o texto certo não basta, o comportamento tem de estar certo."""
+
+    def setUp(self):
+        self.texto = TESTAR.read_text(encoding="utf-8")
+
+    def test_duas_corridas_ao_mesmo_tempo_usam_pastas_diferentes_e_apagam_no_fim(self):
+        arvore = ArvoreDeTestar(self, self.texto)
+        corridas = [arvore.comecar(), arvore.comecar()]
+        saidas = [corrida.communicate()[0] for corrida in corridas]
+        pastas = arvore.pastas_anotadas()
+        self.assertEqual([corrida.returncode for corrida in corridas], [0, 0], saidas)
+        self.assertEqual(len(pastas), 2)
+        self.assertNotEqual(pastas[0], pastas[1])
+        self.assertEqual([pasta.exists() for pasta in pastas], [False, False])
+
+    def test_o_sigterm_no_meio_da_corrida_apaga_a_pasta(self):
+        arvore = ArvoreDeTestar(self, self.texto)
+        corrida = arvore.comecar()
+        pasta = arvore.esperar_a_primeira_pasta()
+        self.assertTrue(pasta.exists())
+        corrida.send_signal(signal.SIGTERM)
+        corrida.communicate()
+        self.assertEqual(corrida.returncode, 1)
+        self.assertFalse(pasta.exists())
+
+    def test_sem_o_trap_a_pasta_sobra_e_o_teste_pega(self):
+        sem_trap = self.texto.replace("trap 'rm -rf \"$pasta_da_cobertura\"' EXIT\n", "")
+        self.assertNotEqual(sem_trap, self.texto)
+        arvore = ArvoreDeTestar(self, sem_trap)
+        arvore.comecar().communicate()
+        sobra = arvore.pastas_anotadas()[0]
+        self.assertTrue(sobra.exists())
+        shutil.rmtree(sobra)
+
+    def test_um_python_anterior_ao_3_11_para_antes_de_tudo_com_a_mensagem(self):
+        arvore = ArvoreDeTestar(self, self.texto)
+        corrida = arvore.comecar(versao_falsa=1)
+        saida = corrida.communicate()[0]
+        self.assertEqual(corrida.returncode, 1)
+        self.assertIn("Python 3.11", saida)
+        self.assertEqual(arvore.pastas_anotadas(), [])
 
 
 if __name__ == "__main__":
