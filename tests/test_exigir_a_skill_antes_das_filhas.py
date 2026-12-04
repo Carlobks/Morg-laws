@@ -72,6 +72,21 @@ class SemASkill(unittest.TestCase):
             "role": "assistant", "content": [{"type": "text", "text": "orquestrando-sessoes"}]}}]
         self.assertEqual(abrir(Transcript(self, linhas).caminho)[0], 2)
 
+    def test_depois_de_compactar_sem_a_skill_no_anexo_para(self):
+        linhas = [linha_das_skills_depois_de_compactar("passando-o-trabalho")]
+        self.assertEqual(abrir(Transcript(self, linhas).caminho)[0], 2)
+
+    def test_o_comando_escrito_pelo_assistente_nao_conta(self):
+        # Só o usuário carrega a skill digitando o comando; o assistente que o cita (ao escrever um teste) não.
+        comando = "<command-name>/orquestrando-sessoes</command-name>"
+        linha = {"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": comando}]}}
+        self.assertEqual(abrir(Transcript(self, [linha]).caminho)[0], 2)
+
+    def test_outra_ferramenta_com_o_nome_da_skill_no_argumento_nao_conta(self):
+        bloco = {"type": "tool_use", "id": "t2", "name": "Write", "input": {"skill": "orquestrando-sessoes"}}
+        linha = {"type": "assistant", "message": {"role": "assistant", "content": [bloco]}}
+        self.assertEqual(abrir(Transcript(self, [linha]).caminho)[0], 2)
+
 
 class ComASkill(unittest.TestCase):
 
@@ -90,10 +105,6 @@ class ComASkill(unittest.TestCase):
         linhas = [linha_de_usuario("This session is being continued"),
                   linha_das_skills_depois_de_compactar("passando-o-trabalho", "orquestrando-sessoes")]
         self.assertEqual(abrir(Transcript(self, linhas).caminho), (0, "", ""))
-
-    def test_depois_de_compactar_sem_a_skill_no_anexo_para(self):
-        linhas = [linha_das_skills_depois_de_compactar("passando-o-trabalho")]
-        self.assertEqual(abrir(Transcript(self, linhas).caminho)[0], 2)
 
     def test_uma_linha_estragada_no_meio_nao_esconde_a_skill(self):
         bruto = ("{linha partida\n42\n" + json.dumps(linha_de_skill("orquestrando-sessoes")) + "\n").encode("utf-8")
