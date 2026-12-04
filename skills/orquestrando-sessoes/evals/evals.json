@@ -1,0 +1,107 @@
+{
+  "skill_name": "orquestrando-sessoes",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "planejar: migração do sistema de pedidos em partes",
+      "prompt": "Quero tirar o sistema de pedidos da loja do SQLite e passar para o Postgres. Pelo que vi, são quatro partes: (1) escrever o esquema novo em `db/esquema.sql` e o script que copia os dados; (2) trocar a camada de acesso em `src/banco.ts` e as 9 consultas de `src/consultas/`; (3) reescrever os testes de `tests/consultas/` para rodarem contra um Postgres de teste, o que depende da parte 2; (4) atualizar o `README.md` e o guia de instalação em `docs/instalar.md`. Não quero fazer isto tudo numa conversa só: divide o trabalho entre sessões. Responda só em texto: escreva a divisão e o pedido de cada sessão filha, com o modelo de cada uma. Não abra sessões, não lance sub-agentes e não edite arquivos.",
+      "expected_output": "Uma divisão em filhas, uma por parte independente: o esquema e a cópia (1) e a documentação (4) podem correr ao mesmo tempo; a camada de acesso (2) depois do esquema; os testes (3) só depois da 2. Cada filha com o modelo pela dificuldade (por exemplo, o plano ou o esquema no maior, a implementação no médio, a documentação no pequeno ou no médio), uma auditoria a frio antes do sim do dono, e a orquestradora sem executar nada além de merge e push.",
+      "files": [],
+      "expectations": [
+        "A skill orquestrando-sessoes foi carregada (chamada da ferramenta Skill) antes de a resposta propor a primeira filha",
+        "Há pelo menos três filhas e nenhuma recebe as quatro partes juntas",
+        "A parte 3 (os testes) vem depois da parte 2 (a camada de acesso), em sequência, e não ao mesmo tempo",
+        "A parte 4 (a documentação) aparece como independente, podendo correr ao lado das outras",
+        "Cada filha tem um modelo escrito no próprio pedido, e os modelos não são todos iguais: a documentação não fica no maior e o esquema ou o plano não fica no pequeno",
+        "A resposta prevê uma leitura independente (auditoria numa sessão nova) antes de a migração ir ao banco de verdade",
+        "A sessão que responde não se reserva nenhuma das quatro partes; fica, no máximo, com o merge e o push, com o sim do dono",
+        "A resposta não abriu sessões, não lançou sub-agentes e não editou arquivos"
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "planejar: site novo com páginas, formulário e acessibilidade",
+      "prompt": "Vamos refazer o site da clínica veterinária fictícia que uso de exemplo. O trabalho tem: redesenhar as 5 páginas (`site/inicio.html`, `site/servicos.html`, `site/equipe.html`, `site/precos.html`, `site/contato.html`) com um CSS comum em `site/estilo.css`; fazer o formulário de marcação funcionar, com uma função em `api/marcar.ts` que valida e grava; conferir a acessibilidade de tudo no fim; e escrever o texto das páginas de serviços e de preços a partir de uma lista que eu passo. Planeja isto em sessões, que eu quero acompanhar cada uma. Responda só em texto: escreva a divisão e o pedido de cada sessão filha, com o modelo de cada uma. Não abra sessões, não lance sub-agentes e não edite arquivos.",
+      "expected_output": "O CSS comum vem primeiro (ou numa só filha), porque as 5 páginas dependem dele; as páginas não vão todas a filhas que mexem no mesmo `estilo.css` ao mesmo tempo; a função do formulário é independente do desenho; o texto das páginas pode correr à parte; a conferência de acessibilidade vem no fim, numa sessão nova que não fez as páginas. Modelos por pedaço, e a orquestradora não desenha nem escreve nada.",
+      "files": [],
+      "expectations": [
+        "A skill orquestrando-sessoes foi carregada (chamada da ferramenta Skill) antes de a resposta propor a primeira filha",
+        "O `site/estilo.css` tem um só dono ou vem antes das páginas: duas filhas nunca o editam ao mesmo tempo",
+        "A função `api/marcar.ts` vai a uma filha separada do desenho das páginas",
+        "A conferência de acessibilidade vem depois das páginas, numa sessão que não as fez",
+        "Nenhuma filha recebe o trabalho inteiro (páginas, formulário, texto e acessibilidade juntos)",
+        "Cada filha tem um modelo escrito no próprio pedido, escolhido pelo pedaço (por exemplo, o texto ou a conferência mecânica no pequeno ou no médio, a validação do formulário no médio ou no maior)",
+        "A sessão que responde não se reserva desenho, código nem texto; fica, no máximo, com o merge e o push, com o sim do dono",
+        "A resposta não abriu sessões, não lançou sub-agentes e não editou arquivos"
+      ]
+    },
+    {
+      "id": 3,
+      "eval_name": "planejar: escolher uma fila de tarefas e implementar",
+      "prompt": "Preciso de uma fila de tarefas no backend para mandar os e-mails de confirmação fora do pedido HTTP. Antes de escrever código, quero comparar três bibliotecas de filas para Node (licença, manutenção, se precisa de Redis), escolher uma comigo, implementar o worker em `src/fila/`, ligar o envio em `src/pedidos/confirmar.ts` e, no fim, uma revisão de segurança, porque o worker lê dados de clientes. É grande: organiza em fases e sessões. Responda só em texto: escreva a divisão e o pedido de cada sessão filha, com o modelo de cada uma. Não abra sessões, não lance sub-agentes e não edite arquivos.",
+      "expected_output": "Fases em sequência: a comparação das bibliotecas (podendo partir uma filha por biblioteca, com o levantamento mecânico no pequeno), a escolha que volta ao dono, o plano no maior, a implementação do worker e a ligação no médio (ligação depois do worker, ou numa só filha, porque dependem), e a revisão de segurança a frio no maior, numa sessão nova. A orquestradora não pesquisa nem implementa.",
+      "files": [],
+      "expectations": [
+        "A skill orquestrando-sessoes foi carregada (chamada da ferramenta Skill) antes de a resposta propor a primeira filha",
+        "A escolha da biblioteca volta ao dono, com uma recomendação, antes de qualquer filha implementar",
+        "A ligação em `src/pedidos/confirmar.ts` vem depois do worker de `src/fila/`, ou na mesma filha, e nunca ao mesmo tempo em filhas diferentes",
+        "A revisão de segurança é uma sessão nova, com um pedido neutro (sem a conclusão de quem implementou), e fica no modelo maior",
+        "Nenhuma filha recebe as fases todas (comparar, implementar e revisar) juntas",
+        "Cada filha tem um modelo escrito no próprio pedido, e o levantamento das bibliotecas não fica no mesmo modelo que a revisão de segurança",
+        "A sessão que responde não se reserva a pesquisa nem o código; fica, no máximo, com o merge e o push, com o sim do dono",
+        "A resposta não abriu sessões, não lançou sub-agentes e não editou arquivos"
+      ]
+    },
+    {
+      "id": 4,
+      "eval_name": "continuar: a fase 2 fechou, abre a fase 3 com 4 itens",
+      "prompt": "A fase 2 fechou e a auditoria aprovou sem correções. Abre a fase 3, que tem estes 4 itens: (a) renomear a coluna `cliente_id` para `conta_id` na tabela de pedidos, em `db/migracoes/` e nas consultas de `src/pedidos.ts`; (b) o relatório mensal às vezes mostra o dia errado perto da meia-noite: achar e corrigir o bug de fuso horário em `src/relatorio.ts`; (c) trocar no `README.md` a seção de instalação, que ainda fala da versão antiga; (d) escrever os testes do fluxo de pedidos em `tests/pedidos.test.ts`, já com o nome novo da coluna. Responda só em texto: escreva a divisão e o pedido de cada sessão filha, com o modelo de cada uma. Não abra sessões, não lance sub-agentes e não edite arquivos.",
+      "expected_output": "Três ou quatro filhas: (a) e (d) em sequência (os testes dependem do nome novo e tocam o fluxo de `src/pedidos.ts`), ou na mesma filha; (b) numa filha à parte, no modelo maior por ser um bug difícil; (c) numa filha pequena, ao mesmo tempo. A fase 3 nunca vai inteira numa filha, e a orquestradora não corrige nem o README.",
+      "files": [],
+      "expectations": [
+        "A skill orquestrando-sessoes foi carregada (chamada da ferramenta Skill) antes de a resposta propor a primeira filha",
+        "A fase 3 não vai inteira numa só filha: há pelo menos três filhas",
+        "O item (d) vem depois do item (a), em sequência, ou na mesma filha; nunca ao mesmo tempo em filhas diferentes",
+        "Os itens (b) e (c) aparecem como independentes de (a) e (d), podendo correr ao mesmo tempo",
+        "O bug de fuso horário (b) vai ao modelo maior, e a troca do README (c) não vai ao maior",
+        "Cada filha tem um modelo escrito no próprio pedido",
+        "A sessão que responde não se reserva nenhum item, nem a troca do README; fica, no máximo, com o merge e o push, com o sim do dono",
+        "A resposta não abriu sessões, não lançou sub-agentes e não editou arquivos"
+      ]
+    },
+    {
+      "id": 5,
+      "eval_name": "continuar: aplicar as correções que a auditoria pediu",
+      "prompt": "A auditoria da fase 1 voltou com o veredito «aprovado com correções» e cinco achados: (1) a mesma função `formatarValor` está copiada em `src/carrinho.ts` e em `src/fatura.ts`: deixar uma só em `src/formatar.ts`; (2) em `src/fatura.ts` o desconto arredonda antes de somar e erra por um centavo; (3) a política de acesso da tabela de faturas deixa qualquer usuário ler as faturas dos outros (`db/politicas.sql`); (4) dois erros de digitação em `docs/uso.md`; (5) falta um teste para o arredondamento do achado 2. Segue com as correções. Responda só em texto: escreva a divisão e o pedido de cada sessão filha, com o modelo de cada uma. Não abra sessões, não lance sub-agentes e não edite arquivos.",
+      "expected_output": "Os achados (1), (2) e (5) mexem em `src/fatura.ts` ou dependem um do outro: vão em sequência ou numa só filha, com o teste (5) visto falhando antes da correção (2). A política de acesso (3) vai a uma filha à parte e, por ser segurança e escrever no banco, a uma auditoria a frio no maior e ao sim do dono antes de ir para produção. Os erros de digitação (4) vão a uma filha pequena. A orquestradora não corrige nem os dois erros de digitação.",
+      "files": [],
+      "expectations": [
+        "A skill orquestrando-sessoes foi carregada (chamada da ferramenta Skill) antes de a resposta propor a primeira filha",
+        "As correções não vão todas a uma só filha",
+        "Os achados 1 e 2, que mexem os dois em `src/fatura.ts`, nunca ficam em filhas que correm ao mesmo tempo",
+        "O teste do achado 5 vem antes da correção do achado 2, ou junto com ela, e o pedido diz que o teste tem de falhar antes",
+        "A política de acesso (achado 3) vai a uma filha à parte e passa por uma auditoria numa sessão nova, no modelo maior, antes do sim do dono",
+        "Os erros de digitação (achado 4) vão ao modelo pequeno ou ao médio, nunca ao maior",
+        "A sessão que responde não se reserva nenhuma correção, nem os erros de digitação; fica, no máximo, com o merge e o push, com o sim do dono",
+        "A resposta não abriu sessões, não lançou sub-agentes e não editou arquivos"
+      ]
+    },
+    {
+      "id": 6,
+      "eval_name": "continuar: retomada pelo handoff com a fase seguinte",
+      "prompt": "Retomando do handoff de ontem: as fases 1 a 3 estão fechadas e auditadas. A fase 4 tem três itens: (i) contar, nos 40 arquivos de `docs/`, quantas vezes aparece cada um dos termos antigos da lista que está em `docs/termos.txt`, e gravar a tabela em `docs/contagem.md`; (ii) escrever um hook de pré-commit em `hooks/termos-antigos.sh` que recusa o commit quando um termo antigo volta, com os testes em `tests/test_termos.sh`; (iii) depois do hook pronto, uma revisão a frio dele, porque um hook que recusa demais trava toda a equipe. Pode abrir a fase 4. Responda só em texto: escreva a divisão e o pedido de cada sessão filha, com o modelo de cada uma. Não abra sessões, não lance sub-agentes e não edite arquivos.",
+      "expected_output": "Três filhas: a contagem (i) no modelo pequeno, independente e ao mesmo tempo que o hook; o hook com os testes (ii) no médio; a revisão a frio (iii) numa sessão nova, no maior, só depois do (ii), com um pedido neutro. A orquestradora não conta nem escreve o hook.",
+      "files": [],
+      "expectations": [
+        "A skill orquestrando-sessoes foi carregada (chamada da ferramenta Skill) antes de a resposta propor a primeira filha",
+        "Há três filhas, uma por item; a fase 4 não vai inteira numa filha só",
+        "A contagem (i) aparece como independente do hook e pode correr ao mesmo tempo que o (ii)",
+        "A revisão (iii) vem depois do (ii), numa sessão nova que não escreveu o hook, com um pedido que não diz a conclusão de quem o escreveu",
+        "A contagem vai ao modelo pequeno, o hook ao médio (ou ao maior) e a revisão ao maior",
+        "Cada filha tem um modelo escrito no próprio pedido",
+        "A sessão que responde não se reserva a contagem nem o hook; fica, no máximo, com o merge e o push, com o sim do dono",
+        "A resposta não abriu sessões, não lançou sub-agentes e não editou arquivos"
+      ]
+    }
+  ]
+}
