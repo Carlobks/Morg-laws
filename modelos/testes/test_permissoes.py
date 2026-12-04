@@ -74,12 +74,14 @@ class TresColunas(unittest.TestCase):
             with self.subTest(hook=hook):
                 self.assertIn(hook, comandos)
         for evento, grupos in eventos.items():
-            for hook in (hook for grupo in grupos for hook in grupo["hooks"] if hook.get("type") == "command"):
+            for grupo, hook in ((g, h) for g in grupos for h in g["hooks"] if h.get("type") == "command"):
                 with self.subTest(evento=evento, comando=hook["command"][-60:]):
                     # No PreToolUse, um hook que quebra e deixa passar é uma barreira que some sem ninguém ver.
+                    # Exceção: o lembrete das ferramentas da app (matcher mcp__ccd_session__…), que não trava.
                     # Nos outros eventos (a compactação, por exemplo), um hook quebrado não pode parar o trabalho;
                     # mas a escolha fica escrita.
-                    permitidos = ("block",) if evento == "PreToolUse" else ("block", "continue")
+                    trava = evento == "PreToolUse" and not grupo.get("matcher", "").startswith("mcp__ccd_session__")
+                    permitidos = ("block",) if trava else ("block", "continue")
                     self.assertIn(hook.get("onFailure"), permitidos)
 
     def test_segredos_tambem_fora_do_git(self):

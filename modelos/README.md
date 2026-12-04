@@ -15,6 +15,7 @@ Os testes prontos de `testes-ts/` são a exceção: TypeScript, com o `vitest` e
 | `claude/hooks/perguntar_antes.py` | `.claude/hooks/` | Pergunta antes de push, de tudo o que escreve no GitHub (PR, issue, comentário, versão, `gh api` de escrita), instalações e mudanças às regras do agente, também nas formas que as regras `ask` não casam (como `git -C pasta push`) |
 | `claude/hooks/limite_de_linhas.py` | `.claude/hooks/` | Recusa que um arquivo de código passe de 500 linhas e cresça |
 | `claude/hooks/lembrar_o_handoff.py` | `.claude/hooks/` | No `PreCompact` (só o `/compact` manual): para se o texto não cita um `.context/HANDOFF-<assunto>.md` que existe e está commitado (sem git, ou com a pasta ignorada, basta existir; com vários citados, basta um estar gravado); a marca «sem handoff» deixa compactar; o texto diz a quem vai parar que não compacte |
+| `claude/hooks/exigir_a_skill_antes_das_filhas.py` | `.claude/hooks/` | No `PreToolUse`, só nas ferramentas da app que abrem sessão (`mcp__ccd_session__start_session` e `…hand_off_to_session`): lê o `transcript_path` e para (saída 2, «carregue a orquestrando-sessoes antes de abrir filhas») se a skill não consta: chamada da ferramenta `Skill`, o anexo `invoked_skills` que a compactação deixa, ou o comando `/orquestrando-sessoes` do usuário. Só serve na app do Claude (Code) que tem essas ferramentas; sai com 1 se o transcript não se lê, e vem com `onFailure: continue` (é um lembrete, não uma defesa). Limite: o transcript é gravado em segundo plano e pode atrasar; o formato dele não é documentado |
 | `claude/hooks/retomar_pelo_handoff.py` | `.claude/hooks/` | No `SessionStart` depois de compactar (manual ou automática): manda o agente ler o handoff do assunto, lista os que existem com a data de cada e manda perguntar se não souber qual; sem handoff, não diz nada; nunca bloqueia |
 | `claude/hooks/aviso_da_pausa.py` | `.claude/hooks/` | No `UserPromptSubmit`: se a última resposta do assistente tem mais de 60 minutos, avisa o agente (a cache expirou) para dizer ao usuário que grave o handoff e abra uma sessão nova, sem compactar; só avisa, não para a mensagem. A hora vem do próprio registro da conversa, nada se grava. Limites: o formato do registro não é documentado, e se mudar o aviso some calado; num turno que o dono não escreveu (um `/loop`, uma tarefa agendada, a mensagem de outra sessão) avisa assim mesmo, e num `/loop` de intervalo longo repete-se: ignore o aviso ou desligue o hook |
 | `git/hooks/pre-commit` | `.githooks/` | Identidade, lista negra e o comando único de testes (defina `COMANDO_DOS_TESTES`) |
@@ -69,7 +70,9 @@ Os testes prontos de `testes-ts/` são a exceção: TypeScript, com o `vitest` e
    `git add` (skill `codigo-legivel`).
 6. Python: os hooks usam `MORG_PY`, ou `py` (Windows), ou `python3`, sempre com `-I`.
    Os hooks do `PreToolUse` travam se falharem (`"onFailure": "block"`), o que exige o Claude Code v2.1.295 ou mais
-   novo; numa versão antiga o campo é ignorado e um hook que não inicia deixa passar. Os três dos outros eventos
+   novo; numa versão antiga o campo é ignorado e um hook que não inicia deixa passar. A exceção é o
+   `exigir_a_skill_antes_das_filhas.py` (matcher das ferramentas da app que abrem sessão), com `"onFailure": "continue"`.
+   Os três dos outros eventos
    (`lembrar_o_handoff.py`, `retomar_pelo_handoff.py` e `aviso_da_pausa.py`) vêm com `"onFailure": "continue"`: um hook quebrado ou em falta (o comando confere o
    arquivo e sai com 1, com a mensagem «Hook em falta») não para a compactação nem a sessão; a parada de propósito
    do `lembrar_o_handoff.py` sai com 2, que não é falha, e segue parando.

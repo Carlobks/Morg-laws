@@ -16,6 +16,13 @@ SETTINGS = json.loads((MODELOS / "claude" / "settings.json").read_text(encoding=
 FORA_DO_PRE_TOOL_USE = {"lembrar_o_handoff.py": ("PreCompact", "manual"),
                         "retomar_pelo_handoff.py": ("SessionStart", "compact"),
                         "aviso_da_pausa.py": ("UserPromptSubmit", None)}
+# O único hook do PreToolUse que não trava se quebrar: é um lembrete de uma ferramenta da app, não uma defesa.
+PRE_TOOL_USE_SEM_TRAVA = {"exigir_a_skill_antes_das_filhas.py":
+                          "mcp__ccd_session__start_session|mcp__ccd_session__hand_off_to_session"}
+
+
+def trava_se_falhar(evento, hook):
+    return evento == "PreToolUse" and nome_do_hook(hook) not in PRE_TOOL_USE_SEM_TRAVA
 
 
 def hooks_ligados():
@@ -42,7 +49,7 @@ class LigacaoNoSettings(unittest.TestCase):
         if shutil.which("sh") is None:
             self.skipTest("sem sh nesta máquina, não há como rodar o comando do settings.json")
         for evento, _, hook in hooks_ligados():
-            if evento == "PreToolUse":
+            if trava_se_falhar(evento, hook):
                 continue
             with self.subTest(hook=nome_do_hook(hook)), tempfile.TemporaryDirectory() as projeto:
                 ambiente = {**os.environ, "CLAUDE_PROJECT_DIR": projeto, "MORG_PY": sys.executable}
@@ -53,7 +60,7 @@ class LigacaoNoSettings(unittest.TestCase):
 
     def test_os_que_vigiam_o_agente_travam_se_falharem(self):
         for evento, _, hook in hooks_ligados():
-            esperado = "block" if evento == "PreToolUse" else "continue"
+            esperado = "block" if trava_se_falhar(evento, hook) else "continue"
             with self.subTest(hook=nome_do_hook(hook), evento=evento):
                 self.assertEqual(hook.get("onFailure"), esperado,
                                  "no PreToolUse, um hook partido deixa passar; nos outros, pararia o trabalho")
@@ -62,6 +69,11 @@ class LigacaoNoSettings(unittest.TestCase):
         ligados = {nome_do_hook(hook): (evento, matcher) for evento, matcher, hook in hooks_ligados()
                    if evento != "PreToolUse"}
         self.assertEqual(ligados, FORA_DO_PRE_TOOL_USE)
+
+    def test_o_do_pre_tool_use_que_nao_trava_so_casa_as_ferramentas_de_abrir_sessao(self):
+        ligados = {nome_do_hook(hook): matcher for evento, matcher, hook in hooks_ligados()
+                   if evento == "PreToolUse" and nome_do_hook(hook) in PRE_TOOL_USE_SEM_TRAVA}
+        self.assertEqual(ligados, PRE_TOOL_USE_SEM_TRAVA)
 
     def test_todos_os_hooks_da_pasta_estao_ligados(self):
         ligados = {nome_do_hook(hook) for _, _, hook in hooks_ligados()}
