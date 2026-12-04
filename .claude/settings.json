@@ -1,5 +1,19 @@
 {
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__ccd_session__start_session",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "p=\"${MORG_PY:-$(command -v py || command -v python3)}\"; r=\"$CLAUDE_PROJECT_DIR\"; [ -f \"$r/modelos/claude/hooks/exigir_a_skill_antes_das_filhas.py\" ] || r=\"$(git rev-parse --show-toplevel)\"; [ -f \"$r/modelos/claude/hooks/exigir_a_skill_antes_das_filhas.py\" ] || { echo \"Hook em falta: modelos/claude/hooks/exigir_a_skill_antes_das_filhas.py\" >&2; exit 1; }; \"$p\" -I \"$r/modelos/claude/hooks/exigir_a_skill_antes_das_filhas.py\"",
+            "timeout": 15,
+            "onFailure": "continue",
+            "statusMessage": "Vendo se a orquestrando-sessoes está carregada"
+          }
+        ]
+      }
+    ],
     "SessionStart": [
       {
         "hooks": [
