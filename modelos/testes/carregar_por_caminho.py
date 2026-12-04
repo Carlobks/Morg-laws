@@ -2,6 +2,8 @@
 
 `correr_como_script` roda o script como `__main__` dentro do processo de teste: conta na cobertura, o que um
 subprocesso não faz. Rode os dois: o subprocesso prova o `python -I` real; este, as linhas.
+O filtro `-k` da corrida de fora fica de lado em `correr_como_script`: o `unittest.main()` do script o herdaria do
+carregador comum e rodaria o molde filtrado (passando «OK» sem rodar nada).
 Instalar: copiar para `tests/` do projeto.
 """
 
@@ -29,8 +31,6 @@ def correr_como_script(caminho, entrada, argv=None):
 
     Devolve (código de saída, stdout, stderr); o código é 0 se o script acabar sem sys.exit. Cuidado: o que o
     script instala no processo (um gancho global de exceções, por exemplo) fica; desfaça-o no fim do teste.
-    O filtro `-k` da corrida de fora fica de lado: o `unittest.main()` do script o herdaria do carregador comum e
-    rodaria o molde filtrado (passando «OK» sem rodar nada).
     """
     saida = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
     erro = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
