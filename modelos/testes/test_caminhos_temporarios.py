@@ -14,7 +14,7 @@ apagam o trabalho uma da outra. Nos arquivos de teste Python, lidos pela árvore
   perde a sua.
 A forma certa é a pasta que a ferramenta dá a cada teste e apaga no fim: `tmp_path` (pytest),
 `self.enterContext(TemporaryDirectory())` (unittest), `mkdtemp(prefix="nome-")` com a limpeza registrada, e, no
-pytest, nenhum `--basetemp` ou `--basetemp="$(mktemp -d)"`. É a regra do molde TypeScript caminhos-temporarios.test.ts.
+pytest, nunca um `--basetemp` comum; com várias sessões, `--basetemp="$(mktemp -d)"`. É a regra do molde TypeScript caminhos-temporarios.test.ts.
 O `dir="/tmp"` (só a raiz) de um `mkdtemp` passa: a pasta criada lá dentro é única. Quem registra a limpeza fica por
 conta da revisão: um `mkdtemp()` ou um `NamedTemporaryFile(delete=False)` sem limpeza não é caminho fixo e não é acusado.
 A variável vale só no escopo onde foi ligada (a função, ou o arquivo) e só se TODA ligação dela ali é a pasta: um
@@ -54,7 +54,7 @@ VARIAVEIS_DA_PASTA_COMUM = {"TMPDIR", "TMP", "TEMP"}
 
 TEXTO_NA_PASTA_COMUM = "caminho fixo na pasta temporária comum: use tmp_path ou TemporaryDirectory()"
 NOME_FIXO_NA_PASTA_COMUM = "pasta temporária comum com um nome fixo: use mkdtemp(prefix=…) ou TemporaryDirectory()"
-BASETEMP_COM_CAMINHO_FIXO = "--basetemp com caminho fixo: tire-o ou use --basetemp=\"$(mktemp -d)\""
+BASETEMP_COM_CAMINHO_FIXO = "--basetemp com caminho fixo: use --basetemp=\"$(mktemp -d)\" (ou tire-o, se só uma corrida roda por vez)"
 
 
 def nome_da_funcao_chamada(chamada):

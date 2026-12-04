@@ -55,7 +55,7 @@ const VARIAVEIS_DA_PASTA_COMUM_TS = new Set(['TMPDIR', 'TMP', 'TEMP'])
 
 const TEXTO_NA_PASTA_COMUM_TS = 'caminho fixo na pasta temporária comum: use mkdtemp(join(tmpdir(), "nome-"))'
 const NOME_FIXO_NO_TMPDIR = 'tmpdir() com um nome fixo: use mkdtemp(join(tmpdir(), "nome-"))'
-const BASETEMP_COM_CAMINHO_FIXO_TS = '--basetemp com caminho fixo: tire-o ou use --basetemp="$(mktemp -d)"'
+const BASETEMP_COM_CAMINHO_FIXO_TS = '--basetemp com caminho fixo: use --basetemp="$(mktemp -d)" (ou tire-o, se só uma corrida roda por vez)'
 
 type CaminhoFixo = { linha: number, motivo: string }
 type PedacoDeTexto = ts.StringLiteral | ts.NoSubstitutionTemplateLiteral | ts.TemplateHead | ts.TemplateMiddle
