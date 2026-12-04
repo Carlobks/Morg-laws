@@ -76,6 +76,7 @@ Implemente o passo 2 do plano em <caminho do plano>. Você trabalha na pasta do 
 Antes de começar, confira que a árvore está limpa e que o último commit é <o combinado>.
 
 Leia primeiro, e só isto: o plano (as seções 2 e 4), as regras do projeto e os testes que não podem quebrar.
+Orçamento de leitura: <N mil tokens>. Leia por trechos (seção, `grep -n`), nunca documentos inteiros; depois de ler, confira seu uso e, perto do limite, grave o relatório e pare.
 O que se faz é o que o plano manda, e mais nada. Se algo não bater, não improvise: registre um desvio.
 Já falhou e não se repete: <o que se tentou e não deu>.
 
