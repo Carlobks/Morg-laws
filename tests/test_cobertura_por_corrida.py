@@ -8,6 +8,7 @@ import re
 import shutil
 import signal
 import subprocess
+import sys
 import tempfile
 import time
 import unittest
@@ -50,8 +51,9 @@ class CoberturaPorCorrida(unittest.TestCase):
 
 
 PY_FALSO = """#!/bin/sh
-# Faz de Python: aceita o -c da versão e, no coverage run, anota a pasta do COVERAGE_FILE e demora um pouco.
-[ "$1" = "-c" ] && exit ${VERSAO_FALSA:-0}
+# Faz de Python: o -c da versão roda de verdade, no Python do teste, com a versão trocada pela de VERSAO_FALSA; no
+# coverage run, anota a pasta do COVERAGE_FILE e demora um pouco.
+[ "$1" = "-c" ] && exec "$PY_DO_TESTE" -c "import sys; sys.version_info = tuple(map(int, '$VERSAO_FALSA'.split('.'))); $2"
 if [ "$3" = "run" ]; then
   echo "$COVERAGE_FILE" >> "$ANOTACOES"
   : > "$COVERAGE_FILE"
@@ -79,9 +81,16 @@ class ArvoreDeTestar:
         self.py.write_text(PY_FALSO, encoding="utf-8")
         self.py.chmod(0o755)
         self.anotacoes = self.raiz / "anotacoes.txt"
+        caso.addCleanup(self.apagar_as_pastas_anotadas)
 
-    def comecar(self, versao_falsa=0):
-        ambiente = dict(os.environ, MORG_PY=str(self.py), ANOTACOES=str(self.anotacoes), VERSAO_FALSA=str(versao_falsa))
+    def apagar_as_pastas_anotadas(self):
+        """O que o script não apagou (o script errado, ou um teste que falhou no meio) não fica em /tmp."""
+        for pasta in self.pastas_anotadas():
+            shutil.rmtree(pasta, ignore_errors=True)
+
+    def comecar(self, versao_falsa="3.12"):
+        ambiente = dict(os.environ, MORG_PY=str(self.py), ANOTACOES=str(self.anotacoes), VERSAO_FALSA=versao_falsa,
+                        PY_DO_TESTE=sys.executable)
         return subprocess.Popen(["sh", str(self.raiz / "scripts" / "testar.sh")], env=ambiente,
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 
@@ -135,11 +144,19 @@ class CoberturaPorCorridaRodando(unittest.TestCase):
 
     def test_um_python_anterior_ao_3_11_para_antes_de_tudo_com_a_mensagem(self):
         arvore = ArvoreDeTestar(self, self.texto)
-        corrida = arvore.comecar(versao_falsa=1)
+        corrida = arvore.comecar(versao_falsa="3.10")
         saida = corrida.communicate()[0]
         self.assertEqual(corrida.returncode, 1)
         self.assertIn("Python 3.11", saida)
         self.assertEqual(arvore.pastas_anotadas(), [])
+
+    def test_o_3_11_justo_e_o_3_12_passam_pela_conta_da_versao(self):
+        # A conta roda de verdade, com a versão trocada: `< (3, 10)`, `<= (3, 11)` ou `exit(0)` no script não passam.
+        for versao in ("3.11", "3.12"):
+            with self.subTest(versao=versao):
+                corrida = ArvoreDeTestar(self, self.texto).comecar(versao_falsa=versao)
+                saida = corrida.communicate()[0]
+                self.assertEqual(corrida.returncode, 0, saida)
 
 
 if __name__ == "__main__":

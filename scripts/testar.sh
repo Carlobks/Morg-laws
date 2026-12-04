@@ -23,6 +23,10 @@ node_daqui=$(node --version 2>/dev/null)
 if [ "$node_daqui" != "$node_fixado" ]; then
   echo "AVISO: o Node daqui é ${node_daqui:-nenhum} e o fixado em $exemplo/.nvmrc é $node_fixado; o CI usa o fixado." >&2
 fi
+# Limite conhecido, sem correção: dois testar.sh ao mesmo tempo com o package-lock.json mudado rodariam dois `npm ci` na
+# mesma pasta (cada um apaga o node_modules e o refaz). Duas corridas simultâneas foram tentadas ao corrigir a auditoria
+# da fase 3 e o problema não se reproduziu; o caso (lockfile mudado e duas sessões ao mesmo tempo) é raro. Sem correção
+# por isso: se acontecer, rode o script de novo.
 if [ ! -f "$exemplo/node_modules/.package-lock.json" ] || [ "$exemplo/package-lock.json" -nt "$exemplo/node_modules/.package-lock.json" ]; then
   (cd "$exemplo" && npm ci --ignore-scripts --no-audit --no-fund) || { echo "FALHOU: npm ci do exemplo." >&2; exit 1; }
 fi
