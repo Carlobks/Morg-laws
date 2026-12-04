@@ -33,6 +33,24 @@ conferência) estão fechadas**; o passo em curso é a auditoria da Fase 3 e dep
 - O `npx skills add` mostrou aviso Snyk MÉDIO nas duas skills (2 e 1 achados): o dono não o viu; ver
   `skills.sh/Carlobks/Morg-laws`.
 
+## Fase 4 (feita em 2026-12-04, Sonnet; falta a auditoria Opus)
+
+- **Prova:** um `PreToolUse` de registro (`.claude/settings.local.json`, ignorado pelo git, já apagado; script em
+  `~/.morg-laws/documentos/fase4-registrar-entrada-do-hook.py`, registro em `fase4-entradas-do-hook.jsonl`) **disparou**
+  em `mcp__ccd_session__start_session`: recebeu `tool_name`, `tool_input`, `transcript_path`, `cwd`, `permission_mode`
+  e `mcp_server {name: ccd_session, source: sdk}`. A chamada foi uma «offer» minha, sem cartão (turno sem composer),
+  mas o hook correu antes da ferramenta. **Não medido:** `hand_off_to_session` (mesmo matcher, não chamado) e se a
+  recusa (saída 2) chega à app desta forma; o efeito da saída 2 vem só da documentação (PreToolUse: bloqueia a chamada,
+  stderr é a mensagem).
+- **Hook:** `modelos/claude/hooks/exigir_a_skill_antes_das_filhas.py`, teste `tests/test_exigir_a_skill_antes_das_filhas.py`
+  (visto falhar antes: `FileNotFoundError` do hook). Marcas no transcript, vistas em `.jsonl` reais: `tool_use` de
+  `Skill` com `input.skill`; anexo `invoked_skills` (deixado na compactação); `<command-name>/orquestrando-sessoes`.
+- **Decisão minha:** `onFailure: continue` neste hook (os outros `PreToolUse` são `block`), porque «ilegível sai com 1 e
+  não bloqueia»; `tests/test_settings_modelo.py` e `modelos/testes/test_permissoes.py` ganharam a exceção por matcher
+  `mcp__ccd_session__`.
+- **Não ligado** neste projeto nem nas configurações do usuário: pergunta ao dono.
+- Limite: transcript gravado em segundo plano, pode atrasar; formato não documentado.
+
 ## Estado verificado (2026-12-04, ramo main)
 
 - Commits da Fase 1, em ordem: `cc8f0ac` (os 6 pedidos), `8b4b367` (protocolo), `c57460c` (formas do Brasil),
@@ -109,8 +127,8 @@ Todas do dono, 2026-12-04, pela recomendação:
 
 ## Próximos passos
 
-1. O push de `48b798e`, `e8e6024`, `fcc5ee2` e do commit deste handoff, com o sim do dono. Depois a **Fase 4** (Sonnet,
-   auditoria Opus): provar se um `PreToolUse` dispara em `mcp__ccd_session__start_session|…hand_off_to_session`.
+1. A **auditoria da Fase 4 com Opus** (sessão nova), depois o push com o sim do dono. Perguntar ao dono se liga o hook
+   neste projeto e/ou nas configurações do usuário.
 2. Agora que a cópia global está em dia: correr a prova da Fase 2 que ficou pendente (variante «com a skill» dos
    pedidos 7 a 10). Decidir com o dono o `~/.agents/skills` e a revisão/commit das 10 skills nesse outro projeto.
 3. Antes da Fase 5: fixar a skill medida (instalar a versão do repositório anterior à Fase 2 ou declarar o «antes»
