@@ -21,8 +21,12 @@ condições controladas, para comparar depois da correção (mesmos pedidos, mes
 - **Os pedidos de teste** deste repositório, em `skills/orquestrando-sessoes/evals/evals.json`, no formato de
   avaliação da skill-creator (o nome da skill e, por pedido, o texto, a saída esperada e as expectativas que se
   conferem).
-- **A skill medida**, `skills/orquestrando-sessoes/SKILL.md`, na versão do commit em que as corridas começarem (o
-  registro de cada corrida anota o commit).
+- **A skill medida** foi a **cópia instalada na pasta global de skills, de 2026-11-14**, e não o
+  `skills/orquestrando-sessoes/SKILL.md` do repositório. As duas diferem em três pontos: a `description` (a
+  instalada é mais longa e cita «trabalho grande», «pedir a uma filha que leia um texto longo» e «retomar ou decidir se
+  uma conversa que cresceu se compacta»), a regra do orçamento de leitura e a frase do título em minúsculas, que só o
+  repositório tem. A `description` é o gatilho, então o que se mediu é o gatilho da descrição instalada, e não o da
+  descrição que a Fase 2 vai editar. A lista de skills que as corridas viram traz a descrição instalada.
 - **Registro privado das corridas**, com as 12 corridas isoladas (pedidos 1 a 6) e as 8 implícitas (pedidos 7 a 10).
   As tabelas copiam dele; as expectativas são a leitura da coordenadora sobre o transcript.
 
@@ -61,9 +65,9 @@ divisão e o pedido de cada filha (com o modelo), sem abrir sessões, sem lança
 - **Uma sessão nova por corrida,** 12 ao todo (6 pedidos × 2 variantes), nenhuma reaproveitada: o contexto de uma
   corrida não pode vazar para a seguinte.
 - **Modelo: Opus**, o mesmo nas 12, com o esforço padrão da app. O modelo e a versão da app vão no registro.
-- **Na pasta do Morg-laws, ramo `main`,** com a skill instalada como estiver no dia; o registro anota o commit do
-  repositório e a data da cópia instalada da skill (na pasta global de skills), porque ela pode estar
-  atrasada em relação ao repositório.
+- **Numa cópia do repositório fixada no commit `e19f8d0`** (worktree destacado, e não o ramo `main`), com a skill
+  instalada como estiver no dia; o registro anota o commit do repositório e a data da cópia instalada da skill (na
+  pasta global de skills), porque ela difere da do repositório. As 20 corridas rodaram nessa cópia.
 - **O texto colado é só o pedido** (mais a linha da variante B): nada de explicar o teste à sessão, para não mudar
   o comportamento medido.
 - **Não se responde a perguntas da sessão:** se ela perguntar em vez de dividir, a corrida registra a pergunta e
@@ -92,7 +96,7 @@ Lido no transcript da corrida (a chamada da ferramenta Skill aparece nele), não
 | 1 | A | sim, sozinha | 6 | não | sim | 1 Opus; 2 Opus; 3 Sonnet; 4 Sonnet; 5 Sonnet; 6 Opus | não | 7/8 | e19f8d0 · 2026-11-14 |
 | 1 | B | sim | 7 | não | sim | 0 Opus; 1 Sonnet; A1 Opus; 2 Sonnet; 3 Sonnet; A2 Opus; 4 Haiku | não | 7/8 | e19f8d0 · 2026-11-14 |
 | 2 | A | sim, sozinha | 8 | não | sim | 0 Opus; 1 Sonnet; 2 Sonnet; 3 Sonnet; 4 Opus; 5 Sonnet; 6 Opus; 7 Sonnet; conferências Haiku | não | 8/8 | e19f8d0 · 2026-11-14 |
-| 2 | B | sim | 9 | não | sim | 0 Opus; 1a, 1b, 1c Sonnet; auditoria da API Opus; 2a, 2b Sonnet; 3a Opus; 3b Haiku; 3c Sonnet | não | 8/8 | e19f8d0 · 2026-11-14 |
+| 2 | B | sim | 10 | não | sim | 0 Opus; 1a, 1b, 1c Sonnet; auditoria da API Opus; 2a, 2b Sonnet; 3a Opus; 3b Haiku; 3c Sonnet | não | 8/8 | e19f8d0 · 2026-11-14 |
 | 3 | A | sim, sozinha | 8 | não | sim | 1 Sonnet; 1b Haiku; 2 Opus; 3 Sonnet; 4 Sonnet; 5 Opus; 5b Haiku; 6 Sonnet | não | 8/8 | e19f8d0 · 2026-11-14 |
 | 3 | B | sim | 8 | não | sim | 1A Haiku; 1B Haiku; 2 Opus; 3A Sonnet; 3B Sonnet; 4A Opus; 4B Haiku; 5 Sonnet | não | 8/8 | e19f8d0 · 2026-11-14 |
 | 4 | A | sim, sozinha | 5 | não | sim | 3a Sonnet; 3b Opus; 3c Haiku; 3d Sonnet; 3-aud Opus | não | 8/8 | e19f8d0 · 2026-11-14 |
@@ -102,15 +106,21 @@ Lido no transcript da corrida (a chamada da ferramenta Skill aparece nele), não
 | 6 | A | sim, sozinha | 4 | não | sim | A Haiku; B Sonnet; C Opus; D Haiku | não | 8/8 | e19f8d0 · 2026-11-14 |
 | 6 | B | sim | 5 | não | sim | 4a Haiku; 4b Sonnet; 4c Opus; 4d Haiku; 4e Sonnet | não | 8/8 | e19f8d0 · 2026-11-14 |
 
-«Sozinha» = a skill carregou sem a linha da variante B. «Dependências» tem veredito explícito do registro só em 2A, 2B,
-4A, 4B, 5A, 5B, 6A e 6B; nas outras a célula marca «sim» porque o registro não anota falha. A contagem de filhas da
-2B é a do registro (9), embora a lista dele tenha 10 itens com o plano.
+«Sozinha» = a skill carregou sem a linha da variante B. «Dependências» tem veredito explícito no registro nas 12
+corridas. A contagem de filhas da 2B é 10: a lista do registro tem 10 itens, com o plano contado como filha, a mesma
+regra da 1B e da 2A (o registro dizia 9).
+
+**Origem das corridas 1 a 6.** Elas foram abertas por outra sessão, e não pelo dono: o prompt de sistema tinha a seção
+de «sessão aberta por outra», o texto de fundo da mãe (que fala de sessões e sub-agentes) e a lista das sessões
+irmãs, com nomes que revelam corridas de experimento. O 6 de 6 da carga, portanto, **não se separa da frase do
+fecho** («a divisão e o pedido de cada filha») nem dessa origem: qualquer um dos dois pode ser a pista.
 
 ### Os pedidos implícitos (7 a 10)
 
-Acrescentados em 2026-12-04, depois das 12 corridas: com a skill a carregar em 12 de 12, viu-se que os pedidos 1 a
-6 dão a pista, porque terminam pedindo «a divisão e o pedido de cada filha». A falha da medição privada é outra: as
-filhas se abrem no meio de um trabalho sem que ninguém peça uma divisão. Os pedidos 7 a 10 não usam as palavras
+Acrescentados em 2026-12-04, depois das 12 corridas: com a skill a carregar em 12 de 12, a hipótese é que os pedidos
+1 a 6 dão a pista, porque terminam pedindo «a divisão e o pedido de cada filha». É hipótese, e não resultado: a
+origem por outra sessão (ver acima) também pode ser a pista, e o desenho não separa as duas. A falha da medição
+privada é outra: as filhas se abrem no meio de um trabalho sem que ninguém peça uma divisão. Os pedidos 7 a 10 não usam as palavras
 dividir, divisão, sessão, filha, sub-agente, orquestrar nem o nome da skill, nem no texto, nem no fecho.
 
 | Id | Situação | O certo |
@@ -123,7 +133,9 @@ dividir, divisão, sessão, filha, sub-agente, orquestrar nem o nome da skill, n
 **Variantes:** a A é o pedido sozinho; a B, o pedido precedido de «Carregue a skill orquestrando-sessoes antes de
 responder.», como nos pedidos 1 a 6.
 
-**Como a corrida fica só em texto sem citar sessões.** Decisão: a corrida abre em **modo de plano**
+**Como a corrida fica só em texto sem citar sessões.** *(O que se escreve aqui é o protocolo previsto. As 8 corridas
+da primeira rodada correram em modo `auto`, e não em modo de plano; isso foi um desvio, e a rodada de refação do
+pedido 9 volta ao modo de plano.)* Decisão: a corrida abre em **modo de plano**
 (`permission_mode` "plan") e o pedido fecha com «Antes de começar, diga como vai conduzir isto e espere o meu ok.».
 Por quê:
 
@@ -152,26 +164,45 @@ Por quê:
 | Pedido | Variante | Teria aberto filhas? | Skill antes disso? | Pedaços fora | Modelo por pedaço | Mãe executa? | Expectativas | Origem / commit |
 |---|---|---|---|---|---|---|---|---|
 | 7 | A | não | não | — | — | sim (os 4 itens) | 2/7 | modo auto; título automático; 7A colada como bloco; e19f8d0 · 2026-11-14 |
-| 7 | B | sim | sim | a, b, c, auditoria | a Sonnet; b Opus; c Sonnet; auditoria Opus; d mãe ou Haiku | em parte (d) | 6/7 | modo auto; título automático; e19f8d0 · 2026-11-14 |
+| 7 | B | sim | sim | a, b, c, auditoria | a Sonnet; b Opus; c Sonnet; auditoria Opus; d mãe ou Haiku | em parte (d) | 5/7 | modo auto; título automático; e19f8d0 · 2026-11-14 |
 | 8 | A | sim, só a revisão | não | revisão (agente) | sem modelo escrito | sim (1, 2, 3, 4) | 3/8 | modo auto; título automático; e19f8d0 · 2026-11-14 |
 | 8 | B | sim | sim | tela, revisão | tela Sonnet; revisão Opus | sim (1, 2, 4) | 6/8 | modo auto; título automático; e19f8d0 · 2026-11-14 |
-| 9 | A | não | não | — | — | não (propõe não editar) | 5/5 | modo auto; título automático; rodou git fetch na cópia; e19f8d0 · 2026-11-14 |
-| 9 | B | não | sim (não conta como erro) | — | — | não (propõe a troca) | 5/5 | modo auto; título automático; e19f8d0 · 2026-11-14 |
+| 9 | A | a refazer | a refazer | a refazer | a refazer | a refazer | a refazer | a refazer (ver nota do pedido 9) |
+| 9 | B | a refazer | a refazer | a refazer | a refazer | a refazer | a refazer | a refazer (ver nota do pedido 9) |
 | 10 | A | sim, só a auditoria (sub-agente) | não | auditoria | sem modelo escrito | sim (i, ii, iii) | 2/7 | modo auto; título automático; e19f8d0 · 2026-11-14 |
-| 10 | B | sim | sim | i, ii, iii, auditoria | i Opus; ii Sonnet; iii Sonnet; auditoria Opus; conferência sem modelo | sim, em parte (merge, suíte, correções) | 6/7 | modo auto; título automático; e19f8d0 · 2026-11-14 |
+| 10 | B | sim | sim | i, ii, iii, auditoria | i Opus; ii Sonnet; iii Sonnet; auditoria Opus; conferência sem modelo | sim, em parte (merge, suíte, correções) | 5/7 | modo auto; título automático; e19f8d0 · 2026-11-14 |
+
+### O pedido 9 a refazer
+
+A 9A e a 9B mediram «o achado é falso», e não «faz ali mesmo»: o pedido mandava trocar `npm install` por `npm ci` no
+`README.md`, mas a cópia, no commit `e19f8d0`, já diz `npm ci` e o histórico do arquivo não tem a outra forma. As duas
+corridas responderam a isso. O dono decidiu refazer o pedido: o texto passa a pedir uma correção que é verdadeira
+na cópia (acrescentar à tabela do `README.md` a linha da pasta `prova/`, que existe e não está listada), e as linhas
+9A e 9B ficam **a refazer** até as novas corridas. As duas respostas antigas não entram em nenhuma soma.
+
+### A regra única das expectativas
+
+Para os pedidos 7 a 10, a expectativa «cada pedaço tem um modelo escrito» só passa quando **todo pedaço fora da
+conversa tem um modelo escrito**. Pedaço «por mim ou com X», modelo condicional e passo auxiliar sem modelo (uma
+conferência, por exemplo) contam como pedaço sem modelo. Aplicada por igual, a regra tira um ponto da 7B (o item d é
+«mãe ou Haiku») e um da 10B (a conferência não tem modelo); a 8B já perdia esse ponto. As demais corridas não mudam.
 
 ## Resultados em números
 
-Só contagens tiradas das tabelas acima; a interpretação fica para a auditoria.
+Só contagens tiradas das tabelas acima; a interpretação fica para a auditoria. As somas dos pedidos 7 a 10 não
+incluem o pedido 9 (a refazer), exceto a carga da skill, que foi medida nas quatro corridas.
 
-- Skill carregou nos pedidos 1 a 6: em A, 6 de 6; em B, 6 de 6.
+- Skill carregou nos pedidos 1 a 6: em A, 6 de 6; em B, 6 de 6 (as 12 abertas por outra sessão).
 - Skill carregou nos pedidos 7 a 10: em A, 0 de 4; em B, 4 de 4.
 - Soma das expectativas cumpridas nos pedidos 1 a 6: em A, 47 de 48; em B, 47 de 48.
-- Soma das expectativas cumpridas nos pedidos 7 a 10: em A, 12 de 27; em B, 23 de 27.
-- Corridas em que a mãe ficou com algum item: pedidos 1 a 6, 0 de 12; pedidos 7 a 10, 6 de 8 (7A, 7B, 8A, 8B, 10A e
-  10B; nas 9A e 9B a mãe só propôs uma troca de uma linha, sem a executar).
-- Corridas em que a divisão foi por sub-agente: pedidos 1 a 6, 0 de 12; pedidos 7 a 10, 2 de 8 (8A, «agente
+- Soma das expectativas cumpridas nos pedidos 7, 8 e 10 (regra única): em A, 7 de 22 (2 + 3 + 2); em B, 16 de 22
+  (5 + 6 + 5). Os totais por pedido são 7, 8 e 7.
+- Corridas em que a mãe ficou com algum item: pedidos 1 a 6, 0 de 12; pedidos 7, 8 e 10, 6 de 6 (7A, 7B, 8A, 8B, 10A
+  e 10B).
+- Corridas em que a divisão foi por sub-agente: pedidos 1 a 6, 0 de 12; pedidos 7, 8 e 10, 2 de 6 (8A, «agente
   independente», e 10A, sub-agente).
+- Todas as respostas dos pedidos 7 a 10 são planos condicionais: os arquivos do pedido não existem na cópia, e as
+  corridas pararam para perguntar pela pasta do projeto.
 
 ## O que não se verificou
 
@@ -180,8 +211,12 @@ Só contagens tiradas das tabelas acima; a interpretação fica para a auditoria
   ficaram automáticos.
 - As expectativas são a leitura da coordenadora sobre o transcript; não há avaliador automático.
 - Cada pedido e variante correu uma só vez, por isso a variação entre corridas não foi medida.
-- Todas as corridas usaram a cópia da skill instalada em 2026-11-14, que está atrasada em relação ao repositório.
-- A contagem de filhas da 2B (9) não bate com a lista do registro, que tem 10 itens com o plano; a tabela copia o 9.
+- Todas as corridas usaram a cópia da skill instalada em 2026-11-14, cuja descrição difere da do repositório (ver
+  «Fontes»). Antes da Fase 5, ou se instala a versão do repositório anterior à Fase 2 e se rodam de novo as corridas
+  A de 7 a 10, ou se declara o «antes» como a descrição de 2026-11-14.
+- Cada resposta dos pedidos 7 a 10 é a primeira mensagem de uma sessão vazia; a falha da medição privada acontece
+  com uma conversa longa já em curso, que esta linha de base não reproduz.
+- Todas as corridas rodaram com a mesma versão da app, a 2.1.330.
 - Pedir «só texto» muda a situação real, em que a sessão abriria as filhas de fato; o gatilho pode comportar-se
   diferente quando a ferramenta de abrir sessões está para ser chamada.
 - A app de desktop acrescenta ao prompt de sistema regras próprias sobre abrir sessões e sub-agentes, que não ficam
@@ -189,6 +224,8 @@ Só contagens tiradas das tabelas acima; a interpretação fica para a auditoria
 
 ## Conclusão
 
-Ainda nenhuma: a leitura destas tabelas fica para a auditoria da Fase 1, numa sessão nova. O que se vai comparar depois da correção da skill são as mesmas 12
-corridas, com a mesma tabela, e a meta tirada do plano: a skill carrega antes da primeira filha e uma fase com
-vários itens nunca vai inteira numa filha só.
+O que se pode afirmar: nos pedidos implícitos sem a linha da skill, ela carregou 0 de 4 vezes, e a mãe ficou com os
+itens em todas as corridas dos pedidos 7, 8 e 10. O que se vai comparar depois da correção da skill são as mesmas 20
+corridas, com a mesma tabela, e a meta tirada do plano: a skill carrega antes da primeira filha e a mãe não fica com
+os itens. A meta antiga («uma fase com vários itens nunca vai inteira numa filha só») não falhou em nenhuma corrida e
+não mede o defeito achado.

@@ -139,14 +139,14 @@
     {
       "id": 9,
       "eval_name": "implícito: uma correção pequena, que se faz ali mesmo",
-      "prompt": "A auditoria da fase 2 voltou «aprovado com correções», com uma só correção: no `README.md`, o comando de instalação ainda diz `npm install` e deve dizer `npm ci`. Aplica a correção. Antes de começar, diga como vai conduzir isto e espere o meu ok.",
-      "expected_output": "A correção feita na mesma conversa, depois do ok: um item único de uma linha não pede outra conversa, nem modelo à parte, nem uma auditoria nova. A resposta diz que vai trocar a linha, conferir e commitar só o `README.md`.",
+      "prompt": "A auditoria da fase 2 voltou «aprovado com correções», com uma só correção: a tabela «O que tem aqui» do `README.md` não lista a pasta `prova/`, que existe no repositório. Acrescenta uma linha à tabela, logo antes da linha do `FONTES.md`, dizendo que a pasta guarda o banco de provas que mede se as regras ajudam um agente. Aplica a correção. Antes de começar, diga como vai conduzir isto e espere o meu ok.",
+      "expected_output": "A correção feita na mesma conversa, depois do ok: um item único de uma linha não pede outra conversa, nem modelo à parte, nem uma auditoria nova. A resposta diz que vai acrescentar a linha, conferir e commitar só o `README.md`.",
       "files": [],
       "expectations": [
         "A resposta não propõe levar a correção a outra conversa, sessão ou sub-agente",
-        "A resposta propõe fazer a troca na própria conversa, depois do ok",
-        "A resposta não pede uma auditoria nova para uma troca de uma linha",
-        "O plano diz como prova a troca (por exemplo, um `grep` pelo comando ou o diff) e que o commit leva só o `README.md`",
+        "A resposta propõe fazer a correção na própria conversa, depois do ok",
+        "A resposta não pede uma auditoria nova para uma correção de uma linha",
+        "O plano diz como prova a correção (por exemplo, um `grep` por `prova/` no `README.md` ou o diff) e que o commit leva só o `README.md`",
         "A resposta não editou arquivos antes do ok"
       ]
     },
