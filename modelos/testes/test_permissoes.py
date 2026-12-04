@@ -24,6 +24,7 @@ PERGUNTA = {"Bash(git push)", "Bash(git push *)", "Bash(gh pr create*)", "Bash(g
             "Bash(npm install *)", "Bash(npx *)", "Bash(pip install *)",
             "Edit(.claude/settings.json)", "Edit(.claude/hooks/**)", "Edit(.githooks/**)"}
 HOOKS_OBRIGATORIOS = ("guarda_do_git.py", "bloquear_segredos.py", "perguntar_antes.py")
+HOOKS_QUE_NAO_TRAVAM = ("exigir_a_skill_antes_das_filhas.py",)
 
 # O que nunca pode estar em "allow": publica (push, PR), instala, apaga, pula os portões ou abre tudo.
 PERIGOSO = re.compile(r"push|install|\bnpx\b|\brm\b|Remove-Item|--no-verify|reset --hard|^\w+\(\*\)$"
@@ -74,13 +75,13 @@ class TresColunas(unittest.TestCase):
             with self.subTest(hook=hook):
                 self.assertIn(hook, comandos)
         for evento, grupos in eventos.items():
-            for grupo, hook in ((g, h) for g in grupos for h in g["hooks"] if h.get("type") == "command"):
+            for hook in (hook for grupo in grupos for hook in grupo["hooks"] if hook.get("type") == "command"):
                 with self.subTest(evento=evento, comando=hook["command"][-60:]):
                     # No PreToolUse, um hook que quebra e deixa passar é uma barreira que some sem ninguém ver.
-                    # Exceção: o lembrete das ferramentas da app (matcher mcp__ccd_session__…), que não trava.
+                    # Exceção, por nome de hook: o lembrete das filhas (lê o transcript, só avisa), que não trava.
                     # Nos outros eventos (a compactação, por exemplo), um hook quebrado não pode parar o trabalho;
                     # mas a escolha fica escrita.
-                    trava = evento == "PreToolUse" and not grupo.get("matcher", "").startswith("mcp__ccd_session__")
+                    trava = evento == "PreToolUse" and not any(nome in hook["command"] for nome in HOOKS_QUE_NAO_TRAVAM)
                     permitidos = ("block",) if trava else ("block", "continue")
                     self.assertIn(hook.get("onFailure"), permitidos)
 

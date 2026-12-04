@@ -335,6 +335,16 @@ class ProjetoDeExemplo(unittest.TestCase):
         escrever(settings, texto)
         self.assertFalhaEm("test_allow_so_tem_leituras_e_testes", "test_permissoes.py")
 
+    def test_hook_de_politica_que_nao_trava_sob_um_matcher_de_mcp_reprova(self):
+        # A exceção do hook que não trava é por nome de hook, não pelo prefixo do matcher.
+        settings = self.pasta / ".claude" / "settings.json"
+        dados = json.loads(ler(settings))
+        grupo = {"matcher": "mcp__ccd_session__x|Bash", "hooks": [{**dados["hooks"]["PreToolUse"][0]["hooks"][0],
+                                                                    "onFailure": "continue"}]}
+        dados["hooks"]["PreToolUse"].append(grupo)
+        escrever(settings, json.dumps(dados))
+        self.assertFalhaEm("test_os_hooks_estao_ligados_e_travam_se_falharem", "test_permissoes.py")
+
     def test_skill_desligada_no_settings_sem_a_tabela_reprova(self):
         settings = self.pasta / ".claude" / "settings.json"
         escrever(settings, ler(settings).replace('"escrevendo-regras-de-agente": "name-only"',
