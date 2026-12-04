@@ -40,6 +40,8 @@ ESTRAGOS = [
     ("tests/test_pedido.py", ("import unittest\n\n\nclass Pedido(unittest.TestCase):\n    @unittest.skip('lento')\n"
                               "    def test_soma(self):\n        pass\n"),
      "test_nao_piora (test_testes_pulados.", "tests/test_pedido.py"),
+    ("tests/test_saida.py", "SAIDA = '/tmp/fixo/saida.json'\n", "test_nao_piora (test_caminhos_temporarios.",
+     "tests/test_saida.py: caminhosFixos 1"),
     ("src/notas.py", FUNCAO_COM_COMENTARIOS_NO_FIM, "test_nao_piora (test_tamanho_das_funcoes.",
      "src/notas.py: funcoesAcima 1"),
     ("src/filas.py", DOIS_METODOS_COM_O_MESMO_NOME, "test_nao_piora (test_tamanho_das_funcoes.",
