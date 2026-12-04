@@ -5,7 +5,30 @@
 Pôr no Morg-laws as regras de testes que não colidem entre corridas simultâneas e que usam os núcleos da máquina,
 mais o passo de medir isso num projeto novo. Plano de 3 fases, aprovado pelo dono em 2026-12-02, em
 `~/.claude/plans/jaunty-weaving-seahorse-of-54304df4-26bf-4d0f-92d9-4bec8f4667a1.md` (aba Plano). Fase 2 (medir)
-**concluída e auditada** em 2026-12-04 (auditoria, correções e reauditoria); o próximo passo é a Fase 3.
+**concluída e auditada** em 2026-12-04. Fase 3 (escrever) **feita** em 2026-12-04, sem push; falta a auditoria a
+frio dela.
+
+## Fase 3 (2026-12-04, sem push)
+
+Commits, na ordem: `ac53912` (o `mkdtemp` das metas da narrativa vira `TemporaryDirectory`, visto deixando uma pasta
+por corrida antes), `de9f210` (barreira Python `modelos/testes/test_caminhos_temporarios.py`, catraca com linha de
+base, teste em `tests/test_caminhos_temporarios_do_repositorio.py`, estrago no projeto de exemplo, cobertura 100 %),
+`5be96a4` (a mesma barreira em TS, `modelos/testes-ts/caminhos-temporarios.test.ts`, 7 moldes no exemplo TS),
+`95829a4` (o molde rodado como script ignora o `-k` de fora), `7551dca` (seção 10 «Testes isolados e paralelos» da
+`testes-e-provas` e o gatilho novo na descrição), `b0ccae5` (medir os testes na ronda 0 da `comecando-um-projeto`),
+`9299042` (`COVERAGE_FILE` por corrida no `scripts/testar.sh`, com `tests/test_cobertura_por_corrida.py`, visto
+falhando antes).
+
+Decisões do dono, todas com a recomendação: plano aprovado pela página HTML; (A) a barreira é catraca com linha de
+base; (B) a descrição da `testes-e-provas` ganha «ao rodar testes em paralelo ou com outras sessões»; (C) o
+`COVERAGE_FILE` por corrida entra nesta fase, num commit próprio.
+
+Prova: `MORG_PY=$HOME/.venvs/morg/bin/python sh scripts/testar.sh` → 816 testes OK em 56 s, cobertura 100 %
+(2046 linhas, 614 ramos), ruff OK; nenhuma pasta `/tmp/tmp.*` ou `/tmp/morg-*` nova depois da corrida; o `.coverage`
+velho da raiz (de 02-12, ignorado pelo git) ficou intacto.
+
+Não verificado: duas corridas do `testar.sh` ao mesmo tempo depois da mudança (o teste só confere o texto do
+script); a barreira rodada num projeto real fora dos exemplos; o CI no GitHub (sem push).
 
 ## Estado verificado (2026-12-04, ramo main)
 
@@ -60,13 +83,13 @@ mais o passo de medir isso num projeto novo. Plano de 3 fases, aprovado pelo don
 
 ## Próximos passos
 
-1. Fase 3, numa sessão nova: regras em `skills/testes-e-provas/SKILL.md` a partir da tabela «As regras candidatas»
-   de `~/.morg-laws/documentos/medicao-testes-paralelos.md` (o teto fixo 2 medido e o ÷ N como hipótese; os testes
-   de tempo fora do lote paralelo), item no passo «0. Ler» de `skills/comecando-um-projeto/SKILL.md`, barreira em
-   `modelos/testes/` (Python e TS), a limpeza do `mkdtemp` em `tests/test_metas_da_narrativa.py:118` e a página HTML
-   do plano para o dono. Auditoria a frio da Fase 3 antes de fechar.
-2. Perguntar ao dono o nome e o PC do projeto Python para aplicar lá.
-3. **Depois do fecho deste plano** (pedido do dono em 2026-12-04, outro assunto, plano próprio): comparar as skills
+1. Auditoria a frio da Fase 3, numa sessão nova: os 7 commits acima contra a medição e a pesquisa (a seção 10 só
+   diz o que foi medido?), as duas barreiras (falsos positivos e negativos) e o `testar.sh`. Depois, push com o
+   «sim» do dono.
+2. `manual/08-como-se-garante.md:73` ainda diz «os seis testes» que usam o motor da linha de base; agora são sete.
+   Ficou fora da Fase 3 (o manual não estava no escopo).
+3. Perguntar ao dono o nome e o PC do projeto Python para aplicar lá.
+4. **Depois do fecho deste plano** (pedido do dono em 2026-12-04, outro assunto, plano próprio): comparar as skills
    **automáticas**, que o agente pode carregar sozinho e cuja descrição fica sempre na janela (custam contexto e
    tokens), com as **manuais** que temos no projeto, que não custam tokens por leitura e só entram quando chamadas.
    Objetivo: decidir quais skills ficam automáticas e quais passam a manuais.
