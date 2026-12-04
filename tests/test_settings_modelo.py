@@ -18,7 +18,7 @@ FORA_DO_PRE_TOOL_USE = {"lembrar_o_handoff.py": ("PreCompact", "manual"),
                         "aviso_da_pausa.py": ("UserPromptSubmit", None)}
 # O único hook do PreToolUse que não trava se quebrar: é um lembrete de uma ferramenta da app, não uma defesa.
 PRE_TOOL_USE_SEM_TRAVA = {"exigir_a_skill_antes_das_filhas.py":
-                          "mcp__ccd_session__start_session|mcp__ccd_session__hand_off_to_session"}
+                          "mcp__ccd_session__start_session"}
 
 
 def trava_se_falhar(evento, hook):

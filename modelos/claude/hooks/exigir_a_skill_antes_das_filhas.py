@@ -1,12 +1,15 @@
-"""Hook PreToolUse (matcher `mcp__ccd_session__start_session|mcp__ccd_session__hand_off_to_session`): para a abertura
-de uma sessão filha enquanto a skill `orquestrando-sessoes` não estiver carregada na conversa.
+"""Hook PreToolUse (matcher `mcp__ccd_session__start_session`): para a abertura de uma sessão filha enquanto a skill
+`orquestrando-sessoes` não estiver carregada na conversa.
 
 Lê o `transcript_path` do pedido e procura o carregamento da skill por três marcas: a chamada da ferramenta `Skill`
 com esse nome (o do plugin, `plugin:orquestrando-sessoes`, vale), o anexo `invoked_skills`, que a compactação deixa
 no lugar das chamadas antigas, e o comando `/orquestrando-sessoes` escrito pelo usuário. Citar o nome no texto não conta.
-Sai com 2 para parar (o motivo no stderr, para o agente); com 0 se a skill está carregada ou se a ferramenta é outra.
-Um hook quebrado (pedido sem JSON, sem `transcript_path`, arquivo ilegível) sai com 1: ligado com
-`"onFailure": "continue"`, não bloqueia nada, porque esta barreira é um lembrete e não uma defesa de segurança.
+Sai com 2 para parar (o motivo no stderr, para o agente); com 0 se a skill está carregada ou se a chamada não divide
+trabalho: outra ferramenta (o `hand_off_to_session`, que passa a tarefa em curso, não está no matcher) ou o
+`start_session` que só inicia um cartão já proposto (`proposal_id`, com no máximo `wake_when_done`).
+Um hook quebrado sai com 1: pedido sem JSON, sem `transcript_path`, arquivo ilegível, linha de forma inesperada ou um
+transcript sem nenhuma chamada de ferramenta reconhecível (formato mudou, ou ainda não foi gravado). Ligado com
+`"onFailure": "continue"`, o 1 não bloqueia nada, porque esta barreira é um lembrete e não uma defesa de segurança.
 Limite: o transcript é gravado em segundo plano e pode atrasar; a skill carregada no mesmo instante pode não constar.
 Instalar: copiar para `.claude/hooks/` do projeto e ligar no `.claude/settings.json` (modelo ao lado).
 """
@@ -15,7 +18,8 @@ import json
 import re
 import sys
 
-FERRAMENTAS_DE_ABRIR_SESSAO = ("mcp__ccd_session__start_session", "mcp__ccd_session__hand_off_to_session")
+ABRIR_SESSAO = "mcp__ccd_session__start_session"
+CAMPOS_DE_UM_CARTAO_JA_PROPOSTO = {"proposal_id", "wake_when_done"}
 SKILL = "orquestrando-sessoes"
 NOME_DA_SKILL = re.compile(rf"(?:^|:){SKILL}$")
 COMANDO_DO_USUARIO = f"<command-name>/{SKILL}</command-name>"
@@ -50,6 +54,14 @@ def blocos_da_mensagem(linha):
     return [bloco for bloco in conteudo or [] if isinstance(bloco, dict)]
 
 
+def chama_ferramenta(linha):
+    """True se a linha traz uma chamada de ferramenta ou o anexo das skills carregadas: o formato que o hook entende."""
+    anexo = linha.get("attachment")
+    if isinstance(anexo, dict) and anexo.get("type") == "invoked_skills":
+        return True
+    return any(bloco.get("type") == "tool_use" for bloco in blocos_da_mensagem(linha))
+
+
 def carrega_a_skill(linha):
     """True se a linha do transcript marca o carregamento da skill."""
     anexo = linha.get("attachment")
@@ -65,14 +77,38 @@ def carrega_a_skill(linha):
     return False
 
 
+def skill_consta(caminho):
+    """True se o transcript marca a skill; EntradaIlegivel se ele não tem o formato que o hook entende."""
+    linhas = list(linhas_do_transcript(caminho))
+    try:
+        if any(carrega_a_skill(linha) for linha in linhas):
+            return True
+        formato_conhecido = any(chama_ferramenta(linha) for linha in linhas)
+    except (AttributeError, TypeError) as erro:
+        raise EntradaIlegivel(f"linha de forma inesperada no transcript: {erro}") from erro
+    if not formato_conhecido:
+        raise EntradaIlegivel("o formato do transcript não foi reconhecido: nenhuma chamada de ferramenta nele")
+    return False
+
+
+def divide_trabalho(pedido):
+    """True se a chamada abre uma sessão para dividir trabalho; False para outra ferramenta ou para iniciar um cartão."""
+    if pedido.get("tool_name") != ABRIR_SESSAO:
+        return False
+    entrada = pedido.get("tool_input")
+    so_inicia_um_cartao = (isinstance(entrada, dict) and "proposal_id" in entrada
+                           and set(entrada) <= CAMPOS_DE_UM_CARTAO_JA_PROPOSTO)
+    return not so_inicia_um_cartao
+
+
 def abertura_sem_a_skill(pedido):
-    """True se a ferramenta abre uma sessão e a skill não consta do transcript."""
-    if pedido.get("tool_name") not in FERRAMENTAS_DE_ABRIR_SESSAO:
+    """True se a chamada divide trabalho e a skill não consta do transcript."""
+    if not divide_trabalho(pedido):
         return False
     caminho = pedido.get("transcript_path")
     if not isinstance(caminho, str) or not caminho:
         raise EntradaIlegivel("o pedido não traz o transcript_path")
-    return not any(carrega_a_skill(linha) for linha in linhas_do_transcript(caminho))
+    return not skill_consta(caminho)
 
 
 def ler_o_pedido():

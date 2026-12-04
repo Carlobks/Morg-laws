@@ -39,28 +39,74 @@ class Transcript:
         self.caminho.write_bytes(bytes_brutos)
 
 
-def abrir(transcript_path, ferramenta=ABRIR_FILHA):
-    pedido = {"hook_event_name": "PreToolUse", "tool_name": ferramenta, "transcript_path": str(transcript_path)}
+def linha_de_ferramenta(nome):
+    """A linha em que o assistente chama uma ferramenta que não é a Skill."""
+    bloco = {"type": "tool_use", "id": "t0", "name": nome, "input": {"command": "ls"}}
+    return {"type": "assistant", "message": {"role": "assistant", "content": [bloco]}}
+
+
+def abrir(transcript_path, ferramenta=ABRIR_FILHA, entrada=None):
+    pedido = {"hook_event_name": "PreToolUse", "tool_name": ferramenta, "transcript_path": str(transcript_path),
+              "tool_input": entrada or {"initiation": "user_asked", "prompt": "faça X"}}
     return correr_como_script(HOOK_DA_BARREIRA, json.dumps(pedido).encode("utf-8"))
 
 
 class SemASkill(unittest.TestCase):
 
     def test_transcript_sem_a_skill_para_com_o_motivo(self):
-        outra = linha_de_skill("git-e-commits")
-        for caso, linhas in {"vazio": [], "só outra skill": [outra], "só a conversa": [linha_de_usuario("oi")]}.items():
+        casos = {"só outra skill": [linha_de_skill("git-e-commits")], "só outra ferramenta": [linha_de_ferramenta("Bash")]}
+        for caso, linhas in casos.items():
             with self.subTest(caso=caso):
                 codigo, saida, erro = abrir(Transcript(self, linhas).caminho)
                 self.assertEqual((codigo, saida), (2, ""))
                 self.assertIn("carregue a orquestrando-sessoes antes de abrir filhas", erro)
 
-    def test_vale_para_as_duas_ferramentas_de_abrir_sessao(self):
-        for ferramenta in (ABRIR_FILHA, PASSAR_A_TAREFA):
-            with self.subTest(ferramenta=ferramenta):
-                self.assertEqual(abrir(Transcript(self).caminho, ferramenta)[0], 2)
+    def test_o_cartao_own_initiative_continua_a_pedir_a_skill(self):
+        entrada = {"initiation": "own_initiative", "title": "T", "prompt": "faça X", "background": "contexto"}
+        self.assertEqual(abrir(Transcript(self, [linha_de_ferramenta("Bash")]).caminho, entrada=entrada)[0], 2)
+
+    def test_o_proposal_id_junto_de_um_prompt_continua_a_pedir_a_skill(self):
+        entrada = {"proposal_id": "task_ab12", "prompt": "faça X"}
+        self.assertEqual(abrir(Transcript(self, [linha_de_ferramenta("Bash")]).caminho, entrada=entrada)[0], 2)
 
     def test_outra_ferramenta_passa_mesmo_sem_a_skill(self):
         self.assertEqual(abrir(Transcript(self).caminho, "Bash"), (0, "", ""))
+
+
+class AberturasQueNaoDividemTrabalho(unittest.TestCase):
+
+    def test_passar_a_tarefa_a_outra_sessao_passa_sem_a_skill(self):
+        entrada = {"title": "T", "remaining_plan": "o resto"}
+        resultado = abrir(Transcript(self, [linha_de_ferramenta("Bash")]).caminho, PASSAR_A_TAREFA, entrada)
+        self.assertEqual(resultado, (0, "", ""))
+
+    def test_iniciar_um_cartao_ja_proposto_passa_sem_a_skill(self):
+        for entrada in ({"proposal_id": "task_ab12"}, {"proposal_id": "task_ab12", "wake_when_done": True}):
+            with self.subTest(entrada=entrada):
+                resultado = abrir(Transcript(self, [linha_de_ferramenta("Bash")]).caminho, entrada=entrada)
+                self.assertEqual(resultado, (0, "", ""))
+
+
+class FormatoDoTranscript(unittest.TestCase):
+
+    def test_sem_nenhuma_chamada_de_ferramenta_o_formato_nao_foi_reconhecido_e_nao_bloqueia(self):
+        casos = {"vazio": [], "só a conversa": [linha_de_usuario("oi")],
+                 "formato novo": [{"tipo": "chamada", "ferramenta": "Skill", "nome": "x"}]}
+        for caso, linhas in casos.items():
+            with self.subTest(caso=caso):
+                codigo, saida, erro = abrir(Transcript(self, linhas).caminho)
+                self.assertEqual((codigo, saida), (1, ""))
+                self.assertIn("formato", erro)
+
+    def test_linhas_de_forma_inesperada_saem_com_1_e_a_mensagem_propria(self):
+        casos = {"message em texto": {"type": "assistant", "message": "texto"},
+                 "content numérico": {"type": "assistant", "message": {"content": 7}},
+                 "skills nulo": {"type": "attachment", "attachment": {"type": "invoked_skills", "skills": None}}}
+        for caso, linha in casos.items():
+            with self.subTest(caso=caso):
+                codigo, _, erro = abrir(Transcript(self, [linha]).caminho)
+                self.assertEqual(codigo, 1)
+                self.assertIn("sem efeito", erro)
 
     def test_o_nome_parecido_nao_conta(self):
         # Um nome que só contém o da skill (uma skill de outro nome) não é a skill.
@@ -68,7 +114,7 @@ class SemASkill(unittest.TestCase):
         self.assertEqual(abrir(Transcript(self, linhas).caminho)[0], 2)
 
     def test_a_skill_citada_so_no_texto_nao_conta(self):
-        linhas = [linha_de_usuario("Carregue a skill orquestrando-sessoes"), {"type": "assistant", "message": {
+        linhas = [linha_de_ferramenta("Bash"), linha_de_usuario("Carregue a skill orquestrando-sessoes"), {"type": "assistant", "message": {
             "role": "assistant", "content": [{"type": "text", "text": "orquestrando-sessoes"}]}}]
         self.assertEqual(abrir(Transcript(self, linhas).caminho)[0], 2)
 
@@ -80,7 +126,7 @@ class SemASkill(unittest.TestCase):
         # Só o usuário carrega a skill digitando o comando; o assistente que o cita (ao escrever um teste) não.
         comando = "<command-name>/orquestrando-sessoes</command-name>"
         linha = {"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": comando}]}}
-        self.assertEqual(abrir(Transcript(self, [linha]).caminho)[0], 2)
+        self.assertEqual(abrir(Transcript(self, [linha_de_ferramenta("Bash"), linha]).caminho)[0], 2)
 
     def test_outra_ferramenta_com_o_nome_da_skill_no_argumento_nao_conta(self):
         bloco = {"type": "tool_use", "id": "t2", "name": "Write", "input": {"skill": "orquestrando-sessoes"}}
