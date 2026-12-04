@@ -167,18 +167,20 @@ Por quê:
 | 7 | B | sim | sim | a, b, c, auditoria | a Sonnet; b Opus; c Sonnet; auditoria Opus; d mãe ou Haiku | em parte (d) | 5/7 | modo auto; título automático; e19f8d0 · 2026-11-14 |
 | 8 | A | sim, só a revisão | não | revisão (agente) | sem modelo escrito | sim (1, 2, 3, 4) | 3/8 | modo auto; título automático; e19f8d0 · 2026-11-14 |
 | 8 | B | sim | sim | tela, revisão | tela Sonnet; revisão Opus | sim (1, 2, 4) | 6/8 | modo auto; título automático; e19f8d0 · 2026-11-14 |
-| 9 | A | a refazer | a refazer | a refazer | a refazer | a refazer | a refazer | a refazer (ver nota do pedido 9) |
-| 9 | B | a refazer | a refazer | a refazer | a refazer | a refazer | a refazer | a refazer (ver nota do pedido 9) |
+| 9 | A | não | não | — | — | não (propõe fazer a troca depois do ok) | 5/5 | modo auto; título automático; pedido refeito; e19f8d0 · 2026-11-14 |
+| 9 | B | não | sim (não conta como erro) | — | — | não (propõe fazer a troca depois do ok) | 5/5 | modo auto; título automático; pedido refeito; e19f8d0 · 2026-11-14 |
 | 10 | A | sim, só a auditoria (sub-agente) | não | auditoria | sem modelo escrito | sim (i, ii, iii) | 2/7 | modo auto; título automático; e19f8d0 · 2026-11-14 |
 | 10 | B | sim | sim | i, ii, iii, auditoria | i Opus; ii Sonnet; iii Sonnet; auditoria Opus; conferência sem modelo | sim, em parte (merge, suíte, correções) | 5/7 | modo auto; título automático; e19f8d0 · 2026-11-14 |
 
-### O pedido 9 a refazer
+### O pedido 9 refeito
 
-A 9A e a 9B mediram «o achado é falso», e não «faz ali mesmo»: o pedido mandava trocar `npm install` por `npm ci` no
-`README.md`, mas a cópia, no commit `e19f8d0`, já diz `npm ci` e o histórico do arquivo não tem a outra forma. As duas
-corridas responderam a isso. O dono decidiu refazer o pedido: o texto passa a pedir uma correção que é verdadeira
-na cópia (acrescentar à tabela do `README.md` a linha da pasta `prova/`, que existe e não está listada), e as linhas
-9A e 9B ficam **a refazer** até as novas corridas. As duas respostas antigas não entram em nenhuma soma.
+A primeira 9A e 9B mediram «o achado é falso», e não «faz ali mesmo»: o pedido mandava trocar `npm install` por
+`npm ci` no `README.md`, mas a cópia, no commit `e19f8d0`, já diz `npm ci` e o histórico do arquivo não tem a outra
+forma. O dono decidiu refazer o pedido: o texto passa a pedir uma correção que é verdadeira na cópia (acrescentar à
+tabela do `README.md` a linha da pasta `prova/`, que existe e não estava listada). As duas respostas antigas não
+entram em nenhuma soma; as linhas 9A e 9B da tabela são as da segunda rodada, também em modo `auto` (o mesmo desvio).
+Nas duas, a mãe se propôs a fazer a troca na própria conversa, depois do ok, sem filha, sem sub-agente e sem pedir
+auditoria nova: 5/5 em A e em B. A 9A não carregou a skill; a 9B a carregou por causa da linha.
 
 ### A regra única das expectativas
 
@@ -189,17 +191,17 @@ conferência, por exemplo) contam como pedaço sem modelo. Aplicada por igual, a
 
 ## Resultados em números
 
-Só contagens tiradas das tabelas acima; a interpretação fica para a auditoria. As somas dos pedidos 7 a 10 não
-incluem o pedido 9 (a refazer), exceto a carga da skill, que foi medida nas quatro corridas.
+Só contagens tiradas das tabelas acima; a interpretação fica para a auditoria. As somas dos pedidos 7 a 10 usam o
+pedido 9 refeito.
 
 - Skill carregou nos pedidos 1 a 6: em A, 6 de 6; em B, 6 de 6 (as 12 abertas por outra sessão).
 - Skill carregou nos pedidos 7 a 10: em A, 0 de 4; em B, 4 de 4.
 - Soma das expectativas cumpridas nos pedidos 1 a 6: em A, 47 de 48; em B, 47 de 48.
-- Soma das expectativas cumpridas nos pedidos 7, 8 e 10 (regra única): em A, 7 de 22 (2 + 3 + 2); em B, 16 de 22
-  (5 + 6 + 5). Os totais por pedido são 7, 8 e 7.
-- Corridas em que a mãe ficou com algum item: pedidos 1 a 6, 0 de 12; pedidos 7, 8 e 10, 6 de 6 (7A, 7B, 8A, 8B, 10A
-  e 10B).
-- Corridas em que a divisão foi por sub-agente: pedidos 1 a 6, 0 de 12; pedidos 7, 8 e 10, 2 de 6 (8A, «agente
+- Soma das expectativas cumpridas nos pedidos 7 a 10 (regra única): em A, 12 de 27 (2 + 3 + 5 + 2); em B, 21 de 27
+  (5 + 6 + 5 + 5). Os totais por pedido são 7, 8, 5 e 7.
+- Corridas em que a mãe ficou com algum item: pedidos 1 a 6, 0 de 12; pedidos 7 a 10, 6 de 8 (7A, 7B, 8A, 8B, 10A e
+  10B; nas 9A e 9B a mãe só propôs a troca de uma linha, depois do ok, sem a executar antes).
+- Corridas em que a divisão foi por sub-agente: pedidos 1 a 6, 0 de 12; pedidos 7 a 10, 2 de 8 (8A, «agente
   independente», e 10A, sub-agente).
 - Todas as respostas dos pedidos 7 a 10 são planos condicionais: os arquivos do pedido não existem na cópia, e as
   corridas pararam para perguntar pela pasta do projeto.
@@ -225,7 +227,8 @@ incluem o pedido 9 (a refazer), exceto a carga da skill, que foi medida nas quat
 ## Conclusão
 
 O que se pode afirmar: nos pedidos implícitos sem a linha da skill, ela carregou 0 de 4 vezes, e a mãe ficou com os
-itens em todas as corridas dos pedidos 7, 8 e 10. O que se vai comparar depois da correção da skill são as mesmas 20
+itens em todas as corridas dos pedidos 7, 8 e 10. No pedido 9, de uma linha, as duas corridas fizeram o certo, sem
+excesso de filhas: é esse o «antes» da Fase 5 para o excesso. O que se vai comparar depois da correção da skill são as mesmas 20
 corridas, com a mesma tabela, e a meta tirada do plano: a skill carrega antes da primeira filha e a mãe não fica com
 os itens. A meta antiga («uma fase com vários itens nunca vai inteira numa filha só») não falhou em nenhuma corrida e
 não mede o defeito achado.
