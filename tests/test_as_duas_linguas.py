@@ -25,8 +25,11 @@ from projeto_de_exemplo_ts import apagar_ts, montar_ts, rodar_vitest
 
 MOLDES = {"tamanho-de-arquivo": "test_tamanho_dos_arquivos.py", "tamanho-de-funcao": "test_tamanho_das_funcoes.py",
           "nomes-genericos": "test_nomes.py", "nomes-unicos": "test_nomes_unicos.py", "alarmes": "test_alarmes.py",
-          "testes-pulados": "test_testes_pulados.py"}
+          "testes-pulados": "test_testes_pulados.py", "caminhos-temporarios-fixos": "test_caminhos_temporarios.py"}
+MOLDES_TS_COM_OUTRO_NOME = {"caminhos-temporarios-fixos": "caminhos-temporarios"}  # o resto: o nome da regra
 FORA_DO_INDICE = "fora do índice"
+CAMINHOS = "caminhos-temporarios-fixos"
+OPCAO = "--basetemp"  # escrita por inteiro com um valor, uma linha daqui seria ela mesma um caminho fixo
 
 
 def corpo(linhas, recuo="    "):
@@ -121,7 +124,78 @@ GEMEOS = [  # (regra, caso, arquivos para o molde Python, arquivos para o molde 
      "reprova"),
     ("testes-pulados", "as opções { skip: true } do vitest (só TypeScript)", None,
      {"opcoes.test.ts": "it('a', { skip: true }, () => {})\n"}, "reprova"),
+    (CAMINHOS, "texto em /tmp", {"test_a.py": "alvo = '/tmp/saida.json'\n"},
+     {"a.test.ts": "const alvo = '/tmp/saida.json'\n"}, "reprova"),
+    (CAMINHOS, "texto em /var/tmp", {"test_a.py": "alvo = '/var/tmp/cache'\n"},
+     {"a.test.ts": "const alvo = '/var/tmp/cache'\n"}, "reprova"),
+    (CAMINHOS, "apagar uma pasta fixa", {"test_a.py": "shutil.rmtree('/tmp/x')\n"},
+     {"a.test.ts": "rmSync('/tmp/x', { recursive: true })\n"}, "reprova"),
+    (CAMINHOS, "join com nome fixo", {"test_a.py": "alvo = os.path.join(tempfile.gettempdir(), 'x')\n"},
+     {"a.test.ts": "const alvo = join(tmpdir(), 'x')\n"}, "reprova"),
+    (CAMINHOS, "soma com nome fixo", {"test_a.py": "alvo = tempfile.gettempdir() + '/x'\n"},
+     {"a.test.ts": "const alvo = tmpdir() + '/x'\n"}, "reprova"),
+    (CAMINHOS, "f-string com nome fixo", {"test_a.py": "alvo = f'{tempfile.gettempdir()}/x'\n"},
+     {"a.test.ts": "const alvo = `${tmpdir()}/x`\n"}, "reprova"),
+    (CAMINHOS, "basetemp com caminho fixo", {"test_a.py": f"args = ['{OPCAO}=.tmp']\n"},
+     {"a.test.ts": f"const args = ['{OPCAO}=.tmp']\n"}, "reprova"),
+    (CAMINHOS, "texto que só começa como /tmp", {"test_a.py": "alvo = '/tmpx/y'\n"},
+     {"a.test.ts": "const alvo = '/tmpx/y'\n"}, "aprova"),
+    (CAMINHOS, "pasta própria do teste", {"test_a.py": "pasta = tempfile.mkdtemp(prefix='n-')\n"},
+     {"a.test.ts": "const pasta = mkdtempSync(join(tmpdir(), 'n-'))\n"}, "aprova"),
+    (CAMINHOS, "pasta temporária sozinha", {"test_a.py": "base = tempfile.gettempdir()\n"},
+     {"a.test.ts": "const base = tmpdir()\n"}, "aprova"),
+    (CAMINHOS, "comentário que cita /tmp", {"test_a.py": "# guarda em /tmp/x\n"},
+     {"a.test.ts": "// guarda em /tmp/x\n"}, "aprova"),
+    # Os casos abaixo o TypeScript ainda erra: ver DIVERGENCIAS_DO_TS.
+    (CAMINHOS, "pasta temporária sozinha numa f-string", {"test_a.py": "alvo = f'{tempfile.gettempdir()}'\n"},
+     {"a.test.ts": "const alvo = `${tmpdir()}`\n"}, "aprova"),
+    (CAMINHOS, "nome único junto da pasta", {"test_a.py": "alvo = os.path.join(tempfile.gettempdir(), str(uuid.uuid4()))\n"},
+     {"a.test.ts": "const alvo = join(tmpdir(), randomUUID())\n"}, "aprova"),
+    (CAMINHOS, "entre parênteses", {"test_a.py": "alvo = (tempfile.gettempdir()) + '/x'\n"},
+     {"a.test.ts": "const alvo = (tmpdir()) + '/x'\n"}, "reprova"),
+    (CAMINHOS, "dentro de outra chamada", {"test_a.py": "alvo = os.path.join(Path(tempfile.gettempdir()), 'x')\n"},
+     {"a.test.ts": "const alvo = join(resolve(tmpdir()), 'x')\n"}, "reprova"),
+    (CAMINHOS, "prefixo fixo do mkdtemp", {"test_a.py": "pasta = tempfile.mkdtemp(prefix='/tmp/fixo/n-')\n"},
+     {"a.test.ts": "const pasta = mkdtempSync('/tmp/fixo/n-')\n"}, "reprova"),
+    (CAMINHOS, "pasta fixa dentro do mkdtemp", {"test_a.py": "pasta = tempfile.mkdtemp(dir='/tmp/fixo')\n"},
+     {"a.test.ts": "const pasta = mkdtempSync(join(tmpdir(), 'fixo', 'n-'))\n"}, "reprova"),
+    (CAMINHOS, "pasta numa variável do arquivo",
+     {"test_a.py": "base = tempfile.gettempdir()\nalvo = os.path.join(base, 'x')\n"},
+     {"a.test.ts": "const base = tmpdir()\nconst alvo = join(base, 'x')\n"}, "reprova"),
+    (CAMINHOS, "TMPDIR do ambiente", {"test_a.py": "alvo = os.environ['TMPDIR'] + '/x'\n"},
+     {"a.test.ts": "const alvo = process.env.TMPDIR + '/x'\n"}, "reprova"),
+    (CAMINHOS, "lista juntada com o separador", {"test_a.py": "alvo = '/'.join([tempfile.gettempdir(), 'x'])\n"},
+     {"a.test.ts": "const alvo = [tmpdir(), 'x'].join('/')\n"}, "reprova"),
+    (CAMINHOS, "pasta /private/tmp do macOS", {"test_a.py": "alvo = '/private/tmp/x'\n"},
+     {"a.test.ts": "const alvo = '/private/tmp/x'\n"}, "reprova"),
+    (CAMINHOS, "pasta /dev/shm", {"test_a.py": "alvo = '/dev/shm/x'\n"}, {"a.test.ts": "const alvo = '/dev/shm/x'\n"}, "reprova"),
+    (CAMINHOS, "basetemp com espaço", {"test_a.py": f"args = '{OPCAO} .tmp'\n"},
+     {"a.test.ts": f"const args = '{OPCAO} .tmp'\n"}, "reprova"),
+    (CAMINHOS, "basetemp e o valor em dois itens", {"test_a.py": f"args = ['{OPCAO}', '.tmp']\n"},
+     {"a.test.ts": f"const args = ['{OPCAO}', '.tmp']\n"}, "reprova"),
+    (CAMINHOS, "arquivo de apoio aos testes", {"conftest.py": "alvo = '/tmp/x'\n"},
+     {"vitest.setup.ts": "const alvo = '/tmp/x'\n"}, "reprova"),
+    (CAMINHOS, "texto em bytes (só Python)", {"test_a.py": "alvo = b'/tmp/x'\n"}, None, "reprova"),
 ]
+
+# O que o molde TypeScript ainda não faz como o Python: (regra, caso) → porque o TypeScript erra. Na linha, o Python
+# tem de dar o esperado e o TypeScript o contrário; quando o TypeScript for corrigido, o teste cai e a linha sai daqui.
+DIVERGENCIAS_DO_TS = {
+    (CAMINHOS, "pasta temporária sozinha numa f-string"): "B10: o ${tmpdir()} sozinho é recusado (falso positivo)",
+    (CAMINHOS, "nome único junto da pasta"): "B1: o nome único junto do tmpdir() é recusado como fixo",
+    (CAMINHOS, "entre parênteses"): "B12: os parênteses (e o `as`) escondem o tmpdir() do detector",
+    (CAMINHOS, "dentro de outra chamada"): "B12: join(resolve(tmpdir()), …) não sobe pelo resolve",
+    (CAMINHOS, "prefixo fixo do mkdtemp"): "B13: o prefixo inteiro dentro do mkdtempSync passa",
+    (CAMINHOS, "pasta fixa dentro do mkdtemp"): "B13: o join(tmpdir(), 'fixo', …) dentro do mkdtempSync passa",
+    (CAMINHOS, "pasta numa variável do arquivo"): "B13 (B2): a variável ligada ao tmpdir() passa",
+    (CAMINHOS, "TMPDIR do ambiente"): "B13 (B2): o process.env.TMPDIR passa",
+    (CAMINHOS, "lista juntada com o separador"): "B13 (B2): [tmpdir(), 'x'].join('/') passa",
+    (CAMINHOS, "pasta /private/tmp do macOS"): "B13 (B5): o /private/tmp passa",
+    (CAMINHOS, "pasta /dev/shm"): "B13 (B5): o /dev/shm passa",
+    (CAMINHOS, "basetemp com espaço"): "B13 (B3): o --basetemp com espaço passa",
+    (CAMINHOS, "basetemp e o valor em dois itens"): "B13 (B3): o --basetemp e o valor em itens separados passa",
+    (CAMINHOS, "arquivo de apoio aos testes"): "B14: o vitest.setup.ts e as fixtures do e2e não são julgados",
+}
 
 
 def montar_projeto_misto():
@@ -141,7 +215,7 @@ def rodar_molde_python(pasta, regra):
 
 
 def rodar_molde_ts(pasta, regra):
-    return rodar_vitest(pasta, f"tests/catracas/{regra}.test.ts")
+    return rodar_vitest(pasta, f"tests/catracas/{MOLDES_TS_COM_OUTRO_NOME.get(regra, regra)}.test.ts")
 
 
 def casos_da_regra(regra):
@@ -182,8 +256,12 @@ def veredictos(pasta):
 
 
 def de_acordo(linha):
-    """Os dois vereditos que existem são iguais entre si e ao esperado."""
-    return all(veredito in ("—", linha[4]) for veredito in linha[2:4])
+    """Os dois vereditos que existem são iguais entre si e ao esperado; nas divergências conhecidas do TypeScript, o
+    Python dá o esperado e o TypeScript o contrário (quando ele for corrigido, a linha deixa de estar de acordo)."""
+    regra, caso, do_python, do_ts, esperado = linha
+    if (regra, caso) in DIVERGENCIAS_DO_TS:
+        return do_python == esperado and do_ts == ("aprova" if esperado == "reprova" else "reprova")
+    return all(veredito in ("—", esperado) for veredito in (do_python, do_ts))
 
 
 def gravar_base(pasta, regra, valores):
@@ -235,6 +313,10 @@ class AsDuasLinguas(unittest.TestCase):
 
     def test_o_mesmo_veredito_e_o_esperado(self):
         self.assertEqual([linha for linha in veredictos(self.pasta) if not de_acordo(linha)], [])
+
+    def test_as_divergencias_conhecidas_do_ts_sao_casos_de_dois_lados(self):
+        casos = {(regra, caso): (de_py, de_ts) for regra, caso, de_py, de_ts, _ in GEMEOS}
+        self.assertEqual([chave for chave in DIVERGENCIAS_DO_TS if not all(casos.get(chave, (None, None)))], [])
 
     def test_o_alarme_que_muda_de_arquivo_passa_nas_duas(self):
         self.assertEqual(cenario_do_alarme_que_muda_de_arquivo(self.pasta), (0, 0))
