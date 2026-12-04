@@ -26,6 +26,12 @@ if [ ! -f "$exemplo/node_modules/.package-lock.json" ] || [ "$exemplo/package-lo
 fi
 
 echo "== Python (unittest + coverage)"
+# Os dados do coverage numa pasta só desta corrida, apagada no fim: com o .coverage fixo na raiz, duas sessões que
+# rodam o script ao mesmo tempo sobrescrevem os dados uma da outra; com o -p sozinho, o report juntaria os da outra.
+pasta_da_cobertura=$(mktemp -d) || { echo "FALHOU: mktemp -d." >&2; exit 1; }
+trap 'rm -rf "$pasta_da_cobertura"' EXIT
+trap 'exit 1' INT TERM
+export COVERAGE_FILE="$pasta_da_cobertura/.coverage"
 "$py" -m coverage run --branch --include='modelos/claude/hooks/*,modelos/git/portoes/*,modelos/changelog/*,modelos/testes/test_caminhos_temporarios.py,tests/dados_do_catalogo.py,tests/verificador_do_manual.py,tests/dados_do_manual.py,scripts/limpar_texto_de_fora.py,scripts/detectores_do_texto_de_fora.py,scripts/ortografia_do_manual.py' -m unittest discover -s tests || {
   echo "FALHOU: testes." >&2; exit 1; }
 "$py" -m coverage report --show-missing --fail-under=100 || { echo "FALHOU: cobertura abaixo de 100 %." >&2; exit 1; }
