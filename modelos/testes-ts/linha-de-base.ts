@@ -1,4 +1,4 @@
-// Motor das catracas com linha de base (Morg-laws: não piorar). Usado pelos 6 moldes desta pasta.
+// Motor das catracas com linha de base (Morg-laws: não piorar). Usado pelos 7 moldes desta pasta.
 //
 // Cada catraca mede, por arquivo, o EXCESSO sobre a regra ({ "src/a.ts": { "linhasAcima": 12 } }; zero não
 // aparece) e compara-o com a linha de base em tests/linhas-de-base/<regra>.json. O formato é o mesmo dos moldes

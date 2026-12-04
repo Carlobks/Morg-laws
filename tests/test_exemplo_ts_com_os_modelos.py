@@ -35,6 +35,8 @@ ESTRAGOS = [
      "catraca alarmes > não piora", "src/tela.ts:1"),
     ("src/pedido.test.ts", "import { it } from 'vitest'\nit.skip('soma', () => {})\n",
      "catraca testes-pulados > não piora", "src/pedido.test.ts: testesPulados 1"),
+    ("src/saida.test.ts", "export const SAIDA = '/tmp/fixo/saida.json'\n", "catraca caminhos-temporarios-fixos > não piora",
+     "src/saida.test.ts: caminhosFixos 1"),
 ]
 
 
@@ -71,7 +73,7 @@ class ProjetoDeExemploTs(unittest.TestCase):
     def test_como_sai_dos_moldes_passa_no_vitest_e_no_tsc(self):
         codigo, saida = rodar_vitest(self.pasta)
         self.assertEqual(codigo, 0, saida[-3000:])
-        self.assertIn("6 passed", saida)
+        self.assertIn("7 passed", saida)
         self.assertEqual(rodar_tsc(self.pasta), (0, ""))
 
     def test_cada_estrago_cai_no_seu_teste(self):
