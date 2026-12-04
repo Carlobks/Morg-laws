@@ -16,6 +16,9 @@ py=${MORG_PY:-$(command -v py || command -v python3)}
 # Os testes usam unittest.TestCase.enterContext, que pede o Python 3.11 (o CI fixa o 3.11.9).
 "$py" -c 'import sys; sys.exit(sys.version_info < (3, 11))' || { echo "FALHOU: o Python daqui é anterior ao 3.11 (ou não existe): use um Python 3.11 ou mais, por MORG_PY." >&2; exit 1; }
 
+echo "== Cópias instaladas das skills (só avisa: editar skills/ antes de reinstalar é o fluxo normal)"
+"$py" -I scripts/conferir_copias_das_skills.py || echo "AVISO: reinstale a cópia atrasada (npx skills add Carlobks/Morg-laws, com o sim do dono)." >&2
+
 echo "== TypeScript (npm ci no projeto de exemplo, só se o package-lock.json mudou)"
 exemplo=tests/exemplo-ts
 node_fixado=v$(tr -d '[:space:]' < "$exemplo/.nvmrc")
@@ -40,11 +43,11 @@ pasta_da_cobertura=$(mktemp -d) || { echo "FALHOU: mktemp -d." >&2; exit 1; }
 trap 'rm -rf "$pasta_da_cobertura"' EXIT
 trap 'exit 1' INT TERM
 export COVERAGE_FILE="$pasta_da_cobertura/.coverage"
-"$py" -m coverage run --branch --include='modelos/claude/hooks/*,modelos/git/portoes/*,modelos/changelog/*,modelos/testes/test_caminhos_temporarios.py,tests/dados_do_catalogo.py,tests/verificador_do_manual.py,tests/dados_do_manual.py,scripts/limpar_texto_de_fora.py,scripts/detectores_do_texto_de_fora.py,scripts/ortografia_do_manual.py' -m unittest discover -s tests || {
+"$py" -m coverage run --branch --include='modelos/claude/hooks/*,modelos/git/portoes/*,modelos/changelog/*,modelos/testes/test_caminhos_temporarios.py,tests/dados_do_catalogo.py,tests/verificador_do_manual.py,tests/dados_do_manual.py,scripts/limpar_texto_de_fora.py,scripts/detectores_do_texto_de_fora.py,scripts/ortografia_do_manual.py,scripts/conferir_copias_das_skills.py' -m unittest discover -s tests || {
   echo "FALHOU: testes." >&2; exit 1; }
 "$py" -m coverage report --show-missing --fail-under=100 || { echo "FALHOU: cobertura abaixo de 100 %." >&2; exit 1; }
 
 echo "== Lint (ruff)"
-"$py" -m ruff check modelos tests scripts/limpar_texto_de_fora.py scripts/detectores_do_texto_de_fora.py scripts/ortografia_do_manual.py || { echo "FALHOU: ruff." >&2; exit 1; }
+"$py" -m ruff check modelos tests scripts/limpar_texto_de_fora.py scripts/detectores_do_texto_de_fora.py scripts/ortografia_do_manual.py scripts/conferir_copias_das_skills.py || { echo "FALHOU: ruff." >&2; exit 1; }
 
 echo "OK: todos os testes passaram."
