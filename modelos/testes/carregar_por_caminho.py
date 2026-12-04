@@ -8,6 +8,7 @@ Instalar: copiar para `tests/` do projeto.
 import importlib.util
 import io
 import runpy
+import unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
@@ -28,13 +29,16 @@ def correr_como_script(caminho, entrada, argv=None):
 
     Devolve (código de saída, stdout, stderr); o código é 0 se o script acabar sem sys.exit. Cuidado: o que o
     script instala no processo (um gancho global de exceções, por exemplo) fica; desfaça-o no fim do teste.
+    O filtro `-k` da corrida de fora fica de lado: o `unittest.main()` do script o herdaria do carregador comum e
+    rodaria o molde filtrado (passando «OK» sem rodar nada).
     """
     saida = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
     erro = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
     codigo = 0
     with mock.patch("sys.stdin", SimpleNamespace(buffer=io.BytesIO(entrada))), \
             mock.patch("sys.stdout", saida), mock.patch("sys.stderr", erro), \
-            mock.patch("sys.argv", [str(caminho), *(argv or [])]):
+            mock.patch("sys.argv", [str(caminho), *(argv or [])]), \
+            mock.patch.object(unittest.defaultTestLoader, "testNamePatterns", None):
         try:
             runpy.run_path(str(caminho), run_name="__main__")
         except SystemExit as fim:

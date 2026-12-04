@@ -42,9 +42,8 @@ class CaminhosDoMorgLaws(modelo.CaminhosTemporariosFixos):
         # Como o projeto o roda (`python tests/test_caminhos_temporarios.py`), mas no processo, para contar na cobertura.
         dependencias = {"carregar_por_caminho": types.SimpleNamespace(RAIZ=RAIZ),
                         "linha_de_base": MOTOR}
-        # O filtro -k da corrida de fora fica no carregador comum do unittest; o modelo rodaria filtrado por ele.
-        with mock.patch.dict(sys.modules, dependencias), \
-                mock.patch.object(unittest.defaultTestLoader, "testNamePatterns", None):
+        # Com um filtro -k de fora, o ajudante correr_como_script não o deixa filtrar o modelo (a armadilha mora nele).
+        with mock.patch.dict(sys.modules, dependencias):
             codigo, _, erro = correr_como_script(PASTA_TESTES_MODELO / "test_caminhos_temporarios.py", b"")
         self.assertEqual(codigo, False, erro)
         self.assertIn("OK", erro)
