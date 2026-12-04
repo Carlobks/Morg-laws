@@ -55,6 +55,44 @@ PEDACOS_DA_LEITURA = (
 )
 
 
+SECAO_DAS_FASES = "Fases: uma de cada vez"
+SECAO_DA_ORQUESTRADORA = "A orquestradora magra e diária"
+SUBSECOES_NOVAS = (
+    (SECAO_DAS_FASES, "### Dividir uma fase em filhas", ("Uma filha por pedaço independente",
+                                                         "e não por tamanho", "nunca vai inteira para uma filha só")),
+    (SECAO_DAS_FASES, "### Um item só: ali mesmo", ("sem filha",)),
+    (SECAO_DA_ORQUESTRADORA, "### Quando a ferramenta limita", ("A regra do projeto prevalece",)),
+)
+ITENS_DA_ORQUESTRADORA = (
+    "- **A orquestradora não executa:**",
+    "- **O modelo por pedaço é um passo obrigatório:**",
+)
+
+
+def subsecao_de(texto, secao, titulo):
+    """A subseção `titulo` dentro da seção `secao`; vazia se uma das duas não estiver lá."""
+    achado = re.search(rf"^## [^\n]*{re.escape(secao)}[^\n]*\n(.*?)(?=^## |\Z)", texto, re.MULTILINE | re.DOTALL)
+    corpo = achado.group(1) if achado else ""
+    sub = re.search(rf"^{re.escape(titulo)}.*?(?=^### |\Z)", corpo, re.MULTILINE | re.DOTALL)
+    return sub.group().strip() if sub else ""
+
+
+def erros_das_secoes_novas(texto):
+    erros = []
+    for secao, titulo, pedacos in SUBSECOES_NOVAS:
+        sub = subsecao_de(texto, secao, titulo)
+        if not sub:
+            erros.append(f"falta a subseção «{titulo}» na seção «{secao}»")
+            continue
+        erros += [f"a subseção «{titulo}» não traz {pedaco}" for pedaco in pedacos if pedaco not in sub]
+    achado = re.search(rf"^## [^\n]*{SECAO_DA_ORQUESTRADORA}[^\n]*\n(.*?)(?=^## |\Z)", texto,
+                       re.MULTILINE | re.DOTALL)
+    corpo = achado.group(1) if achado else ""
+    erros += [f"a seção «{SECAO_DA_ORQUESTRADORA}» não traz o item {item}" for item in ITENS_DA_ORQUESTRADORA
+              if item not in corpo]
+    return erros
+
+
 def item_do_titulo(texto):
     """O item do título dentro da seção 6, com a linha de continuação; vazio se ele não estiver lá."""
     achado = re.search(rf"^## [^\n]*{SECAO}\n(.*?)(?=^## |\Z)", texto, re.MULTILINE | re.DOTALL)
@@ -211,6 +249,38 @@ class OrquestrandoSessoes(unittest.TestCase):
 
     def test_palavra_de_portugal_na_subsecao_reprova(self):
         self.assertErroDaLeitura(self.texto.replace("ler a parte inteira", "ler o ficheiro inteiro"), "ficheiro")
+
+    def assertErroDasNovas(self, texto, trecho):
+        erros = erros_das_secoes_novas(texto)
+        self.assertTrue(any(trecho in erro for erro in erros), f"esperava «{trecho}» em {erros}")
+
+    def test_as_secoes_novas_passam(self):
+        self.assertEqual([], erros_das_secoes_novas(self.texto))
+
+    def test_sem_dividir_uma_fase_em_filhas_reprova(self):
+        self.assertErroDasNovas(self.texto.replace("### Dividir uma fase em filhas", "### Outra"),
+                                "Dividir uma fase em filhas")
+
+    def test_sem_a_regra_da_filha_por_pedaco_reprova(self):
+        self.assertErroDasNovas(self.texto.replace("Uma filha por pedaço independente,", "Um pedaço,"),
+                                "Uma filha por pedaço independente")
+
+    def test_sem_um_item_so_reprova(self):
+        self.assertErroDasNovas(self.texto.replace("### Um item só: ali mesmo", "### Outra"), "Um item só")
+
+    def test_sem_quando_a_ferramenta_limita_reprova(self):
+        self.assertErroDasNovas(self.texto.replace("### Quando a ferramenta limita", "### Outra"),
+                                "Quando a ferramenta limita")
+
+    def test_sem_a_orquestradora_nao_executa_reprova(self):
+        self.assertErroDasNovas(
+            self.texto.replace("- **A orquestradora não executa:**", "- **A orquestradora decide:**"),
+            "A orquestradora não executa")
+
+    def test_sem_o_modelo_por_pedaco_reprova(self):
+        self.assertErroDasNovas(
+            self.texto.replace("- **O modelo por pedaço é um passo obrigatório:**", "- **Modelo:**"),
+            "O modelo por pedaço")
 
     def test_a_description_fala_da_leitura_longa(self):
         self.assertEqual([], erros_da_descricao_da_leitura(self.texto))

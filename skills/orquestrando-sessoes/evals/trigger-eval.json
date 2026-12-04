@@ -19,5 +19,9 @@
   {"query": "a conversa está enorme, prepara tudo para eu compactar", "should_trigger": false},
   {"query": "resume este capítulo do manual em três frases", "should_trigger": false},
   {"query": "acrescenta na tabela do README a linha da pasta prova/ que a auditoria apontou", "should_trigger": false},
-  {"query": "lê o handoff e me diz onde paramos", "should_trigger": false}
+  {"query": "lê o handoff e me diz onde paramos", "should_trigger": false},
+  {"query": "a fase 3 tem um item só, uma linha no CHANGELOG; faz", "should_trigger": false},
+  {"query": "retoma pelo handoff: o que falta?", "should_trigger": false},
+  {"query": "retomando do handoff de ontem: faltam o teste que falha, a tradução das mensagens e a auditoria; fecha a fase", "should_trigger": true},
+  {"query": "estamos orquestrando a fase 3 e a auditoria achou uma vírgula fora do lugar; corrige", "should_trigger": true}
 ]
