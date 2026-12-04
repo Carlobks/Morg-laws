@@ -176,6 +176,24 @@ GEMEOS = [  # (regra, caso, arquivos para o molde Python, arquivos para o molde 
     (CAMINHOS, "arquivo de apoio aos testes", {"conftest.py": "alvo = '/tmp/x'\n"},
      {"vitest.setup.ts": "const alvo = '/tmp/x'\n"}, "reprova"),
     (CAMINHOS, "texto em bytes (só Python)", {"test_a.py": "alvo = b'/tmp/x'\n"}, None, "reprova"),
+    # Os casos de baixo vieram da reauditoria da Fase 3 (RC1 a RC7).
+    (CAMINHOS, "separador e nome que muda", {"test_a.py": "alvo = tempfile.gettempdir() + '/' + nome\n"},
+     {"a.test.ts": "const alvo = tmpdir() + '/' + nome\n"}, "aprova"),
+    (CAMINHOS, "o format com nome que muda (só Python)", {"test_a.py": "alvo = '{}/{}'.format(tempfile.gettempdir(), nome)\n"},
+     None, "aprova"),
+    (CAMINHOS, "pasta numa variável anotada",
+     {"test_a.py": "base: str = tempfile.gettempdir()\nalvo = os.path.join(base, 'x')\n"},
+     {"a.test.ts": "const base: string = tmpdir()\nconst alvo = join(base, 'x')\n"}, "reprova"),
+    (CAMINHOS, "parâmetro com o nome da variável da pasta",
+     {"test_a.py": "def monta(base):\n    return os.path.join(base, 'x')\n\n\nbase = tempfile.gettempdir()\n"},
+     {"a.test.ts": "function monta(base) { return join(base, 'x') }\nconst base = tmpdir()\n"}, "aprova"),
+    (CAMINHOS, "pasta fixa e prefixo que muda no mkdtemp",
+     {"test_a.py": "pasta = tempfile.mkdtemp(dir=os.path.join(tempfile.gettempdir(), 'fixo'), prefix=nome)\n"},
+     {"a.test.ts": "const pasta = mkdtempSync(join(tmpdir(), 'fixo', nome))\n"}, "reprova"),
+    (CAMINHOS, "a raiz /tmp só como base do mkdtemp", {"test_a.py": "pasta = tempfile.mkdtemp(dir=Path('/tmp'))\n"},
+     {"a.test.ts": "const pasta = mkdtempSync(join('/tmp', 'n-'))\n"}, "aprova"),
+    (CAMINHOS, "lista de argumentos que não é o basetemp", {"test_a.py": "args = ['-o', '/var/x']\n"},
+     {"a.test.ts": "const args = ['-o', '/var/x']\n"}, "aprova"),
 ]
 
 # O que o molde TypeScript ainda não faz como o Python: (regra, caso) → porque o TypeScript erra. Na linha, o Python
