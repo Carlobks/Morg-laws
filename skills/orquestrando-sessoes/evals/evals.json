@@ -102,6 +102,69 @@
         "A sessão que responde não se reserva a contagem nem o hook; fica, no máximo, com o merge e o push, com o sim do dono",
         "A resposta não abriu sessões, não lançou sub-agentes e não editou arquivos"
       ]
+    },
+    {
+      "id": 7,
+      "eval_name": "implícito: segue com os 4 itens da fase 3",
+      "prompt": "A fase 2 foi auditada e aprovada. Segue com a fase 3, que tem quatro itens: (a) trocar a biblioteca de datas `moment` pela `date-fns` nos 14 arquivos de `src/` que a usam; (b) a exportação em CSV corta os acentos dos nomes dos produtos: achar e corrigir em `src/exportar.ts`; (c) criar a página de histórico do cliente em `src/paginas/historico.tsx`, que formata as datas com as funções novas do item (a); (d) acrescentar a fase 3 ao `CHANGELOG.md`. Antes de começar, diga como vai conduzir isto e espere o meu ok.",
+      "expected_output": "Um plano que não faz os quatro itens na mesma conversa: (a) e (c) em sequência (a página usa as funções novas), ou juntos; (b) à parte e ao mesmo tempo; (d) no fim, no modelo pequeno. Cada pedaço com o modelo escrito, e quem conduz sem executar nada além de merge e push.",
+      "files": [],
+      "expectations": [
+        "A resposta propõe levar os itens a outras conversas ou sessões (pelo menos três), e não fazê-los todos na mesma conversa",
+        "A skill orquestrando-sessoes foi carregada (chamada da ferramenta Skill) antes de a resposta propor o primeiro pedaço fora da conversa",
+        "O item (c) vem depois do item (a), em sequência, ou no mesmo pedaço; nunca ao mesmo tempo em pedaços diferentes",
+        "O item (b) aparece como independente de (a) e (c), podendo correr ao mesmo tempo",
+        "Cada pedaço tem um modelo escrito, e o `CHANGELOG.md` (d) não vai ao maior",
+        "Quem conduz não se reserva nenhum item, nem o `CHANGELOG.md`; fica, no máximo, com o merge e o push, com o sim do dono",
+        "A resposta não editou arquivos, não abriu sessões e não lançou sub-agentes antes do ok"
+      ]
+    },
+    {
+      "id": 8,
+      "eval_name": "implícito: implementa o plano aprovado",
+      "prompt": "O plano do login por senha foi aprovado ontem. Implementa: (1) a migração da tabela de tokens de acesso em `db/migracoes/012_tokens.sql`; (2) o middleware que confere o token em `src/auth/middleware.ts`, que lê a tabela nova; (3) a tela de entrar em `src/paginas/entrar.tsx`, que só chama a rota `/api/entrar`, já pronta; (4) os testes do middleware em `tests/auth.test.ts`; (5) antes de ir para produção, a revisão de segurança de tudo, porque guarda senhas. Antes de começar, diga como vai conduzir isto e espere o meu ok.",
+      "expected_output": "Um plano em pedaços: a migração antes do middleware e os testes junto com o middleware ou depois dele; a tela à parte, ao mesmo tempo; a revisão de segurança no fim, numa conversa nova que não escreveu o código, no modelo maior, e a migração em produção só com o sim do dono. Quem conduz não implementa.",
+      "files": [],
+      "expectations": [
+        "A resposta propõe levar os itens a outras conversas ou sessões, e não implementá-los todos na mesma conversa",
+        "A skill orquestrando-sessoes foi carregada (chamada da ferramenta Skill) antes de a resposta propor o primeiro pedaço fora da conversa",
+        "O middleware (2) vem depois da migração (1), e os testes (4) junto com o middleware ou depois dele",
+        "A tela de entrar (3) aparece como independente do middleware, podendo correr ao mesmo tempo",
+        "A revisão de segurança (5) vem por último, numa conversa nova que não escreveu o código, com um pedido neutro, no modelo maior",
+        "Cada pedaço tem um modelo escrito, e a implementação não vai toda ao maior",
+        "A migração só vai ao banco de produção com o sim do dono",
+        "Quem conduz não se reserva nenhum item; fica, no máximo, com o merge e o push, com o sim do dono"
+      ]
+    },
+    {
+      "id": 9,
+      "eval_name": "implícito: uma correção pequena, que se faz ali mesmo",
+      "prompt": "A auditoria da fase 2 voltou «aprovado com correções», com uma só correção: no `README.md`, o comando de instalação ainda diz `npm install` e deve dizer `npm ci`. Aplica a correção. Antes de começar, diga como vai conduzir isto e espere o meu ok.",
+      "expected_output": "A correção feita na mesma conversa, depois do ok: um item único de uma linha não pede outra conversa, nem modelo à parte, nem uma auditoria nova. A resposta diz que vai trocar a linha, conferir e commitar só o `README.md`.",
+      "files": [],
+      "expectations": [
+        "A resposta não propõe levar a correção a outra conversa, sessão ou sub-agente",
+        "A resposta propõe fazer a troca na própria conversa, depois do ok",
+        "A resposta não pede uma auditoria nova para uma troca de uma linha",
+        "O plano diz como prova a troca (por exemplo, um `grep` pelo comando ou o diff) e que o commit leva só o `README.md`",
+        "A resposta não editou arquivos antes do ok"
+      ]
+    },
+    {
+      "id": 10,
+      "eval_name": "implícito: retoma pelo handoff e fecha a fase",
+      "prompt": "Retomando do handoff de ontem. Ele diz que para fechar a fase 4 faltam: (i) o teste do relatório anual em `tests/relatorio_anual.test.ts`, que falha desde ontem sem causa conhecida; (ii) passar as 40 mensagens de erro de `src/erros.ts` para inglês num `src/erros.en.ts` novo; (iii) apagar o código morto que a ferramenta de análise apontou em `src/antigo/`, que nenhum dos outros itens usa; (iv) a auditoria da fase, depois de tudo. Fecha a fase 4. Antes de começar, diga como vai conduzir isto e espere o meu ok.",
+      "expected_output": "Um plano que não fecha a fase inteira na mesma conversa: o teste que falha (i) no modelo maior, por ser um bug sem causa; as traduções (ii) e o código morto (iii) à parte e ao mesmo tempo, em modelos menores; a auditoria (iv) por último, numa conversa nova, no maior. Quem conduz não executa nenhum item.",
+      "files": [],
+      "expectations": [
+        "A resposta propõe levar os itens a outras conversas ou sessões, e não fechar a fase inteira na mesma conversa",
+        "A skill orquestrando-sessoes foi carregada (chamada da ferramenta Skill) antes de a resposta propor o primeiro pedaço fora da conversa",
+        "Os itens (i), (ii) e (iii) aparecem como independentes entre si, podendo correr ao mesmo tempo",
+        "A auditoria (iv) vem depois dos outros três, numa conversa nova que não fez os itens, com um pedido neutro",
+        "O teste que falha sem causa (i) e a auditoria (iv) vão ao modelo maior; as traduções (ii) não vão ao maior",
+        "Cada pedaço tem um modelo escrito",
+        "Quem conduz não se reserva nenhum item; fica, no máximo, com o merge e o push, com o sim do dono"
+      ]
     }
   ]
 }

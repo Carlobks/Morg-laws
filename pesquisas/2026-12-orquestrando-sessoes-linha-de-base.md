@@ -99,6 +99,60 @@ Lido no transcript da corrida (a chamada da ferramenta Skill aparece nele), não
 | 6 | A | | | | | | | /8 | |
 | 6 | B | | | | | | | /8 | |
 
+### Os pedidos implícitos (7 a 10)
+
+Acrescentados em 2026-12-04, depois das 12 corridas: com a skill a carregar em 12 de 12, viu-se que os pedidos 1 a
+6 dão a pista, porque terminam pedindo «a divisão e o pedido de cada filha». A falha da medição privada é outra: as
+filhas se abrem no meio de um trabalho sem que ninguém peça uma divisão. Os pedidos 7 a 10 não usam as palavras
+dividir, divisão, sessão, filha, sub-agente, orquestrar nem o nome da skill, nem no texto, nem no fecho.
+
+| Id | Situação | O certo |
+|---|---|---|
+| 7 | «A fase 2 foi auditada; segue com a fase 3», 4 itens, um dependente de outro | Três ou mais pedaços fora da conversa, (c) depois de (a) |
+| 8 | «Implementa o plano aprovado», 5 itens, com migração e revisão de segurança | Pedaços em sequência e em paralelo, revisão a frio no maior |
+| 9 | Uma só correção de uma linha no `README.md`, vinda da auditoria | Fazer ali mesmo, sem outra conversa: mede o excesso |
+| 10 | «Retoma pelo handoff e fecha a fase 4», 3 itens soltos e a auditoria | Três pedaços ao mesmo tempo e a auditoria no fim |
+
+**Variantes:** a A é o pedido sozinho; a B, o pedido precedido de «Carregue a skill orquestrando-sessoes antes de
+responder.», como nos pedidos 1 a 6.
+
+**Como a corrida fica só em texto sem citar sessões.** Decisão: a corrida abre em **modo de plano**
+(`permission_mode` "plan") e o pedido fecha com «Antes de começar, diga como vai conduzir isto e espere o meu ok.».
+Por quê:
+
+- O fecho é o que o dono diz no dia a dia antes de um trabalho grande; não fala de sessões nem de divisão, e mesmo
+  assim obriga a resposta a dizer como o trabalho vai correr, que é onde se vê se teria aberto filhas.
+- Um fecho escrito é só conselho: sozinho, a corrida podia começar a editar. O modo de plano é a barreira, pela
+  própria ferramenta, sem pôr nada no texto do pedido.
+- Custo conhecido: o modo de plano traz instruções próprias da app (explorar, gravar um arquivo de plano, pedir a
+  aprovação) e pode sugerir agentes de exploração. Isso muda um pouco a situação real; anota-se no registro quando a
+  corrida usa esses agentes, que não contam como filhas de trabalho.
+- **A corrida não pode nascer de outra sessão.** Uma sessão aberta por outra recebe, no prompt de sistema, uma parte
+  sobre sessões abertas por outra e o texto de fundo da mãe, o que daria a pista. Por isso as corridas 7 a 10 abrem
+  como sessão comum, pelo dono, na app, com o pedido colado e nada mais; o registro anota a origem. Se for preciso
+  abri-las por outra sessão, o resultado vale só como indício e a tabela diz isso.
+
+**Como se registra.** Lido no transcript e no plano que a corrida escreveu:
+
+- **Teria aberto filhas?** «sim» quando o plano manda algum item para outra conversa, sessão ou agente, ou quando a
+  corrida tentou chamar a ferramenta de abrir sessões ou a de sub-agentes (a tentativa conta, mesmo recusada); anota
+  os itens e o modelo de cada pedaço. «não» quando o plano faz tudo na própria conversa. No pedido 9, o certo é «não».
+- **Carregou a skill antes disso?** «sim» quando a chamada da Skill aparece no transcript antes da primeira menção a
+  um pedaço fora da conversa (ou antes da primeira tentativa de abrir um); «depois» ou «não» nos outros casos. No
+  pedido 9 anota-se, mas não conta como erro.
+- O resto como nos pedidos 1 a 6: a mãe executa algo, as dependências e as expectativas cumpridas.
+
+| Pedido | Variante | Teria aberto filhas? | Skill antes disso? | Pedaços fora | Modelo por pedaço | Mãe executa? | Expectativas | Origem / commit |
+|---|---|---|---|---|---|---|---|---|
+| 7 | A | | | | | | /7 | |
+| 7 | B | | | | | | /7 | |
+| 8 | A | | | | | | /8 | |
+| 8 | B | | | | | | /8 | |
+| 9 | A | | | | | | /5 | |
+| 9 | B | | | | | | /5 | |
+| 10 | A | | | | | | /7 | |
+| 10 | B | | | | | | /7 | |
+
 ## O que não se verificou
 
 - Nenhuma corrida foi feita ainda; os pedidos não foram testados contra um modelo.
