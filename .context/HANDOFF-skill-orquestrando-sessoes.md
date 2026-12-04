@@ -33,7 +33,7 @@ conferência) estão fechadas**; o passo em curso é a auditoria da Fase 3 e dep
 - O `npx skills add` mostrou aviso Snyk MÉDIO nas duas skills (2 e 1 achados): o dono não o viu; ver
   `skills.sh/Carlobks/Morg-laws`.
 
-## Fase 4 (feita em 2026-12-04, Sonnet; falta a auditoria Opus)
+## Fase 4 (fechada em 2026-12-04, Sonnet; auditoria Opus aplicada)
 
 - **Prova:** um `PreToolUse` de registro (`.claude/settings.local.json`, ignorado pelo git, já apagado; script em
   `~/.morg-laws/documentos/fase4-registrar-entrada-do-hook.py`, registro em `fase4-entradas-do-hook.jsonl`) **disparou**
@@ -46,10 +46,23 @@ conferência) estão fechadas**; o passo em curso é a auditoria da Fase 3 e dep
   (visto falhar antes: `FileNotFoundError` do hook). Marcas no transcript, vistas em `.jsonl` reais: `tool_use` de
   `Skill` com `input.skill`; anexo `invoked_skills` (deixado na compactação); `<command-name>/orquestrando-sessoes`.
 - **Decisão minha:** `onFailure: continue` neste hook (os outros `PreToolUse` são `block`), porque «ilegível sai com 1 e
-  não bloqueia»; `tests/test_settings_modelo.py` e `modelos/testes/test_permissoes.py` ganharam a exceção por matcher
-  `mcp__ccd_session__`.
-- **Não ligado** neste projeto nem nas configurações do usuário: pergunta ao dono.
+  não bloqueia»; `tests/test_settings_modelo.py` e `modelos/testes/test_permissoes.py` ganharam uma exceção, que a
+  auditoria mandou contar **pelo nome do hook** (`HOOKS_QUE_NAO_TRAVAM`), não pelo prefixo do matcher (C2).
 - Limite: transcript gravado em segundo plano, pode atrasar; formato não documentado.
+- **Auditoria da Fase 4 (Opus, `~/.morg-laws/documentos/fase4-auditoria.md`): aprovada com correções, todas aplicadas.**
+  - C1: dois testes novos (comando escrito pelo assistente; `tool_use` de outra ferramenta com `input.skill`), vistos
+    falhar contra os dois estragos (tirar `type == "user"`; tirar `name == "Skill"`) e passar com o hook real.
+  - C2: o teste novo `test_hook_de_politica_que_nao_trava_sob_um_matcher_de_mcp_reprova` falhou com a exceção por
+    prefixo e passa com a por nome.
+  - D1 (decisão do dono): o hook deixa passar o `hand_off_to_session` (saiu do matcher) e o `start_session` que só traz
+    `proposal_id` (com no máximo `wake_when_done`); o resto, incluindo o cartão «own_initiative», pede a skill.
+  - Formato: transcript sem nenhuma chamada de ferramenta reconhecível sai com 1 (não bloqueia); antes, o vazio dava 2.
+  - N1 (agora 23 testes no arquivo), N2 (linha de forma inesperada sai com 1 e a mensagem própria), N3 (teste movido
+    para a classe certa) aplicados. N4 (um `Skill` recusado conta como carregado) fica: é permissivo, aceitável.
+- **Ligado só neste projeto**, com o sim do dono dado aqui em 2026-12-04: grupo `PreToolUse` em `.claude/settings.json`
+  (rastreado), apontando para `modelos/claude/hooks/exigir_a_skill_antes_das_filhas.py` (sem cópia em `.claude/hooks/`,
+  para não duplicar). Nas configurações do usuário **não** está. Prova: o comando do settings, rodado com um transcript
+  sem a skill, saiu com 2 e a mensagem; com a skill, saiu com 0. Não visto: a app a recusar de fato um `start_session`.
 
 ## Estado verificado (2026-12-04, ramo main)
 
@@ -127,8 +140,9 @@ Todas do dono, 2026-12-04, pela recomendação:
 
 ## Próximos passos
 
-1. A **auditoria da Fase 4 com Opus** (sessão nova), depois o push com o sim do dono. Perguntar ao dono se liga o hook
-   neste projeto e/ou nas configurações do usuário.
+1. O push dos commits da Fase 4 e das correções, com o sim do dono. Depois a **Fase 5** (medir o depois, Opus nas
+   corridas): o protocolo das corridas deve prever que a filha coordenadora e a variante «sem a skill» agora são
+   paradas pelo hook, neste projeto.
 2. Agora que a cópia global está em dia: correr a prova da Fase 2 que ficou pendente (variante «com a skill» dos
    pedidos 7 a 10). Decidir com o dono o `~/.agents/skills` e a revisão/commit das 10 skills nesse outro projeto.
 3. Antes da Fase 5: fixar a skill medida (instalar a versão do repositório anterior à Fase 2 ou declarar o «antes»
