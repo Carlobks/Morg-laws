@@ -16,9 +16,13 @@ conferência) estão fechadas**; o passo em curso é a auditoria da Fase 3 e dep
   `.claude/settings.json` (hook `SessionStart --aviso`, `onFailure: continue`) e a seção «Cópias instaladas» no
   `scripts/testar.sh`. O teste foi visto falhar antes (`FileNotFoundError` do script); `testar.sh` verde, 854
   testes, cobertura 100 %, ruff limpo.
+- Auditoria da Fase 3: **aprovada com correções** (relatório em `~/.morg-laws/documentos/fase3-auditoria.md`). C1
+  (arquivo ilegível derrubava o script), C2 (o comando certo por pasta: `-a codex` em `.agents/skills`, `-g` na casa;
+  o efeito do `-a codex` não foi corrido), C3 (testes de `__pycache__`, ilegível e links), c3c e c3e aplicados no
+  commit `fcc5ee2`. `testar.sh` verde: 861 testes, cobertura 100 %.
 - Reinstalado com o sim do dono, `--copy`: `orquestrando-sessoes` e `passando-o-trabalho` em `~/.claude/skills`
   (`npx skills add Carlobks/Morg-laws -g -a claude-code -s … --copy -y`); e as 10 skills do Morg-laws em
-  `~/Projects/Morg-Nor/.claude/skills`, **sem commit** (`M` no git dele, mais `skills-lock.json`). `diff -r` contra
+  `.claude/skills` do outro projeto do dono que as usa, **sem commit** (`M` no git dele, mais `skills-lock.json`). `diff -r` contra
   `skills/`: iguais nas duas pastas.
 - **Fica atrasada:** `~/.agents/skills/{orquestrando-sessoes,passando-o-trabalho}` (a loja que o Codex e outros
   leem; o `-a claude-code` não a toca). A conferência e o hook a acusam em toda sessão aqui até o dono decidir
@@ -105,9 +109,9 @@ Todas do dono, 2026-12-04, pela recomendação:
 
 ## Próximos passos
 
-1. Auditoria da Fase 3 (sessão nova) e o push de `48b798e`, com o sim do dono. Depois a **Fase 4** (Sonnet,
+1. O push de `48b798e`, `e8e6024`, `fcc5ee2` e do commit deste handoff, com o sim do dono. Depois a **Fase 4** (Sonnet,
    auditoria Opus): provar se um `PreToolUse` dispara em `mcp__ccd_session__start_session|…hand_off_to_session`.
 2. Agora que a cópia global está em dia: correr a prova da Fase 2 que ficou pendente (variante «com a skill» dos
-   pedidos 7 a 10). Decidir com o dono o `~/.agents/skills` e a revisão/commit das 10 skills no Morg-Nor.
+   pedidos 7 a 10). Decidir com o dono o `~/.agents/skills` e a revisão/commit das 10 skills nesse outro projeto.
 3. Antes da Fase 5: fixar a skill medida (instalar a versão do repositório anterior à Fase 2 ou declarar o «antes»
    como a descrição de 2026-11-14) e rodar pelo menos 3 repetições das corridas A de 7 a 10.
