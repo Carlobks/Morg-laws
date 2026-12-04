@@ -115,7 +115,8 @@ class AsMetas(unittest.TestCase):
             self.assertIn("AVISO A6 cap-01-x.md", saida.getvalue())
 
     def test_um_erro_dentro_do_script_nao_muda_a_saida_0(self):
-        copia = Path(tempfile.mkdtemp(prefix="morg-metas-")) / "scripts"
+        # A pasta apaga-se no fim: sem isso, cada corrida deixava uma /tmp/morg-metas-* para trás.
+        copia = Path(self.enterContext(tempfile.TemporaryDirectory(prefix="morg-metas-"))) / "scripts"
         copia.mkdir()
         (copia / "metas-da-narrativa.py").write_text(SCRIPT.read_text(encoding="utf-8"), encoding="utf-8")
         (copia.parent / "manual").mkdir()
