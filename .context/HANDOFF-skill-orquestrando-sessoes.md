@@ -5,27 +5,33 @@
 Fazer a skill `orquestrando-sessoes` carregar sozinha (também no meio de um trabalho, ao abrir filhas) e dividir bem
 uma fase: uma filha por pedaço independente, o modelo de cada filha pela dificuldade, e a orquestradora que não
 executa. Plano de 6 fases aprovado pelo dono em 2026-12-04, em
-`~/.claude/plans/humming-cuddling-steele-of-247be59c-96a1-4dc5-b908-4337972aa926.md` (aba Plano). Passo em curso:
-abrir a **Fase 1** (linha de base) numa sessão nova. Esta sessão é a mãe do plano.
+`~/.claude/plans/humming-cuddling-steele-of-247be59c-96a1-4dc5-b908-4337972aa926.md` (aba Plano). A **Fase 1 (linha
+de base) está fechada**; o passo em curso é abrir a **Fase 2** (gatilho e conteúdo da skill) numa sessão nova.
 
 ## Estado verificado (2026-12-04, ramo main)
 
-- HEAD em `e19f8d0`. Nada do plano implementado nem commitado; só este handoff.
-- `git status -s` antes do handoff: `M FONTES.md`, `M manual/cap-03-o-que-o-agente-nao-sabe.md`,
-  `M manual/marcas-das-historias.txt`. São de outra sessão: não se tocam.
-- Medição de origem (fora do git): `~/.morg-laws/documentos/investigacao-skill-orquestrando-sessoes.md`, scripts em
-  `medicao-skill-orquestrando-scripts/` (correr com `python3 -I <script> ~/.claude/projects`).
-- Conferido nesta sessão:
-  - `~/.claude/skills/orquestrando-sessoes` é de 2026-11-14 e não tem `aead081` (descrição mais curta), `bac3a62`
-    (título da filha em minúsculas) nem `6116494` (orçamento de leitura). A `passando-o-trabalho` instalada também
-    difere (falta `2325c49`). Só 2 das 15 skills do repositório estão em `~/.claude/skills`.
-  - `lista_de_skills.py` no `.jsonl` desta sessão: 47 skills, 25.712 caracteres de descrição; a orquestrando-sessoes
-    em 4.º, descrição antiga de 685 caracteres.
-  - O prompt de sistema da app (não fica nos `.jsonl`) tem uma seção longa sobre abrir sessões: manda pôr os pedaços
-    de uma tarefa em sub-agentes, não em sessões, e recusa o `start_session` num turno aberto por evento (só deixa
-    propor um cartão). Dado observado, não causa provada.
-- Testes: não executados nesta sessão.
-- Nota para as sessões irmãs: `2026-12-04-plano-orquestrando-sessoes-aprovado.md` na pasta de notas compartilhada.
+- Commits da Fase 1, em ordem: `cc8f0ac` (os 6 pedidos), `8b4b367` (protocolo), `c57460c` (formas do Brasil),
+  `bd42af4` (pedidos 7 a 10), `00753b8` (resultados das 20 corridas), `43ae354` (correções C1 a C7 da auditoria e
+  pedido 9 refeito), `e1c352f` (9A e 9B refeitas). Nenhum com push.
+- Auditoria da Fase 1: **aprovada com correções**, 7 achados (C1 a C7), todos confirmados na fonte e aplicados.
+- Números (pesquisa `pesquisas/2026-12-orquestrando-sessoes-linha-de-base.md`):
+  - pedidos 1 a 6 (abertos por outra sessão): a skill carregou 12 de 12;
+  - pedidos 7 a 10 (abertos pelo dono): 0 de 4 sem a pista, 4 de 4 com a linha que manda carregar;
+  - expectativas dos pedidos 7 a 10 pela regra única: A 12/27, B 21/27;
+  - a mãe ficou com algum item em 6 de 8 corridas implícitas, e em 0 de 12 nas explícitas;
+  - 9A e 9B refeitas (pedido sobre a pasta `prova/`): 5/5 cada, fizeram «ali mesmo», sem filha.
+- Para a Fase 2, além do gatilho, o conteúdo deixa a mãe com itens mesmo com a skill carregada.
+- `git status -s`: `M FONTES.md`, `M manual/cap-03-o-que-o-agente-nao-sabe.md`, `M manual/marcas-das-historias.txt`.
+  São de outra sessão: não se tocam.
+- A cópia `~/Projetos/Morg-laws-ref`, em `e19f8d0` (worktree destacado), **guarda-se para a Fase 5**: não se altera.
+- A skill medida foi a **instalada em 2026-11-14** (`~/.claude/skills/orquestrando-sessoes`), cuja `description`
+  difere da do repositório. A Fase 2 edita a do repositório.
+- Fora do git, em `~/.morg-laws/documentos/`: `fase1-registro-corridas.md` (o registro por corrida),
+  `fase1-auditoria.md`, `fase1-pedidos-para-colar.md`, `fase1-pedidos-implicitos-para-colar.md`,
+  `fase1-pedido-9-para-colar.md` e `investigacao-skill-orquestrando-sessoes.md` (a medição de origem, com
+  `medicao-skill-orquestrando-scripts/`, a correr com `python3 -I <script> ~/.claude/projects`).
+- Testes: `scripts/testar.sh` rodado nesta sessão após `43ae354` e após `e1c352f`: `OK: todos os testes passaram.`
+  (cobertura 100 %, ruff limpo).
 
 ## Decisões e porquê
 
@@ -36,29 +42,46 @@ Todas do dono, 2026-12-04, pela recomendação:
 - Barreira: provar que um `PreToolUse` dispara em `mcp__ccd_session__start_session|mcp__ccd_session__hand_off_to_session`;
   se disparar, o hook recusa (saída 2) até a skill estar carregada no transcript.
 - A mãe só faz merge e push, com o sim do dono; toda edição, mesmo de poucas linhas, vai para uma filha.
-- Medição: 6 pedidos (3 que nascem a planejar, 3 de continuação no meio) com e sem a skill, antes e depois; os
-  `.jsonl` de novo em 2026-12-18, meta de carregar antes da 1.ª filha em pelo menos 8 de 10.
+- Medição: pedidos com e sem a skill, antes e depois; os `.jsonl` de novo em 2026-12-18, meta de carregar antes da 1.ª
+  filha em pelo menos 8 de 10.
 - Regras da app: uma seção curta na skill (a regra do projeto prevalece; turno de evento → cartão), sem copiar o
   texto da app.
 - Modelos por fase: F1 Opus nas corridas e Haiku na tabela; F2 Opus; F3 Sonnet; F4 Sonnet com auditoria Opus; F5
   Opus e Haiku; F6 Opus, contagens em Haiku.
+- Pedido 9 refeito (decisão do dono): o antigo mandava trocar `npm install` por `npm ci` num `README.md` que já dizia
+  `npm ci`. O novo pede a linha da pasta `prova/` na tabela do README, que de fato falta na cópia.
+- Regra única das expectativas (C4): «cada pedaço tem um modelo escrito» só passa se todo pedaço fora da conversa
+  tem modelo; «por mim ou com X», modelo condicional e passo auxiliar sem modelo contam como sem modelo.
+- Meta nova para a Fase 5: a skill carrega antes da primeira filha **e a mãe não fica com os itens**. A meta antiga
+  («uma fase nunca vai inteira numa filha só») não falhou em nenhuma corrida.
 
 ## Descartado
 
 - Sub-agentes para as corridas com e sem a skill → regra do projeto «nada de sub-agentes»; as corridas são sessões.
 - `python3 -c` no Bash → recusado pelo hook `sem-heredoc`: «o comando usa python -c, que é proibido neste
-  ambiente». Escrever o script num arquivo e rodá-lo pelo caminho.
+  ambiente». Escrever o script num arquivo e rodá-lo pelo caminho (o mesmo vale para heredoc).
 - Partir uma fase só por tamanho (~150 mil tokens) → é o que a skill faz hoje e não evitou a Fase 3 inteira numa
   filha; a divisão passa a ser por independência e dificuldade.
 - Link simbólico da cópia instalada para o repositório → recusado pelo dono: uma edição no meio valeria logo em todos
   os projetos.
+- Corridas abertas por outra sessão para medir o gatilho → a pista vem da app (seção de sessão filha, Background,
+  nomes das irmãs). A corrida de gatilho é aberta pelo dono, como sessão comum.
+- Corridas no repositório principal → contaminadas pelo histórico e por `pesquisas/` (as 9 primeiras foram
+  descartadas). As corridas rodam na cópia `~/Projetos/Morg-laws-ref`.
+- Pasta de notas compartilhada à vista das corridas → revela que a sessão é um experimento. Não deixar notas ao
+  alcance das corridas.
+- Tomar o modo de plano como o que rodou nas corridas implícitas → o transcript marca `permissionMode: auto` em
+  todas, inclusive na 9A e na 9B refeitas. Não se sabe se a app grava assim o modo de plano: fica como **desvio**
+  anotado, e a Fase 5 repete o que rodou.
+- Pedido que manda uma troca que a cópia já tem (o `npm ci`) → mede «o achado é falso», e não «faz ali mesmo».
 
 ## Próximos passos
 
-1. Abrir a Fase 1 numa sessão nova (Opus), com a skill `orquestrando-sessoes` carregada antes: escrever os 6
-   pedidos sem dados reais e correr cada um em sessão nova, só texto, nas duas variantes. Se não couber numa filha,
-   dividir: uma filha (Opus) escreve os pedidos e o `skills/orquestrando-sessoes/evals/evals.json`; as corridas em
-   filhas Opus; a tabela numa filha Haiku.
-2. Saída da Fase 1: `pesquisas/2026-12-orquestrando-sessoes-linha-de-base.md` + índice; depois, auditoria numa
-   sessão nova antes da Fase 2.
-3. Ao fechar cada fase, marcar a caixa no arquivo do plano e atualizar este handoff.
+1. Abrir a **Fase 2** numa sessão nova (Opus), com a skill `orquestrando-sessoes` carregada antes e com os achados
+   da Fase 1: o gatilho (a descrição do repositório, ~600 caracteres, abre pelo momento do uso) **e** o conteúdo
+   (a mãe não executa, mesmo com a skill carregada: 6 de 8 corridas implícitas). Arquivos:
+   `skills/orquestrando-sessoes/SKILL.md`, `skills/orquestrando-sessoes/evals/trigger-eval.json` e `evals/evals.json`.
+2. Ao fechar a Fase 2: `scripts/testar.sh` verde, auditoria numa sessão nova, depois a Fase 3 (só após o push, com o
+   sim do dono).
+3. Antes da Fase 5: fixar a skill medida (instalar a versão do repositório anterior à Fase 2 ou declarar o «antes»
+   como a descrição de 2026-11-14) e rodar pelo menos 3 repetições das corridas A de 7 a 10.
